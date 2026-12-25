@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=5mm,y=5mm,font=\scriptsize]
+\node[left] at (-.6,0){$S$};
+\foreach \i in {0,...,9}{\node[draw,circle,inner sep=1pt] at (\i,0){\i};
+\draw (\i-.5,-2.8) rectangle (\i+.5,-1.8);\node at (\i,-2.3){$-1$};\node at (\i,-1.55){\i};}
+\node at (4.5,-.8){（a）全集合$S$初始化时形成一个森林};
+\node at (4.5,-3.4){（b）初始化形成的森林的双亲指针数组表示};
+\end{tikzpicture}

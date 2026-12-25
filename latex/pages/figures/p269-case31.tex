@@ -1,0 +1,11 @@
+\begin{center}\begin{tikzpicture}[font=\scriptsize,baseline=(current bounding box.center),c/.style={circle,draw,inner sep=1pt,minimum size=5mm},b/.style={rectangle,draw,fill=black!18,inner sep=0pt,minimum width=4.3mm,minimum height=2.8mm}]
+\node[c,fill=black!85,text=white] (P) at (0,1.12) {父};
+\node[c,fill=black!18] (D) at (-1,0) {删};
+\node[c,fill=black!18] (B) at (1,0) {兄};
+\draw[semithick] (P)--(D);
+\draw[semithick] (P)--(B);\end{tikzpicture}\hspace{14mm}\begin{tikzpicture}[font=\scriptsize,baseline=(current bounding box.center),c/.style={circle,draw,inner sep=1pt,minimum size=5mm},b/.style={rectangle,draw,fill=black!18,inner sep=0pt,minimum width=4.3mm,minimum height=2.8mm}]
+\node[c,fill=black!85,text=white] (P) at (0,1.12) {父};
+\node[c,fill=black!18] (D) at (1,0) {删};
+\node[c,fill=black!18] (B) at (-1,0) {兄};
+\draw[semithick] (P)--(D);
+\draw[semithick] (P)--(B);\end{tikzpicture}\\{\scriptsize（a）待删除结点为双亲结点的左孩子\quad（b）待删除结点为双亲结点的右孩子}\end{center}

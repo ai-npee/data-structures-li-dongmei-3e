@@ -1,0 +1,29 @@
+\DSPage{292}
+例如，打扑克牌在抓牌时要保证抓过的牌有序排列，则每抓一张牌，就插入合适的位置，直到抓完牌为止，即可得到一个有序序列。\par
+可以选择不同的方法在已排好序的记录中寻找插入位置。根据查找方法的不同，有多种插入排序方法，这里仅介绍3种方法：直接插入排序、折半插入排序和希尔排序。\par
+\DSSubsection{8.2.1}{直接插入排序}
+\DSTerm{直接插入排序}（Straight Insertion Sort）是一种最简单的排序方法，其基本操作是将一条记录插入已排好序的表，从而得到一个新的、记录数量增1的有序表。\par
+\DSAlgorithm{8.1}{直接插入排序}
+【算法步骤】\par
+① 设待排序的记录存放在数组 $\mathrm r[1..n]$ 中，r[1] 是一个有序序列。\par
+② 循环 $n-1$ 次，每次使用顺序查找法，查找 $\mathrm r[i]$（$i=2,\cdots,n$）在已排好序的序列 $\mathrm r[1\cdots i-1]$ 中的插入位置，然后将 $\mathrm r[i]$ 插入表长为 $i-1$ 的有序序列 $\mathrm r[1\cdots i-1]$，直到将 $\mathrm r[n]$ 插入表长为 $n-1$ 的有序序列 $\mathrm r[1\cdots n-1]$，最后得到一个表长为 $n$ 的有序序列。\par
+\DSExample{8.1}{已知待排序记录的关键字序列为 $\{49,38,65,97,76,13,27,\overline{49}\}$，请给出用直接插入排序法进行排序的过程。}
+直接插入排序过程如图8.1所示，其中（\ ）中为已排好序的记录的关键字。\par
+\begin{center}\input{pages/figures/p304-insert.tex}\DSFigCaption{8.1}{直接插入排序过程}\end{center}
+在具体实现 $\mathrm r[i]$ 向前面的有序序列插入时，有两种方法：一种是将 $\mathrm r[i]$ 与 $\mathrm r[1],\mathrm r[2],\cdots,\mathrm r[i-1]$ 从前向后顺序比较；另一种是将 $\mathrm r[i]$ 与 $\mathrm r[i-1],\mathrm r[i-2],\cdots,\mathrm r[1]$ 从后向前顺序比较。这里采用后一种方法，和顺序查找类似，为了在查找插入位置的过程中避免数组下标越界，在 r[0] 处设置监视哨。在自 $i-1$ 起往前查找插入位置的过程中，可以同时后移记录。\par
+{\hfill\scriptsize 直接插入排序\par}
+【算法描述】\par
+\begin{DSCode}
+void InsertSort(SqList &L)
+{//对顺序表L进行直接插入排序
+   for(i=2;i<=L.length;++i)
+      if(L.r[i].key<L.r[i-1].key)     //“<”，需将r[i]插入有序子表
+      {
+         L.r[0]=L.r[i];                //将待插入的记录暂存到监视哨中
+         L.r[i]=L.r[i-1];              //r[i-1]后移
+         for(j=i-2; L.r[0].key<L.r[j].key; --j) //从后向前寻找插入位置
+            L.r[j+1]=L.r[j];           //记录逐个后移，直到找到插入位置
+         L.r[j+1]=L.r[0];              //将r[0]即原r[i]，插入正确位置
+      }                                //if
+}
+\end{DSCode}

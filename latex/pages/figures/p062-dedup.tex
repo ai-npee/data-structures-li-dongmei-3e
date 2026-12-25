@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=.65cm,y=.65cm,>=Latex,font=\footnotesize]
+\def\dsrow#1#2#3#4#5{\begin{scope}[yshift=#1cm]
+\foreach \v [count=\j from 0] in {#2}{\draw(\j,0)rectangle++(1,.49);\node at(\j+.5,.245){\v};\node at(\j+.5,-.38){\j};}
+\draw[->,gray](#3,1.17)--(#3,.55);\node[anchor=west]at(#3,1.13){fast};
+\draw[->,gray](#4,-1.19)--(#4,-.59);\node[anchor=west]at(#4,-1.18){slow};
+\node at(5,-1.75){#5};\end{scope}}
+\dsrow{0}{0,0,1,1,1,2,2,3,3,4}{1.5}{1.5}{（a）初始时双指针指向数组下标为1的位置}
+\dsrow{-2.30}{0,0,1,1,1,2,2,3,3,4}{2.5}{1.5}{（b）fast指针向后移动找到非重复元素位置}
+\dsrow{-4.60}{0,1,1,1,1,2,2,3,3,4}{3.5}{2.5}{（c）fast位置的值复制到slow位置，并移动slow指针}
+\dsrow{-6.90}{0,1,2,3,4,2,2,3,3,4}{10}{5.5}{（d）遍历数组，返回数组新长度slow=5}
+\end{tikzpicture}

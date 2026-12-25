@@ -1,0 +1,47 @@
+\DSPage{25}
+\begin{DSCode}
+#define MAXSIZE 100                  //多项式可能达到的最大长度
+typedef struct                       //多项式非零项的定义
+{
+   float  coef;                      //系数
+   int    expn;                      //指数
+}Polynomial;
+typedef struct
+{
+   Polynomial *elem;                 //存储空间的基地址
+   int length;                       //多项式中当前项的个数
+}SqList;                             //多项式的顺序存储结构类型为SqList
+\end{DSCode}
+用顺序表存储案例2.3的图书数据时，其顺序存储分配情况如图2.4所示。图书表的顺序存储结构的类型定义如下：
+\begin{center}\resizebox{.73\linewidth}{!}{\input{pages/figures/p037-array.tex}}\DSFigCaption{2.4}{图书数据的顺序存储分配情况}\end{center}
+\begin{DSCode}
+#define MAXSIZE 10000                //图书表可能达到的最大长度
+typedef struct                       //图书信息定义
+{
+   char no[20];                      //图书ISBN
+   char name[50];                    //图书名字
+   float price;                      //图书价格
+}Book;
+typedef struct
+{
+   Book *elem;                       //存储空间的基地址
+   int length;                       //图书表中当前图书个数
+}SqList;                             //图书表的顺序存储结构类型为SqList
+\end{DSCode}
+在上述定义后，可以通过变量定义语句
+\begin{DSCode}
+SqList L;
+\end{DSCode}
+\noindent 将L定义为SqList类型的变量，便可以利用L.elem[i - 1]访问表中位置序号为i的图书记录。
+\DSSubsection{2.4.2}{顺序表中基本操作的实现}
+可以看出，当线性表以上述定义的顺序表表示时，某些操作很容易实现。因为表的长度是顺序表的一个“属性”，所以可以通过返回length的值实现求表长的操作，通过判断length的值是否为0判断表是否为空，实现这些操作的算法的时间复杂度都是 \(O(1)\)。下面讨论顺序表其他几个主要操作的实现。
+\DSParaTitle{1．初始化}
+\noindent\begin{minipage}[t]{.79\linewidth}\parindent=2em
+\hspace*{2em}顺序表的初始化操作就是构造一个空的顺序表。
+\DSAlgorithm{2.1}{顺序表的初始化}
+\textbf{【算法步骤】}
+
+① 为顺序表L动态分配一个预定义大小的数组空间，使elem指向这段空%
+\end{minipage}\hfill\begin{minipage}[t]{.17\linewidth}\centering\vspace{0pt}
+\par\scriptsize 顺序表的初始化
+\end{minipage}

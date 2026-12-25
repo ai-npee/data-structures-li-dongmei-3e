@@ -1,0 +1,43 @@
+\DSPage{177}
+先序遍历过程中，先先序遍历左子树，再先序遍历右子树，当遍历到一个叶子结点时，则将该叶子结点的值放入叶值序列。分别得到两棵树的叶值序列后，判断两个叶值序列长度是否相等，若不相等，则两棵二叉树一定不是叶相似的；若相等，则遍历两个叶值序列，判断其中的值是否完全相同，以判定两棵二叉树是否叶相似。
+\par【算法步骤】
+\par ① 若root1不为空，利用先序遍历方法遍历二叉树得到叶值序列seq1。
+\par ② 若root2不为空，利用先序遍历方法遍历二叉树得到叶值序列seq2。
+\par ③ 若叶值序列长度seq1Size不等于seq2Size，返回false。
+\par ④ 若叶值序列长度seq1Size等于seq2Size，遍历叶值序列seq1和seq2，若seq1[i]不等于seq2[i]，返回false。
+\par ⑤ 若不符合以上情况，返回true。
+\par【算法描述】
+\begin{DSCode}
+void PreOrderTraverse(struct TreeNode* node, int* seq, int* seqSize)
+{//先序遍历方法得到叶值序列
+    if (!node->left && !node->right)
+        seq[(*seqSize)++] = node->val;         //将叶子结点的值添加到序列中
+    else
+    {
+        if (node->left)
+            PreOrderTraverse(node->left, seq, seqSize);
+        if (node->right)
+            PreOrderTraverse(node->right, seq, seqSize);
+    }
+}
+
+bool leafSimilar(struct TreeNode* root1, struct TreeNode* root2)
+{//判断两棵二叉树是否叶相似
+    int seq1[200], seq1Size = 0;
+    if (root1)                                  //获取root1的叶值序列
+        PreOrderTraverse(root1, seq1, &seq1Size);
+    int seq2[200], seq2Size = 0;
+    if (root2)                                  //获取root2的叶值序列
+        PreOrderTraverse(root2, seq2, &seq2Size);
+    if (seq1Size != seq2Size)                   //两个叶值序列长度不等，返回false
+        return false;
+    for (int i = 0; i < seq1Size; i++)          //遍历叶值序列
+    {
+        if (seq1[i] != seq2[i])                 //值不相等，返回false
+            return false;
+    }
+    return true;
+}
+\end{DSCode}
+【算法分析】
+\par 算法需要遍历两棵二叉树，假设两棵树的结点个数分别是$n_1$和$n_2$，则时间复杂度为$O(\max(n_1,n_2))$；空间复杂度取决于存储叶值序列的空间和先序遍历过程中所使用的栈空间，空间复杂度亦为$O(\max(n_1,n_2))$。

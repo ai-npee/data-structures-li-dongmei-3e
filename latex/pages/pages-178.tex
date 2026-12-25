@@ -1,0 +1,31 @@
+\DSPage{178}
+\textbf{【算法练习题5.2】}LeetCode 113 路径总和 Ⅱ ★★
+\par【问题描述】
+\par 给定一个根结点为root的二叉树和一个整数目标和targetSum，找出所有从根结点到叶子结点路径总和等于给定目标和的路径。
+\par【输入输出示例】
+\par 输入：root = [5, 4, 8, 11, NULL, 13, 4, 7, 2, NULL, NULL, 5, 1]，targetSum = 22
+\par 输出：[[5, 4, 11, 2],[5, 8, 4, 5]]
+\par 二叉树及对应路径如图5.38所示。
+\begin{center}\input{pages/figures/p190-paths.tex}\DSFigCaption{5.38}{二叉树及对应路径}\end{center}
+【问题分析】
+\par 本题的核心思想是对二叉树进行一次遍历，在遍历时记录从根结点到当前结点的路径和，以防止重复计算。可以采用先序遍历的方式递归遍历二叉树，枚举每条从根结点到叶子结点的路径，当遍历到叶子结点，且路径和等于目标和时，则找到了一条满足条件的路径。最后返回所有路径即可。
+\par【算法步骤】
+\par ① 利用先序遍历方法记录从根结点到叶子结点的每条路径，记录路径和等于目标和的所有路径。具体实现步骤如下：
+\par ● 若root为空，二叉树遍历结束；
+\par ● 若root不为空，path存储路径上结点的值，targetnum等于targetnum减去当前结点的值；
+\par ● 若root的左、右子树均为空，且targetSum等于0，说明路径总和等于给定目标和，将当前路径写入ret；
+\par ● 递归遍历左子树和右子树。
+\par ② 返回所有路径ret。
+\par【算法描述】
+\begin{DSCode}
+int** ret;                                  //存储所有满足条件的路径
+int retSize;                                //满足条件的路径数量
+int* retColSize;                            //每条路径的结点数量
+int* path;                                  //当前路径的结点值
+int pathSize;                               //当前路径的结点数量
+void PreOrderTraverse(struct TreeNode* root, int targetSum)
+{//先序遍历方法记录从根结点到叶子结点的每条路径
+    if (root == NULL)                       //判断当前结点是否为空
+        return;
+    path[pathSize++] = root->val;           //存储路径上的结点值
+\end{DSCode}

@@ -1,0 +1,39 @@
+\DSPage{95}
+\noindent 一些小伙伴可能会被数过不止一次。
+\begin{enumerate}[label={（\arabic*）},start=3,nosep]
+\item 数到的最后一名小伙伴需要离开圈子，并视作输掉游戏。
+\item 如果圈子中仍然有不止一名小伙伴，则从刚刚输掉游戏的小伙伴顺时针方向的下一位小伙伴开始，继续执行（2）。
+\item 如果圈子中只剩下一名小伙伴，则此人获胜。
+\end{enumerate}
+给定参与游戏的小伙伴总数 $n$ 和一个整数 $k$，返回游戏的获胜者。
+\par【输入输出示例】
+\par 输入：$n=5,k=2$
+\par 输出：3
+\par 解释：游戏步骤如下。
+\begin{enumerate}[label={（\arabic*）},nosep]
+\item 从小伙伴 1 开始。
+\item 顺时针数 2 名小伙伴，也就是小伙伴 1 和小伙伴 2。
+\item 小伙伴 2 离开圈子。下一轮从小伙伴 3 开始。
+\item 顺时针数 2 名小伙伴，也就是小伙伴 3 和小伙伴 4。
+\end{enumerate}
+\par\noindent\begin{minipage}[t]{.46\linewidth}\vspace{0pt}
+\begin{enumerate}[label={（\arabic*）},start=5,nosep]
+\item 小伙伴 4 离开圈子。下一轮从小伙伴 5 开始。
+\item 顺时针数 2 名小伙伴，也就是小伙伴 5 和小伙伴 1。
+\item 小伙伴 1 离开圈子。下一轮从小伙伴 3 开始。
+\item 顺时针数 2 名小伙伴，也就是小伙伴 3 和 5。
+\item 小伙伴 5 离开圈子。只剩下小伙伴 3。所以小伙伴 3 是游戏的获胜者。
+\end{enumerate}
+游戏过程如图 3.19 所示。
+\end{minipage}\hfill\begin{minipage}[t]{.50\linewidth}\vspace{0pt}
+\begin{center}\resizebox{\linewidth}{!}{\input{pages/figures/p107-game}}\DSFigCaption{3.19}{游戏过程}\end{center}
+\end{minipage}\par
+\par\noindent\begin{minipage}[t]{.43\linewidth}\vspace{0pt}
+\noindent【问题分析】
+\par 本题可以将 $n$ 个小伙伴的编号存入无头结点的链队。每一轮游戏过程中，将队头元素出队并将其在队尾处重新入队，重复该操作 $k-1$ 次。在 $k-1$ 次操作之后，队头元素即为本轮游戏的第 $k$ 名小伙伴，将此元素取出，即第 $k$ 名小伙伴离开圈子。每一轮游戏之后，新的队头元素即为下一轮游戏的起始小伙伴的编号，且圈子中减少一名小伙伴，即队列中减少一个元素。当队列中只剩下 1 个元素时，该元素对应的小伙伴即为获胜者，返回该元素即可。具体实现步骤如图 3.20 所示。
+\end{minipage}\hfill\begin{minipage}[t]{.54\linewidth}\vspace{0pt}
+\begin{center}\resizebox{\linewidth}{!}{\input{pages/figures/p107-chain}}\DSFigCaption{3.20}{LeetCode 1823 具体实现步骤}\end{center}
+\end{minipage}\par
+
+\noindent【算法步骤】
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},nosep]\item 定义 head 和 tail 两个指针，初始时均为空。\end{enumerate}

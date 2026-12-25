@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=6.5mm,y=6.5mm,>=latex,font=\scriptsize]
+\foreach \r/\title in {0/{（a）空队列},1/{（b）元素x入队},2/{（c）元素y入队},3/{（d）元素x出队}}{
+\begin{scope}[yshift=-\r*13.5mm]
+\draw (0,-.24) rectangle (.67,.74);\draw (0,.25)--(.67,.25);
+\node[left] at (-.01,.52){Q.front};\node[left] at (-.01,.04){Q.rear};
+\draw (1.66,.08) rectangle (3.38,.74);\draw (2.53,.08)--(2.53,.74);
+\begin{scope}\clip (1.66,.08) rectangle (2.53,.74);\foreach \j in {-6,...,13}{\draw[line width=.20pt] (1.66+.16*\j,.04)--++(.8,.8);}\end{scope}
+\draw[->] (.32,.45)--(1.63,.45);
+\ifnum\r=0 \draw[->] (.32,.01)--(1.63,.22);\node at (2.97,.41){$\wedge$};\fi
+\ifnum\r>0 \draw (4.05,.08) rectangle (5.77,.74);\draw (4.91,.08)--(4.91,.74);\node at (4.48,.41){x};\fi
+\ifnum\r=1 \draw[->] (2.97,.41)--(4.02,.41);\node at (5.33,.41){$\wedge$};\draw[->] (.32,.02)--(1.08,-.30)--(3.67,-.30)--(4.05,.08);\fi
+\ifnum\r>1 \draw (6.45,.08) rectangle (8.17,.74);\draw (7.32,.08)--(7.32,.74);\node at (6.88,.41){y};\node at (7.75,.41){$\wedge$};
+\draw[->] (.32,.01)--(.32,-.49)--(6.88,-.49)--(6.88,.05);\draw[->] (5.34,.41)--(6.42,.41);\fi
+\ifnum\r=2 \draw[->] (2.97,.41)--(4.02,.41);\fi
+\ifnum\r=3 \draw[->] (2.97,.41)--(2.97,1.12)--(6.88,1.12)--(6.88,.77);
+\draw (5.9,.29)--++(.10,.24) (6.03,.29)--++(.10,.24);
+\draw[dashed,->] (5.20,.05) to[out=-90,in=180] (6.52,-.98);\node[right] at (6.52,-.98){存储池};\fi
+\node[below] at (3.44,{-0.30-.18*\r}){\title};
+\end{scope}}
+\end{tikzpicture}

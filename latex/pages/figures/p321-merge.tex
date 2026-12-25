@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=.82cm,y=.82cm,font=\scriptsize]
+\foreach \y/\lab in {0/初始关键字,-1/第一趟归并之后,-2/第二趟归并之后,-3/第三趟归并之后}\node[anchor=east] at (-.6,\y){\lab};
+\foreach[count=\j from 0] \v in {{[49]},{[38]},{[65]},{[97]},{[76]},{[13]},{[27]}}\node at (\j,0){\v};
+\foreach[count=\j from 0] \v in {{[38},{49]},{[65},{97]},{[13},{76]},{[27]}}\node at (\j,-1){\v};
+\foreach[count=\j from 0] \v in {{[38},49,65,{97]},{[13},27,{76]}}\node at (\j,-2){\v};
+\foreach[count=\j from 0] \v in {{[13},27,38,49,65,76,{97]}}\node at (\j,-3){\v};
+\foreach \x in {0,2,4}{\draw (\x,-.22)--++(0,-.18)--++(1,0)--++(0,.18); \draw (\x+.5,-.4)--++(0,-.38);}
+\draw (6,-.22)--(6,-.78);
+\foreach \x/\z in {.55/2.48,4.55/6}{\draw (\x,-1.22)--++(0,-.2)-|(\z,-1.22); \draw ({(\x+\z)/2},-1.42)--++(0,-.36);}
+\draw (1.5,-2.21)--++(0,-.2)-|(5,-2.21); \draw (3.25,-2.41)--++(0,-.4);
+\end{tikzpicture}

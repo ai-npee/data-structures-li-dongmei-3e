@@ -1,0 +1,38 @@
+\DSPage{75}
+\noindent 数为第 0 层，则从主函数调用递归函数为进入第 1 层；从第 $i$ 层递归调用本函数为进入“下一层”，即第 $i+1$ 层。反之，退出第 $i$ 层递归应返回至“上一层”，即第 $i-1$ 层。为了保证递归函数正确执行，系统需设立一个“递归工作栈”作为整个递归函数运行期间使用的数据存储区。每一层递归所需信息构成一个工作记录，其中包括所有的实参、所有的局部变量，以及上一层的返回地址。每进入一层递归，就产生一个新的工作记录并将其压入栈顶。每退出一层递归，就从栈顶弹出一个工作记录，则当前执行层的工作记录必是递归工作栈栈顶的工作记录，称这个记录为“\DSTerm{活动记录}”。
+
+下面以图 3.10 所示的阶乘函数 Fact(4) 为例，介绍递归过程中递归工作栈和活动记录的使用。主函数调用 Fact(4)，当函数运行结束后，控制返回到 RetLoc1，在此处 $n$ 被赋为 24（即 $4!$）：
+\begin{tcolorbox}[enhanced,boxrule=0pt,frame hidden,colback=DSCodeBg,sharp corners,boxsep=1pt,left=0pt,right=0pt,top=0pt,bottom=0pt,before skip=1bp,after skip=1bp]
+\centering\begin{tikzpicture}[x=2mm,y=3.8mm,font=\fontsize{8.4bp}{11bp}\selectfont\ttfamily,inner sep=0pt,>=stealth]
+\node[anchor=base west] at (0,0){void main( )};
+\node[anchor=base west] at (0,-1){\{};
+\node[anchor=base west] at (2,-2){long n;};
+\node[anchor=base west] at (2,-3){n=Fact(4);};
+\node[anchor=base west] at (23,-2){//调用Fact (4)时记录进栈};
+\node[anchor=base west] at (23,-3){//返回地址RetLoc1在赋值语句};
+\node[anchor=base west] at (0,-5){\}};
+\node[anchor=east] (rl) at (-1,-4.1){RetLoc1};\draw[->](rl.east)-|(2.35,-3.2);
+\end{tikzpicture}\end{tcolorbox}
+\par 为说明方便起见，将阶乘函数改写为：
+\begin{tcolorbox}[enhanced,boxrule=0pt,frame hidden,colback=DSCodeBg,sharp corners,boxsep=1pt,left=0pt,right=0pt,top=0pt,bottom=0pt,before skip=1bp,after skip=1bp]
+\centering\begin{tikzpicture}[x=2mm,y=3.8mm,font=\fontsize{8.4bp}{11bp}\selectfont\ttfamily,inner sep=0pt,>=stealth]
+\node[anchor=base west] at (0,0){long Fact(long n)};
+\node[anchor=base west] at (0,-1){\{};
+\node[anchor=base west] at (2,-2){long temp;};
+\node[anchor=base west] at (2,-3){if (n==0) return 1;};
+\node[anchor=base west] at (2,-4){else temp=n*Fact(n-1);};
+\node[anchor=base west] at (25,-3){//活动记录退栈};
+\node[anchor=base west] at (25,-4){//活动记录进栈};
+\node[anchor=base west] at (25,-5){//返回地址RetLoc2在计算语句};
+\node[anchor=base west] at (2,-7){return temp;};
+\node[anchor=base west] at (25,-7){//活动记录退栈};
+\node[anchor=base west] at (0,-8){\}};
+\node[anchor=east] (rl) at (1.8,-6){RetLoc2};\draw[->](rl.east)-|(8.6,-4.2);
+\end{tikzpicture}\end{tcolorbox}
+\par 这里暂忽略局部变量 temp 的入栈和出栈情况。RetLoc2 是递归调用 Fact (n-1) 的返回地址，当 Fact(n-1) 结束后，返回到 RetLoc2，在此处计算 n*(n-1)!，然后将结果赋给临时变量 temp。
+
+主函数执行后依次启动了 5 个函数调用。图 3.10 所示为每次函数调用时活动记录的进栈过程。主程序外部调用 Fact(4) 的活动记录在栈底，Fact (1) 调用 Fact (0) 进栈的活动记录在栈顶。
+
+递归结束条件出现于函数 Fact(0) 的内部，执行 Fact(0) 引起了返回语句的执行。退出栈顶的活动记录，返回地址返回到上一层 Fact(1) 的调用递归处 RetLoc2，继续执行语句 temp=1*1，接着执行 return temp 又引起新的退栈操作。此退栈过程直至 Fact(4) 执行完毕后，将控制权转移给主函数为止，其过程如图 3.11 所示。
+\begin{center}\begin{minipage}[b]{.37\linewidth}\centering\input{pages/figures/p087-pushrecord}\DSFigCaption{3.10}{求解 $4!$ 活动记录的进栈过程}\end{minipage}\hfill
+\begin{minipage}[b]{.60\linewidth}\centering\input{pages/figures/p087-poprecord}\DSFigCaption{3.11}{求解 $4!$ 活动记录的退栈过程}\end{minipage}\end{center}

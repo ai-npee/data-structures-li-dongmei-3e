@@ -1,0 +1,43 @@
+\DSPage{225}
+④ 判断已进入过的房间数是否等于房间总数，若等于，返回 true，否则返回 false。
+
+【算法描述】
+\begin{DSCode}
+bool canVisitAllRooms(int** rooms, int roomsSize, int* roomsColSize)
+{//利用基于队列的广度优先搜索方法判断能否进入所有房间
+    int* visited = (int*)malloc(roomsSize * sizeof(int));
+    memset(visited, 0, sizeof(int) * roomsSize);
+    int* que = (int*)malloc(roomsSize * sizeof(int));
+    memset(que, 0, sizeof(int) * roomsSize);
+    int left = 0, right = 1, num = 0;
+    visited[0] = true;                      //记录房间是否已进入过
+    que[0] = 0;                             //记录待进入的房间编号
+    while (left < right)                    //que非空
+    {
+        int x = que[left++];                //从队列中取出一个房间编号
+        num++;                              //可进入房间数加1
+        for (int i = 0; i < roomsColSize[x]; i++)
+        {                                   //遍历房间x中的钥匙列表
+            if (!visited[rooms[x][i]])      //判断当前房间是否没有进入过
+            {
+                visited[rooms[x][i]] = true; //将当前房间标记为已进入过
+                que[right++] = rooms[x][i]; //将房间编号存入que中
+            }
+        }
+    }
+    if (num == roomsSize)           //判断可进入房间数是否等于房间总数，并返回结果
+        return true;
+    else
+        return false;
+}
+\end{DSCode}
+【算法分析】
+
+算法使用广度优先搜索来遍历所有房间，最坏情况下需要访问所有房间和房间中的钥匙，因此时间复杂度为 $O(n+m)$；算法使用了 visited 和 que 两个动态数组，大小为房间数，最坏情况下，所有房间都需要被访问，因此空间复杂度为 $O(n)$。其中，$n$ 为房间总数，$m$ 为所有房间中的钥匙总数。
+
+\DSSection{6.9}{小结}
+图是一种复杂的非线性数据结构，具有广泛的应用背景。本章主要内容如下。
+
+（1）根据不同的分类规则，图分为多种类型：无向图、有向图、完全图、连通图、强连通图、带权图（网）、稀疏图和稠密图等。邻接点、路径、回路、度、连通分量、生成树等是在图的算法设计中常用到的重要术语。
+
+（2）图的存储方式有两大类：以边集合方式表示和以链接方式表示。其中，以边集合方式表示的为邻接矩阵，以链接方式表示的包括邻接表、十字链表和邻接多重表。邻接矩阵借助二维数组来表示元素之间的关系，实现起来较为简单；邻接表、十字链表和邻接多重表都属于链式存储结构，实现起来较为复杂。在实际应用中具体采取哪种存储表示，可以根据图的类型和实际算法的基本思想进行选择。其中，邻接矩阵和邻接表是两种常用的存储结构，二者之间的%

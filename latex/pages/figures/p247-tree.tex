@@ -1,0 +1,38 @@
+\begin{center}\resizebox{.78\linewidth}{!}{\begin{tikzpicture}[x=.73cm,y=.66cm,font=\scriptsize,>=stealth,c/.style={draw,circle,minimum size=4.7mm,inner sep=.5pt}]
+\node[c](v6) at (4.4,0) {6};
+\node[c](v3) at (2.2,-1) {3};
+\node[c](v9) at (6.6,-1) {9};
+\node[c](v1) at (1.1,-2) {1};
+\node[c](v4) at (3.25,-2) {4};
+\node[c](v7) at (5.55,-2) {7};
+\node[c](v10) at (7.65,-2) {10};
+\node[c](v2) at (1.62,-3) {2};
+\node[c](v5) at (3.82,-3) {5};
+\node[c](v8) at (6.1,-3) {8};
+\node[c](v11) at (8.22,-3) {11};
+\draw(v6)--(v3);
+\draw(v6)--(v9);
+\draw(v3)--(v1);
+\draw(v3)--(v4);
+\draw(v9)--(v7);
+\draw(v9)--(v10);
+\draw(v1)--(v2);
+\draw(v4)--(v5);
+\draw(v7)--(v8);
+\draw(v10)--(v11);
+\node[draw,inner sep=1pt](ex0) at (0.62,-3) {${\sim}1$};\draw(v1)--(ex0);
+\node[draw,inner sep=1pt](ex1) at (1.18,-4) {$1{\sim}2$};\draw(v2)--(ex1);
+\node[draw,inner sep=1pt](ex2) at (2.08,-4) {$2{\sim}3$};\draw(v2)--(ex2);
+\node[draw,inner sep=1pt](ex3) at (2.8,-3) {$3{\sim}4$};\draw(v4)--(ex3);
+\node[draw,inner sep=1pt](ex4) at (3.41,-4) {$4{\sim}5$};\draw(v5)--(ex4);
+\node[draw,inner sep=1pt](ex5) at (4.28,-4) {$5{\sim}6$};\draw(v5)--(ex5);
+\node[draw,inner sep=1pt](ex6) at (5.12,-3) {$6{\sim}7$};\draw(v7)--(ex6);
+\node[draw,inner sep=1pt](ex7) at (5.7,-4) {$7{\sim}8$};\draw(v8)--(ex7);
+\node[draw,inner sep=1pt](ex8) at (6.56,-4) {$8{\sim}9$};\draw(v8)--(ex8);
+\node[draw,inner sep=1pt](ex9) at (7.22,-3) {$9{\sim}10$};\draw(v10)--(ex9);
+\node[draw,inner sep=1pt](ex10) at (7.8,-4) {$10{\sim}11$};\draw(v11)--(ex10);
+\node[draw,inner sep=1pt](ex11) at (8.66,-4) {$11{\sim}$};\draw(v11)--(ex11);
+\draw[dashed,->,transform canvas={yshift=1.1mm}](v6)--(v9);
+\draw[dashed,->,transform canvas={yshift=1.1mm}](v9)--(v10);
+\draw[dashed,->,transform canvas={yshift=1.1mm}](v10)--(ex9);
+\end{tikzpicture}}\end{center}

@@ -1,0 +1,19 @@
+\DSPage{280}
+\begin{DSCode}
+       else
+          break;
+    }
+    return ancestor;                         //返回最近公共祖先
+}
+\end{DSCode}
+【算法分析】\par
+算法运行所需时间与结点 $p$ 和 $q$ 在二叉排序树中的深度线性相关，最坏的情况下，树呈现链式结构，结点 $p$ 和 $q$ 是树的唯一叶子结点和另一个结点是该叶子结点的父结点，此时算法的时间复杂度为 $O(n)$，整体复杂度为 $O(n)$；算法不需要额外空间，因此空间复杂度为 $O(1)$。\par
+\noindent\textbf{【算法练习题7.2】}LeetCode 34 在排序数组中查找元素的第一个和最后一个位置 \ding{72}\ding{72}\par
+【问题描述】\par
+给定一个按照非递减顺序排列的整数数组 nums 和一个目标值 target，请找出给定目标值在数组中的开始位置和结束位置，如果数组中不存在目标值 target，返回 [-1, -1]，要求算法的时间复杂度为 $O(\log_2 n)$。\par
+【输入输出示例】\par
+输入：nums = [5, 7, 7, 8, 8, 10]，target = 8\par
+输出：[3, 4]\par
+【问题分析】\par
+由于给定的整数数组中的元素是按照非递减顺序排列的，因此，本题可以利用二分查找实现。查找给定目标值 target 在数组中的开始和结束位置，就是查找数组中第一个大于或等于 target 的元素的下标和第一个大于 target 的元素的下标减1，得到 target 在数组中的开始位置 leftIdx 和结束位置 rightIdx。leftIdx 和 rightIdx 的查找过程为，定义函数 binarySearch（nums，target，lower），通过两次调用该函数，实现对 nums 的两次二分查找，如果变量 lower 为 true，则查找数组中第一个大于等于 target 的元素下标，否则，查找第一个大于 target 的元素下标。若 leftIdx 小于或等于 rightIdx，rightIdx 小于数组长度，且 leftIdx 和 rightIdx 对应的元素都等于目标值，则返回左右边界 leftIdx 和 rightIdx，否则，数组中不存在 target，返回 [-1, -1]。具体实现步骤如图7.59所示。\par
+\begin{center}\input{pages/figures/p292-range.tex}\DSFigCaption{7.59}{LeetCode 34具体实现步骤}\end{center}

@@ -1,0 +1,34 @@
+\DSPage{274}
+\begin{center}\input{pages/figures/p286-chains.tex}\DSFigCaption{7.56}{用链地址法处理冲突时的散列表}\end{center}
+这种构造方法在具体实现时，依次计算各个关键字的散列地址，然后根据散列地址将关键字插入相应的链表。\par
+\DSSubsection{7.4.4}{散列表的查找}
+在散列表上进行查找的过程和创建散列表的过程基本一致。算法7.10描述了开放地址法（线性探测法）处理冲突的散列表的查找过程。\par
+下面以开放地址法为例，给出散列表的存储表示。\par
+\begin{DSCode}
+//-----开放地址法散列表的存储表示-----
+#define m 20                              //散列表的表长
+typedef struct{
+   KeyType key;                           //关键字项
+   InfoType otherinfo;                    //其他数据项
+}HashTable[m];
+\end{DSCode}
+\DSAlgorithm{7.10}{散列表的查找}
+【算法步骤】\par
+① 给定待查找的关键字 $key$，根据创建表时设定的散列函数计算 $H_0=H(key)$。\par
+② 若单元 $H_0$ 为空，则所查元素不存在。\par
+③ 若单元 $H_0$ 中元素的关键字为 $key$，则查找成功。\par
+\noindent\begin{minipage}[t]{.78\linewidth}④ 否则重复下述解决冲突的过程：\par
+● 按处理冲突的方法，计算下一个散列地址 $H_i$；\par
+● 若单元 $H_i$ 为空，则所查元素不存在；\par
+● 若单元 $H_i$ 中元素的关键字为 $key$，则查找成功。\par
+\end{minipage}\hfill\begin{minipage}[t]{.19\linewidth}\centering{\scriptsize 散列表的查找}\end{minipage}\par
+【算法描述】\par
+\begin{DSCode}
+#define NULLKEY 0                      //单元为空的标记
+int SearchHash(HashTable HT,KeyType key)
+{//在散列表HT中查找关键字为key的元素，若查找成功，返回散列表的单元标号，否则返回-1
+   H0=H(key);                          //根据散列函数H(key)计算散列地址
+   if(HT[H0].key==NULLKEY) return -1;   //若单元H0为空，则所查元素不存在
+   else if(HT[H0].key==key) return H0;  //若单元H0中元素的关键字为key，则查找成功
+   else
+\end{DSCode}

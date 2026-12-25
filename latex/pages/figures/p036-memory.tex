@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1cm,y=-1cm,font=\small]
+\node at(-1.25,-1){存储地址};\node at(.86,-1){内存状态};\node[align=center]at(2.95,-.85){数据元素在\\线性表中的位序};
+\draw(0,0)rectangle(1.95,5.65);\foreach\y in{.52,1.04,1.9,2.4,3.27,3.77,4.29,5.13}{\draw(0,\y)--(1.95,\y);}
+\foreach\y/\addr/\val/\seq in{.26/{b}/{a_1}/{1},.78/{b+l}/{a_2}/{2},1.47/{\vdots}/{\vdots}/{\vdots},2.16/{b+(i-1)l}/{a_i}/{i},2.85/{\vdots}/{\vdots}/{\vdots},3.52/{b+(n-1)l}/{a_n}/{n},4.03/{b+nl}/{}/{},4.72/{\vdots}/{}/{},5.40/{b+(\mathrm{maxlen}-1)l}/{}/{}}{
+\node[anchor=west]at(-1.95,\y){\(\addr\)};\node at(.9,\y){\(\val\)};\node at(2.48,\y){\(\seq\)};}
+\draw(2.07,3.77)..controls(2.14,3.8)and(2.16,3.83)..(2.16,3.9)--(2.16,4.61)..controls(2.16,4.67)and(2.2,4.7)..(2.23,4.71)..controls(2.2,4.73)and(2.16,4.76)..(2.16,4.81)--(2.16,5.53)..controls(2.15,5.6)and(2.13,5.64)..(2.07,5.65);\node[right]at(2.23,4.71){空闲};
+\end{tikzpicture}

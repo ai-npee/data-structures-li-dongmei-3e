@@ -1,0 +1,59 @@
+\DSPage{69}
+\par\noindent\begin{minipage}[t]{.62\linewidth}\vspace{0pt}
+\DSAlgorithm{3.6}{链栈的入栈}
+\par【算法步骤】
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},nosep]
+\item 为入栈元素 e 分配空间，用指针 p 指向。
+\item 将新结点数据域置为 e。
+\item 将新结点插入栈顶。
+\item 修改栈顶指针为 p。
+\end{enumerate}
+\end{minipage}\hfill\begin{minipage}[t]{.30\linewidth}\vspace{0pt}
+\begin{center}\resizebox{\linewidth}{!}{\input{pages/figures/p081-pop}}\DSFigCaption{3.6}{链栈的出栈过程}\end{center}
+\end{minipage}\par
+\noindent【算法描述】
+\begin{DSCode}
+Status Push(LinkStack &S, SElemType e)
+{//在栈顶插入元素e
+   p=new StackNode;           //生成新结点
+   p->data=e;                 //将新结点数据域置为e
+   p->next=S;                 //将新结点插入栈顶
+   S=p;                       //修改栈顶指针为p
+   return OK;
+}
+\end{DSCode}
+\DSParaTitle{3．出栈}
+和顺序栈一样，链栈在出栈前也需要判断栈是否为空，不同的是，链栈在出栈后需要释放出栈元素的栈顶空间，如图 3.6 所示。
+
+\DSAlgorithm{3.7}{链栈的出栈}
+\par【算法步骤】\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont 链栈的出栈}
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},nosep]
+\item 判断栈是否为空，若空则返回 ERROR。
+\item 将栈顶元素赋给 e。
+\item 临时保存栈顶元素的空间，以备释放。
+\item 修改栈顶指针，指向新的栈顶元素。
+\item 释放原栈顶元素的空间。
+\end{enumerate}
+\noindent【算法描述】
+\begin{DSCode}
+Status Pop(LinkStack &S,SElemType &e)
+{//删除S的栈顶元素，用e返回其值
+   if(S==NULL) return ERROR;    //栈空
+   e=S->data;                   //将栈顶元素赋给e
+   p=S;                         //用p临时保存栈顶元素空间，以备释放
+   S=S->next;                   //修改栈顶指针
+   delete p;                    //释放原栈顶元素的空间
+   return OK;
+}
+\end{DSCode}
+\DSParaTitle{4．取栈顶元素}
+与顺序栈一样，当栈非空时，取栈顶元素操作返回当前栈顶元素的值，栈顶指针 S 保持不变。
+\DSAlgorithm{3.8}{取链栈的栈顶元素}
+\par【算法描述】\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont 取栈顶元素}
+\begin{DSCode}
+SElemType GetTop(LinkStack S)
+{//返回S的栈顶元素，不修改栈顶指针
+   if(S!=NULL)             //栈非空
+      return S->data;      //返回栈顶元素的值，栈顶指针不变
+}
+\end{DSCode}

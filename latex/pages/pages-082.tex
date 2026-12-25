@@ -1,0 +1,36 @@
+\DSPage{82}
+链队列的操作即为单链表插入和删除操作的特殊情况，只是需进一步修改尾指针或头指针。下面给出链队列初始化、入队、出队操作的实现。
+\DSParaTitle{1．初始化}
+链队的初始化操作就是构造一个只有一个头结点的空队，如图 3.16（a）所示。
+\DSAlgorithm{3.16}{链队的初始化}
+\par【算法步骤】\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont 链队的初始化}
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},nosep]
+\item 生成新结点作为头结点，队头和队尾指针指向此结点。
+\item 头结点的指针域置空。
+\end{enumerate}
+\noindent【算法描述】
+\begin{DSCode}
+Status InitQueue(LinkQueue & Q)
+{//构造一个空队列Q
+   Q.front=Q.rear=new QNode;    //生成新结点作为头结点，队头和队尾指针指向此结点
+   Q.front->next=NULL;          //头结点的指针域置空
+   return OK;
+}
+\end{DSCode}
+\DSParaTitle{2．入队}
+和循环队列的入队操作不同的是，链队列在入队前不需要判断队是否满，只需要为入队元素动态分配一个结点空间，如图 3.16（b）和图 3.16（c）所示。
+\begin{center}\input{pages/figures/p094-pointer}\DSFigCaption{3.16}{队列运算指针变化状况}\end{center}
+\DSAlgorithm{3.17}{链队列的入队}
+\par【算法步骤】\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont 链队的入队}
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},nosep]
+\item 为入队元素分配结点空间，用指针 p 指向。
+\item 将新结点数据域置为 e。
+\item 将新结点插入到队尾。
+\item 修改队尾指针为 p。
+\end{enumerate}
+\noindent【算法描述】
+\begin{DSCode}
+Status EnQueue(LinkQueue & Q,QElemType e)
+{//插入元素e为Q的新的队尾元素
+   p=new QNode;              //为入队元素分配结点空间，用指针p指向
+\end{DSCode}

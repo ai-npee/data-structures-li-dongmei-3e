@@ -1,0 +1,26 @@
+\DSPage{117}
+\noindent $t_6\ne t_1$，而且 next [1]=0，所以 next [7]=1，而因为 $t_7=t_1$，则 next [8]=2。
+\begin{center}\input{pages/figures/p129-next}\DSFigCaption{4.12}{模式串的next函数值}\end{center}
+根据上述分析所得结果即式（4-6）、式（4-9）、式（4-11）和式（4-12），仿照KMP算法，可得到求 next 函数值的算法，如算法4.3所示。
+
+\DSAlgorithm{4.3}{计算next函数值}
+【算法描述】\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont 计算 next 函数值}
+\begin{DSCode}
+void get_next(SString T,int next[])
+{//求模式串T的next函数值并将其存入数组next
+   i=1;next[1]=0;j=0;
+   while(i<T.length)
+   {
+     if(j==0||T.ch[i]==T.ch[j]){++i;++j;next[i]=j;}
+     else j=next[j];
+   }
+}
+\end{DSCode}
+算法4.3的时间复杂度为 $O(m)$。通常，模式串的长度 $m$ 比主串的长度 $n$ 要小得多，因此，对整个匹配算法来说，所增加的这点儿运算时间是值得的。
+
+最后，要说明以下两点。
+
+（1）虽然BF算法的时间复杂度是 $O(n\times m)$，但在一般情况下，其实际的执行时间近似于 $O(n+m)$，因此至今仍被采用。KMP算法仅当模式与主串之间存在许多“部分匹配”的情况下，才显得比BF算法快得多。但是KMP算法的最大特点是指示主串的指针不需回溯，整个匹配过程中，对主串仅需从头至尾查找一遍，这对处理从外设输入的庞大文件很有效，可以边读入边匹配，而无须回头重读。
+
+（2）前面定义的 next 函数在某些情况下尚有缺陷。例如模式“aaaab”在和主串“aaabaaaab”匹配时，当 $i=4$、$j=4$ 时 $\mathrm{s.ch}[4]\ne\mathrm{t.ch}[4]$，由 next[$j$] 的指示还需进行 $i=4$ 和 $j=3$、$i=4$ 和 $j=2$、$i=4$ 和 $j=1$ 这3次比较。实际上，因为模式中第 $1\sim3$ 个字符和第4个字符都相等，因此不需要再和主串中第4个字符相比较，而可以将模式连续向右滑动4个字符的位置直接进行 $i=5$、$j=1$ 时的字符比较。这就是说，若按上述定义得到 $\mathrm{next}[j]=k$，而模式中 $t_j=t_k$，则当主串中字符 $s_i$ 和 $t_j$ 不等时，不需要再和 $t_k$ 进行比较，而直接和 $t_{\mathrm{next}[k]}$ 进行比较，换句话说，此时的 next[$j$] 应和 next[$k$] 相同。由此可得，计算 next 函数修正值的算法如算法4.4所示，next 函数修正值的计算结果如图4.13所示。此时匹配算法不变。
+\begin{center}\begin{tabular}{c|ccccc}$j$&1&2&3&4&5\\\hline 模式串&a&a&a&a&b\\next[$j$]&0&1&2&3&4\\nextval[$j$]&0&0&0&0&4\end{tabular}\DSFigCaption{4.13}{next函数修正值}\end{center}

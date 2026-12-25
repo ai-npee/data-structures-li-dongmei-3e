@@ -1,0 +1,50 @@
+\DSPage{233}
+\begingroup\fontsize{9.68bp}{14.4bp}\selectfont
+② 当 $\mathrm{low}\mathrel{\texttt{<=}}\mathrm{high}$ 时，循环执行以下操作：
+
+$\bullet$\quad mid 取 low 和 high 的中间值；
+
+$\bullet$\quad 将给定值 key 与中间位置记录的关键字进行比较，若相等则查找成功，返回中间位置 mid；
+
+$\bullet$\quad 若不相等则利用中间位置记录将表对分成前、后两个子表。如果 key 比中间位置记录的关键字小，则 high 取为 $\mathrm{mid}-1$，否则 low 取为 $\mathrm{mid}+1$。
+
+③ 循环结束，说明查找区间为空，则查找失败，返回0。
+
+【算法描述】
+\begin{DSCode}
+int Search_Bin(SSTable ST,KeyType key)
+{//在有序表ST中折半查找其关键字等于key的数据元素。若找到，则函数值为该元素在表中的位置，否则为0
+  low=1;high=ST.length;                 //置查找区间初值
+  while(low<=high)
+  {
+    mid=(low+high)/2;
+    if(key==ST.R[mid].key) return mid;  //找到待查元素
+    else if(key<ST.R[mid].key) high=mid-1; //继续在前一子表进行查找
+    else low=mid+1;                     //继续在后一子表进行查找
+  }                                     //while
+  return 0;                             //表中不存在待查元素
+}
+\end{DSCode}
+本算法很容易理解，唯一需要注意的是，循环执行的条件是 $\mathrm{low}\mathrel{\texttt{<=}}\mathrm{high}$，而不是 $\mathrm{low}<\mathrm{high}$，因为 $\mathrm{low}\mathrel{\texttt{==}}\mathrm{high}$ 时，查找区间还有最后一个结点，还要进一步比较。
+
+算法7.3很容易改写成递归程序，递归函数的参数除了 ST 和 key 之外，还需要加上 low 和 high，请读者自行实现折半查找的递归算法。
+
+\DSExample{7.1}{已知如下包含11个数据元素的有序表（关键字即数据元素的值）：}
+\[(5,16,20,27,30,36,44,55,60,67,71)\]
+请给出查找关键字为27和65的数据元素的折半查找过程。
+
+假设指针 low 和 high 分别指示待查元素所在范围的下界和上界，指针 mid 指示区间的中间位置，即 $\mathrm{mid}=\lfloor(\mathrm{low}+\mathrm{high})/2\rfloor$。在此例中，low 和 high 的初值分别为1和11，即 $[1,11]$ 为待查范围，mid 初值为6。
+
+查找关键字 $\mathrm{key}=27$ 的折半查找过程如图7.1（a）所示。
+
+首先令给定值 $\mathrm{key}=27$ 与中间位置的数据元素的关键字 ST.R[mid].key 相比较，因为 $36>27$，说明待查元素若存在，必在区间 $[\mathrm{low},\mathrm{mid}-1]$ 内，则令指针 high 指向第 $\mathrm{mid}-1$ 个元素，$\mathrm{high}=5$，重新求得 $\mathrm{mid}=\lfloor(1+5)/2\rfloor=3$。
+
+然后仍令 key 和 ST.R[mid].key 相比较，因为 $20<27$，说明待查元素若存在，必在区间 $[\mathrm{mid}+1,\mathrm{high}]$ 内，则令指针 low 指向第 $\mathrm{mid}+1$ 个元素，$\mathrm{low}=4$ 求得 mid 的新值为4，比较 key 和 ST.R[mid].key，因为相等，则查找成功，返回所查元素在表中的序号，即指针 mid 的值4。
+
+查找关键字 $\mathrm{key}=65$ 的折半查找过程如图7.1（b）所示。
+
+查找过程同上，只是在图7.1（b）中的最后一趟查找时，因为 $\mathrm{low}>\mathrm{high}$，查找区间不存在，则说明表中没有关键字等于65的元素，查找失败，返回0。
+
+【算法分析】
+
+折半查找过程可用二叉树来描述。树中每一结点对应表中一个记录，但结点值不是记录的关键字，而是记录在表中的位置序号。把当前查找区间的中间位置作为根，把左子表和右子表\par\endgroup

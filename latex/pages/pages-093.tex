@@ -1,0 +1,12 @@
+\DSPage{93}
+解释：\texttt{"lee(t(co)de)"}，\texttt{"lee(t(c)ode)"} 也是一个可行答案。
+\par【问题分析】
+\par 本题可以在遍历字符串过程中，利用栈统计出需要删除的括号，将其在原字符串中标记为 -1。具体做法为遍历字符串，若遇到“(”，则将其下标入栈；若遇到“)”，且栈为空，则将其在原字符串中标记为 -1，否则，说明该“)”与栈顶的“(”匹配，弹出栈顶元素。遍历结束后，处理栈中剩余的“(”，将其在原字符串中标记为 -1。遍历修改后的字符串，将不是 -1 的元素即有效括号存入字符串 news，返回有效括号字符串 news 即可。具体实现步骤如图 3.18 所示。
+\begin{center}\input{pages/figures/p105-valid}\DSFigCaption{3.18}{LeetCode 1249 具体实现步骤}\end{center}
+\noindent【算法步骤】
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},nosep]
+\item 遍历字符串 s，循环执行以下操作：
+\begin{itemize}[nosep]\item 若字符为小写字母，则跳出本次循环；\item 若字符为“(”，则将下标入栈；\item 若字符为“)”，首先判断栈是否为空，若栈为空，则将其在原字符串中标记为 -1，否则弹出栈顶元素。\end{itemize}
+\item 将栈中剩余字符在原字符串中标记为 -1。
+\item 遍历修改后的字符串 s，将不是 -1 的元素即有效括号存入 news。
+\end{enumerate}

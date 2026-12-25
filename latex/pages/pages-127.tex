@@ -1,0 +1,45 @@
+\DSPage{127}
+【输入输出示例】
+
+输入："A man, a plan, a canal: Panama"
+
+输出：true
+
+解释："amanaplanacanalpanama" 是回文串。
+
+【问题分析】
+
+\par\noindent\begin{minipage}[t]{.455\linewidth}\vspace{0pt}本题可以在原字符串 s 上使用 left 和 right 两个指针。初始时，left 指向字符串第一个字符，right 指向最后一个字符。若 left 所指字符为非字母数字字符，则将 left 向右移动，直到 left 指向一个字母或数字字符；若 right 所指字符为非字母数字字符，则将 right 向左移动，直到 right 指向一个字母或数字字符。然后判断两个指针所指的字符转换为小写之后是否相同，若相同，则继续移动，直到 left>=right，并返回 true，若不同，则返回 false。具体实现步骤如图4.23所示。\end{minipage}\hfill\begin{minipage}[t]{.525\linewidth}\vspace{0pt}\centering \resizebox{\linewidth}{!}{\input{pages/figures/p139-pal}}\DSFigCaption{4.23}{LeetCode 125具体实现步骤}\end{minipage}\par
+
+【算法步骤】
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},nosep,leftmargin=0pt,itemindent=3.1em,labelsep=.25em]
+\item 定义 left 和 right 两个指针，初始时 left 指向第一个字符，right 指向最后一个字符。
+\item 遍历字符串 s，当 left < right 时，循环执行以下操作：
+\begin{itemize}[nosep,leftmargin=0pt,itemindent=3.4em,labelsep=.4em,label={\textcolor{DSBlue}{\textbullet}}]
+\item 若 left 所指字符为非字母数字字符，则将其向右移动一步，并循环执行此操作，直到 left 所指字符为字母或数字字符；
+\item 若 right 所指字符为非字母数字字符，则将其向左移动一步，并循环执行此操作，直到 right 所指字符为字母或数字字符；
+\item 若 left 和 right 所指字符转换为小写后不同，则返回 false；
+\item 若 left 和 right 所指字符转换为小写后相同，则 left 向右移动一步，right 向左移动一步。
+\end{itemize}
+\item left>=right，遍历完字符串 s，返回 true。
+\end{enumerate}
+【算法描述】
+\begin{DSCode}
+bool isPalindrome(char * s)
+{//验证回文串
+   int n = strlen(s);
+   int left = 0, right = n-1;
+   while (left < right)                         //遍历字符串s
+   {
+      while (left < right && !isalnum(s[left])) //left所指字符为非字母数字字符
+          ++left;                               //右移一步
+      while (left < right && !isalnum(s[right])) //right所指字符为非字母数字字符
+          --right;                              //左移一步
+      if (left < right)
+      {
+          if (tolower(s[left]) != tolower(s[right])) //所指字符不同，返回false
+              return false;
+          ++left;                               //所指字符相同，移动left和right
+          --right;
+      }
+\end{DSCode}

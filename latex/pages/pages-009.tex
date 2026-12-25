@@ -1,0 +1,59 @@
+\DSPage{9}
+\begin{quote}\ttfamily
+开关语句 switch（表达式）\\
+\hspace*{5em}\{\\
+\hspace*{7em}case 值1: 语句序列1 ;break;\\
+\hspace*{7em}case 值2: 语句序列2 ;break;\\
+\hspace*{7em}…\\
+\hspace*{7em}case 值\(n\): 语句序列\(n\);break;\\
+\hspace*{7em}default: 语句序列\(n\)+1;\\
+\hspace*{5em}\}
+\end{quote}
+（7）循环语句：
+\begin{quote}\ttfamily
+for 语句\hspace{4em}for（表达式1；条件；表达式2）语句；\\
+while 语句\hspace{3em}while（条件）语句；\\
+do-while 语句\quad do \{\\
+\hspace*{9em}语句序列；\\
+\hspace*{9em}\} while（条件）；
+\end{quote}
+（8）结束语句：
+\begin{quote}\ttfamily
+函数结束语句\quad return 表达式；\\
+\phantom{函数结束语句\quad}return;\\
+\phantom{函数结束语句\quad}case 或循环结束语句 break;\\
+\phantom{函数结束语句\quad}异常结束语句 exit（异常代码）；
+\end{quote}
+（9）输入输出语句使用C++流式输入输出的形式：
+\begin{quote}\ttfamily
+输入语句\quad cin>>变量1>>…>>变量\(n\);\\
+输出语句\quad cout<<表达式1<<…<<表达式\(n\);
+\end{quote}
+（10）基本函数：
+\begin{quote}\ttfamily
+求最大值\quad Max（表达式1,…, 表达式\(n\)）\\
+求最小值\quad Min（表达式1,…, 表达式\(n\)）
+\end{quote}
+下面以复数为例，给出一个完整的抽象数据类型的定义、表示和实现。
+
+（1）定义部分：
+\begin{DSCode}
+ADT Complex {
+   数据对象：D={e1,e2|e1,e2∈R,R是实数集}
+   数据关系：S={<e1,e2>|e1是复数的实部，e2 是复数的虚部}
+   基本操作：
+     Creat(&C,x,y)
+       操作结果：构造复数 C，其实部和虚部分别被赋予参数 x 和 y 的值。
+     GetReal(C)
+       初始条件：复数 C 已存在。
+       操作结果：返回复数 C 的实部值。
+     GetImag(C)
+       初始条件：复数 C 已存在。
+       操作结果：返回复数 C 的虚部值。
+     Add(C1,C2)
+       初始条件：C1，C2 是复数。
+       操作结果：返回两个复数 C1 和 C2 的和。
+     Sub(C1,C2)
+       初始条件：C1，C2 是复数。
+       操作结果：返回两个复数 C1 和 C2 的差。
+\end{DSCode}

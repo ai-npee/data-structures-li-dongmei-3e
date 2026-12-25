@@ -1,0 +1,31 @@
+\DSPage{118}
+\DSAlgorithm{4.4}{计算next函数修正值}
+【算法描述】\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont 计算 next 函数修正值}
+\begin{DSCode}
+void get_nextval(SString T,int nextval[])
+{//求模式串T的next函数修正值并将之存入数组nextval
+   i=1;nextval[1]=0;j=0;
+   while(i<T.length)
+   {
+     if(j==0||T.ch[i]==T.ch[j])
+     {
+       ++i;++j;
+       if(T.ch[i]!=T.ch[j]) nextval[i]=j;
+       else nextval[i]=nextval[j];
+     }
+     else j=nextval[j];
+   }
+}
+\end{DSCode}
+\DSSection{4.4}{数组}
+\DSSubsection{4.4.1}{数组的类型定义}
+数组是由类型相同的数据元素构成的有序集合，每个元素称为数组元素，每个元素受 $n$（$n\geqslant1$）个线性关系的约束，每个元素在 $n$ 个线性关系中的序号 $i_1,i_2,\cdots,i_n$ 称为该元素的下标，可以通过下标访问该数据元素。因为数组中每个元素处于 $n$（$n\geqslant1$）个关系中，故称该数组为 $n$ 维数组。数组可以看成线性表的推广，其特点是结构中的元素本身可以是具有某种结构的数据，但属于同一数据类型。
+
+例如，一维数组可以看成一个线性表，二维数组可以看成数据元素是线性表的线性表。图4.14（a）所示的二维数组可以看成一个线性表：
+\input{pages/figures/p130-arrays}
+\[ A=(a_0,a_1,\cdots,a_p)\qquad(p=m-1\text{或}n-1) \]
+其中每个数据元素 $a_j$ 是一个列向量形式的线性表（见图4.14（b））：
+\[a_j=(a_{0j},a_{1j},\cdots,a_{m-1,j})\qquad 0\leqslant j\leqslant n-1\]
+或者 $a_i$ 是一个行向量形式的线性表（见图4.14（c））：
+\[a_i=(a_{i0},a_{i1},\cdots,a_{i,n-1})\qquad 0\leqslant i\leqslant m-1\]
+在 C 语言中，一个二维数组类型可以定义为其分量类型为一维数组类型的一维数组类型，也就是说，

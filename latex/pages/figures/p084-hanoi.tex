@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=7.5mm,y=7.5mm, font=\scriptsize]
+\foreach \r in {0,1,2,3}{
+ \begin{scope}[yshift=-\r*14mm]
+ \foreach \x/\tagname in {0/A,1.95/B,3.90/C}{
+ \draw[line width=.7pt] (\x-.85,0)--(\x+.85,0);
+ \draw[double=white,double distance=.45pt,rounded corners=.3pt] (\x,.02)--(\x,1.28);
+ \node[below] at (\x,-.02){\tagname}; }
+ \end{scope}}
+\foreach \x/\r/\lev/\rad in {0/0/0/.68,0/0/1/.55,0/0/2/.42,0/0/3/.30,0/1/0/.68,1.95/1/0/.55,1.95/1/1/.42,1.95/1/2/.30,3.9/2/0/.68,1.95/2/0/.55,1.95/2/1/.42,1.95/2/2/.30,3.9/3/0/.68,3.9/3/1/.55,3.9/3/2/.42,3.9/3/3/.30}{
+ \begin{scope}[yshift=-\r*14mm]
+ \draw[rounded corners=1.4pt,fill=white,line width=.25pt] (\x-\rad,.145*\lev+.02) rectangle (\x+\rad,.145*\lev+.16);
+ \draw[rounded corners=.7pt,line width=.25pt] (\x+\rad-.10,.145*\lev+.035) to[bend left=35] (\x+\rad-.10,.145*\lev+.145);
+ \end{scope}}
+\end{tikzpicture}

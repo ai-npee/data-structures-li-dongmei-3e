@@ -1,0 +1,7 @@
+\begin{tikzpicture}[>=Latex,font=\small]
+\draw(0,0)--(4,0);\draw(0,.64)--(4,.64);
+\foreach \x/\v in{.65/1,1.33/2,2.01/3,3.34/n}{\node at(\x,.32){\(a_{\v}\)};}\node at(2.65,.32){\(\cdots\)};
+\draw[->](-.20,.32)--(-1.64,.32);\draw[<-](4.10,.32)--(5.52,.32);
+\node[anchor=south]at(-.85,.32){出队列};\node[anchor=south]at(4.88,.32){入队列};
+\foreach \x/\t in{.65/头,3.34/尾}{\draw(\x,0)--(\x,-.44);\node[align=center,anchor=north]at(\x,-.44){队\\\t};}
+\end{tikzpicture}

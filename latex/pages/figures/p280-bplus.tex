@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=.68cm,y=.61cm,font=\scriptsize,bn/.style={draw,rounded corners=5pt,inner xsep=3pt,inner ysep=2pt,minimum width=7mm,fill=white}]
+\node[bn] (root) at (0.8,0) {59\quad 97};
+\node[bn] (a) at (-1.6,-1.4) {15\;44\;59};
+\node[bn] (b) at (3.1,-1.4) {72\quad97};
+\node[bn] (l0) at (-4.1,-2.95) {10\quad15};
+\node[bn] (l1) at (-2.05,-2.95) {21\,37\,44};
+\node[bn] (l2) at (0,-2.95) {51\quad59};
+\node[bn] (l3) at (2.05,-2.95) {63\quad72};
+\node[bn] (l4) at (4.1,-2.95) {85\,91\,97};
+\draw (root)--(a);
+\draw (root)--(b);
+\draw (a)--(l0);
+\draw (a)--(l1);
+\draw (a)--(l2);
+\draw (b)--(l3);
+\draw (b)--(l4);
+\draw (l0)--(l1);
+\draw (l1)--(l2);
+\draw (l2)--(l3);
+\draw (l3)--(l4);
+
+\draw[->] ([xshift=4mm,yshift=8mm]root.north) node[right]{root} .. controls +(-.55,-.55) and +(.5,.7) .. (root.north);
+\draw[->] ([yshift=8mm]l0.north) node[right]{sqt} .. controls +(-1.2,-.65) and +(-.9,0) .. (l0.west);
+\draw ([xshift=-2.3mm]l0.south)--++(0,-.34);
+\draw ([xshift=2.3mm]l0.south)--++(0,-.34);
+\draw ([xshift=-2.2mm]l1.south)--++(0,-.34);
+\draw ([xshift=0mm]l1.south)--++(0,-.34);
+\draw ([xshift=2.2mm]l1.south)--++(0,-.34);
+\draw ([xshift=-2.3mm]l2.south)--++(0,-.34);
+\draw ([xshift=2.3mm]l2.south)--++(0,-.34);
+\draw ([xshift=-2.3mm]l3.south)--++(0,-.34);
+\draw ([xshift=2.3mm]l3.south)--++(0,-.34);
+\draw ([xshift=-2.2mm]l4.south)--++(0,-.34);
+\draw ([xshift=0mm]l4.south)--++(0,-.34);
+\draw ([xshift=2.2mm]l4.south)--++(0,-.34);
+\end{tikzpicture}

@@ -1,0 +1,79 @@
+\resizebox{.495\linewidth}{!}{\begin{tikzpicture}[x=.77cm,y=.48cm,font=\scriptsize]
+\draw(0,0)rectangle(6,1);\foreach \x in {1,...,5}{\draw(\x,0)--(\x,1);}
+\foreach \x/\v in {0/5,1/7,2/7,3/8,4/8,5/10}{\node at(\x+.5,.5){\v};\node at(\x+.5,-.58){\x};}
+\node[anchor=west] at(6,.5){target = 8};
+\fill[gray!38] (2.79+.43,-1.9)--(2.79+.57,-1.9)--(2.79+.57,-1.57)--(2.79+.68,-1.57)--(2.79+.5,-1.17)--(2.79+.32,-1.57)--(2.79+.43,-1.57)--cycle;\draw[very thin] (3.290,-1.90)--(2.700,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (2.700,-2.39){left};
+\fill[gray!65] (3.19+.43,-1.9)--(3.19+.57,-1.9)--(3.19+.57,-1.57)--(3.19+.68,-1.57)--(3.19+.5,-1.17)--(3.19+.32,-1.57)--(3.19+.43,-1.57)--cycle;\draw[very thin] (3.690,-1.90)--(3.600,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (3.600,-2.39){right};
+\fill[gray!38] (4+.43,-1.9)--(4+.57,-1.9)--(4+.57,-1.57)--(4+.68,-1.57)--(4+.5,-1.17)--(4+.32,-1.57)--(4+.43,-1.57)--cycle;\draw[very thin] (4.500,-1.90)--(4.800,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (4.800,-2.39){mid};
+\node[align=center,text width=6.25cm,font=\tiny] at(3.15,-4.17){（e）nums[mid]等于target且lower为true，令right = mid $-1$};\end{tikzpicture}}\hfill\resizebox{.495\linewidth}{!}{\begin{tikzpicture}[x=.77cm,y=.48cm,font=\scriptsize]
+\draw(0,0)rectangle(6,1);\foreach \x in {1,...,5}{\draw(\x,0)--(\x,1);}
+\foreach \x/\v in {0/5,1/7,2/7,3/8,4/8,5/10}{\node at(\x+.5,.5){\v};\node at(\x+.5,-.58){\x};}
+\node[anchor=west] at(6,.5){target = 8};
+\fill[gray!38] (2.69+.43,-1.9)--(2.69+.57,-1.9)--(2.69+.57,-1.57)--(2.69+.68,-1.57)--(2.69+.5,-1.17)--(2.69+.32,-1.57)--(2.69+.43,-1.57)--cycle;\draw[very thin] (3.190,-1.90)--(2.550,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (2.550,-2.39){left};
+\fill[gray!38] (3+.43,-1.9)--(3+.57,-1.9)--(3+.57,-1.57)--(3+.68,-1.57)--(3+.5,-1.17)--(3+.32,-1.57)--(3+.43,-1.57)--cycle;\draw[very thin] (3.500,-1.90)--(3.560,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (3.560,-2.39){mid};
+\fill[gray!65] (3.3+.43,-1.9)--(3.3+.57,-1.9)--(3.3+.57,-1.57)--(3.3+.68,-1.57)--(3.3+.5,-1.17)--(3.3+.32,-1.57)--(3.3+.43,-1.57)--cycle;\draw[very thin] (3.800,-1.90)--(4.650,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (4.650,-2.39){right};
+\node[align=center,text width=6.25cm,font=\tiny] at(3.15,-4.17){（f）重新获取mid的值};\end{tikzpicture}}\par
+\resizebox{.495\linewidth}{!}{\begin{tikzpicture}[x=.77cm,y=.48cm,font=\scriptsize]
+\draw(0,0)rectangle(6,1);\foreach \x in {1,...,5}{\draw(\x,0)--(\x,1);}
+\foreach \x/\v in {0/5,1/7,2/7,3/8,4/8,5/10}{\node at(\x+.5,.5){\v};\node at(\x+.5,-.58){\x};}
+\node[anchor=west] at(6,.5){target = 8};
+\fill[gray!38] (2.68+.43,-1.9)--(2.68+.57,-1.9)--(2.68+.57,-1.57)--(2.68+.68,-1.57)--(2.68+.5,-1.17)--(2.68+.32,-1.57)--(2.68+.43,-1.57)--cycle;\draw[very thin] (3.180,-1.90)--(2.550,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (2.550,-2.39){left};
+\fill[gray!38] (3+.43,-1.9)--(3+.57,-1.9)--(3+.57,-1.57)--(3+.68,-1.57)--(3+.5,-1.17)--(3+.32,-1.57)--(3+.43,-1.57)--cycle;\draw[very thin] (3.500,-1.90)--(3.560,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (3.560,-2.39){mid};
+\fill[gray!65] (3.31+.43,-1.9)--(3.31+.57,-1.9)--(3.31+.57,-1.57)--(3.31+.68,-1.57)--(3.31+.5,-1.17)--(3.31+.32,-1.57)--(3.31+.43,-1.57)--cycle;\draw[very thin] (3.810,-1.90)--(4.650,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (4.650,-2.39){right};
+\node at(2.8,-3.18){leftIdx = 3};
+\node[align=center,text width=6.25cm,font=\tiny] at(3.15,-4.17){（g）得到leftIdx的值};\end{tikzpicture}}\hfill\resizebox{.495\linewidth}{!}{\begin{tikzpicture}[x=.77cm,y=.48cm,font=\scriptsize]
+\draw(0,0)rectangle(6,1);\foreach \x in {1,...,5}{\draw(\x,0)--(\x,1);}
+\foreach \x/\v in {0/5,1/7,2/7,3/8,4/8,5/10}{\node at(\x+.5,.5){\v};\node at(\x+.5,-.58){\x};}
+\node[anchor=west] at(6,.5){target = 8};
+\fill[gray!38] (0+.43,-1.9)--(0+.57,-1.9)--(0+.57,-1.57)--(0+.68,-1.57)--(0+.5,-1.17)--(0+.32,-1.57)--(0+.43,-1.57)--cycle;\draw[very thin] (0.500,-1.90)--(0.500,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (0.500,-2.39){left};
+\fill[gray!65] (5+.43,-1.9)--(5+.57,-1.9)--(5+.57,-1.57)--(5+.68,-1.57)--(5+.5,-1.17)--(5+.32,-1.57)--(5+.43,-1.57)--cycle;\draw[very thin] (5.500,-1.90)--(5.550,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (5.550,-2.39){right};
+\node at(2.8,-3.18){leftIdx = 3};
+\node[align=center,text width=6.25cm,font=\tiny] at(3.15,-4.17){（h）初始时left和reight分别指向数组两端};\end{tikzpicture}}\par
+\resizebox{.495\linewidth}{!}{\begin{tikzpicture}[x=.77cm,y=.48cm,font=\scriptsize]
+\draw(0,0)rectangle(6,1);\foreach \x in {1,...,5}{\draw(\x,0)--(\x,1);}
+\foreach \x/\v in {0/5,1/7,2/7,3/8,4/8,5/10}{\node at(\x+.5,.5){\v};\node at(\x+.5,-.58){\x};}
+\node[anchor=west] at(6,.5){target = 8};
+\fill[gray!38] (0+.43,-1.9)--(0+.57,-1.9)--(0+.57,-1.57)--(0+.68,-1.57)--(0+.5,-1.17)--(0+.32,-1.57)--(0+.43,-1.57)--cycle;\draw[very thin] (0.500,-1.90)--(0.500,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (0.500,-2.39){left};
+\fill[gray!38] (2+.43,-1.9)--(2+.57,-1.9)--(2+.57,-1.57)--(2+.68,-1.57)--(2+.5,-1.17)--(2+.32,-1.57)--(2+.43,-1.57)--cycle;\draw[very thin] (2.500,-1.90)--(2.500,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (2.500,-2.39){mid};
+\fill[gray!65] (5+.43,-1.9)--(5+.57,-1.9)--(5+.57,-1.57)--(5+.68,-1.57)--(5+.5,-1.17)--(5+.32,-1.57)--(5+.43,-1.57)--cycle;\draw[very thin] (5.500,-1.90)--(5.550,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (5.550,-2.39){right};
+\node at(2.8,-3.18){leftIdx = 3};
+\node[align=center,text width=6.25cm,font=\tiny] at(3.15,-4.17){（i）mid指向数组(left + right)/2位置};\end{tikzpicture}}\hfill\resizebox{.495\linewidth}{!}{\begin{tikzpicture}[x=.77cm,y=.48cm,font=\scriptsize]
+\draw(0,0)rectangle(6,1);\foreach \x in {1,...,5}{\draw(\x,0)--(\x,1);}
+\foreach \x/\v in {0/5,1/7,2/7,3/8,4/8,5/10}{\node at(\x+.5,.5){\v};\node at(\x+.5,-.58){\x};}
+\node[anchor=west] at(6,.5){target = 8};
+\fill[gray!38] (2+.43,-1.9)--(2+.57,-1.9)--(2+.57,-1.57)--(2+.68,-1.57)--(2+.5,-1.17)--(2+.32,-1.57)--(2+.43,-1.57)--cycle;\draw[very thin] (2.500,-1.90)--(2.350,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (2.350,-2.39){mid};
+\fill[gray!38] (3+.43,-1.9)--(3+.57,-1.9)--(3+.57,-1.57)--(3+.68,-1.57)--(3+.5,-1.17)--(3+.32,-1.57)--(3+.43,-1.57)--cycle;\draw[very thin] (3.500,-1.90)--(3.660,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (3.660,-2.39){left};
+\fill[gray!65] (5+.43,-1.9)--(5+.57,-1.9)--(5+.57,-1.57)--(5+.68,-1.57)--(5+.5,-1.17)--(5+.32,-1.57)--(5+.43,-1.57)--cycle;\draw[very thin] (5.500,-1.90)--(5.550,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (5.550,-2.39){right};
+\node at(2.8,-3.18){leftIdx = 3};
+\node[align=center,text width=6.25cm,font=\tiny] at(3.15,-4.17){（j）nums[mid]小于target，令left = mid + 1};\end{tikzpicture}}\par
+\resizebox{.495\linewidth}{!}{\begin{tikzpicture}[x=.77cm,y=.48cm,font=\scriptsize]
+\draw(0,0)rectangle(6,1);\foreach \x in {1,...,5}{\draw(\x,0)--(\x,1);}
+\foreach \x/\v in {0/5,1/7,2/7,3/8,4/8,5/10}{\node at(\x+.5,.5){\v};\node at(\x+.5,-.58){\x};}
+\node[anchor=west] at(6,.5){target = 8};
+\fill[gray!38] (3+.43,-1.9)--(3+.57,-1.9)--(3+.57,-1.57)--(3+.68,-1.57)--(3+.5,-1.17)--(3+.32,-1.57)--(3+.43,-1.57)--cycle;\draw[very thin] (3.500,-1.90)--(3.360,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (3.360,-2.39){left};
+\fill[gray!38] (4+.43,-1.9)--(4+.57,-1.9)--(4+.57,-1.57)--(4+.68,-1.57)--(4+.5,-1.17)--(4+.32,-1.57)--(4+.43,-1.57)--cycle;\draw[very thin] (4.500,-1.90)--(4.560,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (4.560,-2.39){mid};
+\fill[gray!65] (5+.43,-1.9)--(5+.57,-1.9)--(5+.57,-1.57)--(5+.68,-1.57)--(5+.5,-1.17)--(5+.32,-1.57)--(5+.43,-1.57)--cycle;\draw[very thin] (5.500,-1.90)--(5.710,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (5.710,-2.39){right};
+\node at(2.8,-3.18){leftIdx = 3};
+\node[align=center,text width=6.25cm,font=\tiny] at(3.15,-4.17){（k）重新获取mid的值};\end{tikzpicture}}\hfill\resizebox{.495\linewidth}{!}{\begin{tikzpicture}[x=.77cm,y=.48cm,font=\scriptsize]
+\draw(0,0)rectangle(6,1);\foreach \x in {1,...,5}{\draw(\x,0)--(\x,1);}
+\foreach \x/\v in {0/5,1/7,2/7,3/8,4/8,5/10}{\node at(\x+.5,.5){\v};\node at(\x+.5,-.58){\x};}
+\node[anchor=west] at(6,.5){target = 8};
+\fill[gray!38] (4+.43,-1.9)--(4+.57,-1.9)--(4+.57,-1.57)--(4+.68,-1.57)--(4+.5,-1.17)--(4+.32,-1.57)--(4+.43,-1.57)--cycle;\draw[very thin] (4.500,-1.90)--(4.120,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (4.120,-2.39){mid};
+\fill[gray!38] (4.86+.43,-1.9)--(4.86+.57,-1.9)--(4.86+.57,-1.57)--(4.86+.68,-1.57)--(4.86+.5,-1.17)--(4.86+.32,-1.57)--(4.86+.43,-1.57)--cycle;\draw[very thin] (5.360,-1.90)--(5.260,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (5.260,-2.39){left};
+\fill[gray!65] (5.18+.43,-1.9)--(5.18+.57,-1.9)--(5.18+.57,-1.57)--(5.18+.68,-1.57)--(5.18+.5,-1.17)--(5.18+.32,-1.57)--(5.18+.43,-1.57)--cycle;\draw[very thin] (5.680,-1.90)--(6.400,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (6.400,-2.39){right};
+\node at(2.8,-3.18){leftIdx = 3};
+\node[align=center,text width=6.25cm,font=\tiny] at(3.15,-4.17){（l）nums[mid]等于target且lower为false，令left = mid+1};\end{tikzpicture}}\par
+\resizebox{.495\linewidth}{!}{\begin{tikzpicture}[x=.77cm,y=.48cm,font=\scriptsize]
+\draw(0,0)rectangle(6,1);\foreach \x in {1,...,5}{\draw(\x,0)--(\x,1);}
+\foreach \x/\v in {0/5,1/7,2/7,3/8,4/8,5/10}{\node at(\x+.5,.5){\v};\node at(\x+.5,-.58){\x};}
+\node[anchor=west] at(6,.5){target = 8};
+\fill[gray!38] (4.68+.43,-1.9)--(4.68+.57,-1.9)--(4.68+.57,-1.57)--(4.68+.68,-1.57)--(4.68+.5,-1.17)--(4.68+.32,-1.57)--(4.68+.43,-1.57)--cycle;\draw[very thin] (5.180,-1.90)--(4.490,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (4.490,-2.39){left};
+\fill[gray!38] (5+.43,-1.9)--(5+.57,-1.9)--(5+.57,-1.57)--(5+.68,-1.57)--(5+.5,-1.17)--(5+.32,-1.57)--(5+.43,-1.57)--cycle;\draw[very thin] (5.500,-1.90)--(5.550,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (5.550,-2.39){mid};
+\fill[gray!65] (5.31+.43,-1.9)--(5.31+.57,-1.9)--(5.31+.57,-1.57)--(5.31+.68,-1.57)--(5.31+.5,-1.17)--(5.31+.32,-1.57)--(5.31+.43,-1.57)--cycle;\draw[very thin] (5.810,-1.90)--(6.700,-2.16);\node[font=\scriptsize,fill=white,inner sep=.1pt] at (6.700,-2.39){right};
+\node at(2.8,-3.18){leftIdx = 3\qquad rightIdx = 4};
+\node[align=center,text width=6.25cm,font=\tiny] at(3.15,-4.17){（m）重新获取mid的值，得到rightIdx的值};\end{tikzpicture}}\hfill\resizebox{.495\linewidth}{!}{\begin{tikzpicture}[x=.77cm,y=.48cm,font=\scriptsize]
+\draw(0,0)rectangle(6,1);\foreach \x in {1,...,5}{\draw(\x,0)--(\x,1);}
+\foreach \x/\v in {0/5,1/7,2/7,3/8,4/8,5/10}{\node at(\x+.5,.5){\v};\node at(\x+.5,-.58){\x};}
+\node[anchor=west] at(6,.5){target = 8};
+\node at(2.8,-3.18){返回[3, 4]};
+\node[align=center,text width=6.25cm,font=\tiny] at(3.15,-4.17){（n）返回开始位置和结束位置};\end{tikzpicture}}

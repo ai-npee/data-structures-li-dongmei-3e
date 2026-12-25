@@ -1,0 +1,96 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dsbook-style}[2026/12/24 Original printed-page design]
+\RequirePackage[table]{xcolor}
+\RequirePackage{amsmath,amssymb,mathtools,graphicx,array,booktabs,tabularx,longtable,multicol,enumitem,pifont,wrapfig}
+\RequirePackage{tikz,tcolorbox,fvextra,listings}
+\usetikzlibrary{calc,positioning,arrows.meta,patterns,shapes.geometric,fit,decorations.pathreplacing}
+\tcbuselibrary{breakable,skins}
+\RequirePackage[unicode,hidelinks,pdfpagelayout=TwoPageRight,bookmarksnumbered=true]{hyperref}
+\RequirePackage{bookmark}
+\definecolor{DSBlue}{RGB}{81,98,173}
+\definecolor{DSInk}{RGB}{35,31,32}
+\definecolor{DSCodeBg}{RGB}{220,221,239}
+\definecolor{DSRule}{RGB}{143,153,206}
+\definecolor{DSChapterBg}{RGB}{215,216,236}
+\definecolor{DSDiamond}{RGB}{198,200,226}
+\newcommand{\DSTerm}[1]{{\bfseries\color{DSBlue}#1}}
+\newif\ifDSbody
+\newif\ifDSchaptertop
+\newcommand{\DSCurrentChapter}{}
+\newcommand{\DSCurrentFolio}{}
+% 原书正文印页索引，容许只编孤立小样时页外栏仍指向正确章节。
+\newcommand{\DSResolveChap}[1]{\ifnum#1<19\gdef\DSCurrentChapter{第1章　绪论}\else\ifnum#1<62\gdef\DSCurrentChapter{第2章　线性表}\else\ifnum#1<105\gdef\DSCurrentChapter{第3章　栈和队列}\else\ifnum#1<137\gdef\DSCurrentChapter{第4章　串、数组和广义表}\else\ifnum#1<184\gdef\DSCurrentChapter{第5章　树和二叉树}\else\ifnum#1<230\gdef\DSCurrentChapter{第6章　图}\else\ifnum#1<289\gdef\DSCurrentChapter{第7章　查找}\else\ifnum#1<330\gdef\DSCurrentChapter{第8章　排序}\else\gdef\DSCurrentChapter{参考文献}\fi\fi\fi\fi\fi\fi\fi\fi}
+\newcommand{\DSPage}[1]{\clearpage\ifDSbody\else\pagenumbering{arabic}\fi\DSbodytrue\DSchaptertopfalse\def\DSCurrentFolio{#1}\DSResolveChap{#1}\setcounter{page}{#1}\thispagestyle{empty}\hypertarget{body-page:#1}{}\ignorespaces}
+\ExplSyntaxOn
+\cs_new_protected:Npn \ds_stack_chars:n #1 {\shortstack{\str_map_function:eN{#1}\ds_stack_char:n}}
+\cs_generate_variant:Nn \str_map_function:nN {eN}
+\cs_new:Npn \ds_stack_char:n #1 {#1\\[-1.05pt]}
+\NewDocumentCommand\DSStack{m}{\ds_stack_chars:n{#1}}
+\ExplSyntaxOff
+\newcommand{\DSSidebar}{\begin{tikzpicture}[remember picture,overlay,x=1mm,y=-1mm]
+\coordinate (o) at (current page.north west);
+\ifodd\value{page}
+ \begin{scope}[shift={(o)},x=1mm,y=-1mm]
+ \draw[DSRule,line width=.20bp] (168,0)--(168,104.6)--(185,104.6) (179.5,0)--(179.5,104.6) (168,25)--(179.5,25) (170.6,104.6)--(170.6,106)--(185,106);
+ \node[text=DSBlue,font=\sffamily\bfseries\fontsize{10bp}{11bp}\selectfont] at (173.7,14) {\DSCurrentFolio};
+ \node[anchor=south,text=DSBlue,font=\sffamily\bfseries\fontsize{7.2bp}{8bp}\selectfont,inner sep=0pt] at (173.7,101.1) {\DSStack{\DSCurrentChapter}};
+ \end{scope}
+\else
+ \begin{scope}[shift={(o)},x=1mm,y=-1mm]
+ \draw[DSRule,line width=.20bp] (17,0)--(17,104.6)--(0,104.6) (5.5,0)--(5.5,104.6) (5.5,25)--(17,25) (14.4,104.6)--(14.4,106)--(0,106);
+ \node[text=DSBlue,font=\sffamily\bfseries\fontsize{10bp}{11bp}\selectfont] at (11.3,14) {\DSCurrentFolio};
+ \node[anchor=south,text=DSBlue,font=\sffamily\bfseries\fontsize{7.2bp}{8bp}\selectfont,inner sep=0pt] at (11.3,101.1) {\DSStack{数据结构（C语言版）（第3版）}};
+ \end{scope}
+\fi\end{tikzpicture}}
+\AddToHook{shipout/foreground}{\ifDSbody\ifDSchaptertop\else\DSSidebar\fi\fi}
+\newcommand{\DSDiamondField}{\begin{scope}\clip(0,0)rectangle(185,80.5);
+\foreach \xx in {0,...,9}{\foreach \yy in {0,...,8}{\pgfmathsetmacro{\rr}{max(0,6.7-1.02*abs(\xx-\yy/1.3-3.2))}\pgfmathsetmacro{\px}{92+10.6*\xx}\pgfmathsetmacro{\py}{77.5-10.6*\yy}
+\ifdim\rr pt>.4pt\fill[DSDiamond] (\px,\py-\rr)--(\px+\rr,\py)--(\px,\py+\rr)--(\px-\rr,\py)--cycle;\fi}}
+\end{scope}}
+\newcommand{\DSChapter}[2]{\par\DSchaptertoptrue\gdef\DSCurrentChapter{第#1章　#2}\pdfbookmark[0]{第#1章　#2}{ch:#1}%
+\noindent\begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]
+\fill[DSChapterBg] (0,0) rectangle(185,80.5);\DSDiamondField\fill[DSBlue] (0,80.5)rectangle(185,82.5);
+\node[anchor=west,inner sep=0pt,text=DSBlue,font=\bfseries\fontsize{27bp}{30bp}\selectfont] at (33.5,42) {\hyperlink{front:contents}{第#1章}};
+\node[anchor=west,inner sep=0pt,font=\bfseries\fontsize{22bp}{25bp}\selectfont] at (33.5,57) {\hyperlink{front:contents}{#2}};
+\end{scope}\end{tikzpicture}\par\nobreak\vspace*{65mm}\ignorespaces}
+\newcommand{\DSSection}[2]{\par\addvspace{12bp}\pdfbookmark[1]{#1　#2}{sec:#1}\noindent{\color{DSBlue}\bfseries\fontsize{15bp}{18bp}\selectfont\hyperlink{front:contents}{#1\quad #2}}\par\nobreak\vspace{6bp}\ignorespaces}
+\newcommand{\DSSubsection}[2]{\par\addvspace{8bp}\pdfbookmark[2]{#1　#2}{sub:#1}\noindent{\color{DSBlue}\bfseries\fontsize{12bp}{14bp}\selectfont\hyperlink{front:contents}{#1\quad #2}}\par\nobreak\vspace{4bp}\ignorespaces}
+\newcommand{\DSExercises}{\par\addvspace{10bp}\pdfbookmark[1]{习题}{exercises:\DSCurrentFolio}%
+{\centering\color{DSBlue}\bfseries\fontsize{15bp}{18bp}\selectfont\hyperlink{front:contents}{习题}\par}\nobreak\vspace{3.5bp}%
+{\color{DSBlue}\hrule height.5bp}\nobreak\vspace{8.5bp}\ignorespaces}
+\newcommand{\DSParaTitle}[1]{\par\addvspace{4bp}\indent\DSTerm{#1}\par\nobreak\ignorespaces}
+\newcommand{\DSAlgorithm}[2]{\par\indent{\bfseries 算法~#1\quad #2}\par\nobreak\ignorespaces}
+\newcommand{\DSExample}[2]{\par\indent{\bfseries【例~#1】}#2\ignorespaces}
+\newenvironment{DSCode}{\VerbatimEnvironment\begin{tcolorbox}[enhanced,breakable,boxrule=0pt,sharp corners,frame hidden,colback=DSCodeBg,left=0pt,right=0pt,top=0pt,bottom=0pt,boxsep=0pt,before skip=1bp,after skip=1bp]\begin{Verbatim}[fontsize=\fontsize{8.4bp}{11.6bp}\selectfont,breaklines=true,breaksymbolleft={},tabsize=4]}{\end{Verbatim}\end{tcolorbox}}
+\newcommand{\DSFigCaption}[2]{\par\begingroup\centering\sffamily\color{DSBlue}\fontsize{7.4bp}{10bp}\selectfont 图~#1\quad #2\par\endgroup}
+\newcommand{\DSTabCaption}[2]{\par\nobreak\noindent{\bfseries\color{DSBlue}\fontsize{9bp}{12bp}\selectfont 表~#1\quad #2}\par\nobreak}
+\newcommand{\DSFrontStart}{\clearpage\DSbodyfalse\thispagestyle{empty}}
+\newcommand{\DSFrontBanner}[3]{\begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]
+\def\DSxx{#3}
+\ifnum#3=1 \def\DSnameX{145}\def\DSengX{111}\def\DSdecoX{181}\else\def\DSnameX{40}\def\DSengX{75}\def\DSdecoX{5}\fi
+\draw[DSRule,thin] (\DSnameX-15.5,-1)rectangle(\DSnameX+15.5,19.5);
+\node[text=DSBlue,font=\sffamily\bfseries\fontsize{14bp}{17bp}\selectfont] at (\DSnameX,12.6) {#1};
+\node[text=DSBlue,font=\sffamily\fontsize{9.3bp}{11bp}\selectfont] at (\DSengX,12.5) {#2};
+\begin{scope}\clip(0,0)rectangle(185,20);\foreach \x in {0,...,6}{\foreach \y in {0,...,5}{\pgfmathsetmacro{\Rr}{max(.25,1.8-.23*abs(\x-\y))}\pgfmathsetmacro{\cx}{\DSdecoX-7.5+2.9*\x}\pgfmathsetmacro{\cy}{-.6+2.9*\y}\fill[DSDiamond] (\cx,\cy-\Rr)--(\cx+\Rr,\cy)--(\cx,\cy+\Rr)--(\cx-\Rr,\cy)--cycle;}}\end{scope}
+\end{scope}\end{tikzpicture}}
+% Printed indented pseudocode/prose blocks have no list spacing above or below.
+\renewenvironment{quote}{\begin{list}{}{\setlength\leftmargin{2em}\setlength\rightmargin{0pt}\setlength\topsep{0pt}\setlength\partopsep{0pt}\setlength\itemsep{0pt}\setlength\parsep{0pt}}\item[]\ignorespaces}{\end{list}}
+\newcommand{\DSTHead}[1]{{\color{white}\bfseries #1}}
+% Original diagrams/tables follow the previous line closely. Do not add list/quote glue around them.
+\renewenvironment{center}{\par\addvspace{2bp}\begingroup\centering}{\par\endgroup\addvspace{2bp}}
+% Unshaded exercise pseudocode; see printed pp. 17-18.
+\DefineVerbatimEnvironment{DSPlainCode}{Verbatim}{fontsize=\fontsize{8.4bp}{11.8bp}\selectfont,breaklines=true,breaksymbolleft={},xleftmargin=2em,tabsize=4,samepage=false,listparameters={\topsep=1bp\partopsep=0pt\parsep=0pt\itemsep=0pt}}
+% Printed explanation box: short indigo tab with outlined bulb, colored text and square offset shadow.
+\newcommand{\DSBulb}{\begin{tikzpicture}[x=1mm,y=1mm,baseline=-.45mm,rotate=-18,line cap=round,line join=round,white,line width=.27mm]
+\draw(-1.15,.6) .. controls(-1.06,1.15)and(-1.86,1.48)..(-1.86,2.48) .. controls(-1.86,4.85)and(1.86,4.90)..(1.86,2.53) .. controls(1.86,1.5)and(.99,1.12)..(1.04,.62)--cycle;
+\draw(-.94,.18)--(.91,.18) (-.83,-.22)--(.72,-.22) (-.60,-.56)--(.43,-.56);
+\draw[line width=.14mm](-1.25,2.77)..controls(-1.12,3.67)and(-.56,3.91)..(.15,3.84);
+\end{tikzpicture}}
+\newtcolorbox{DSNote}{enhanced,sharp corners,boxrule=.42mm,colframe=white,colback=DSCodeBg,coltext=DSBlue,width=\dimexpr\linewidth-2.1mm\relax,
+shadow={2mm}{-2mm}{0mm}{fill=DSBlue!50!white},before skip=4bp,after skip=8bp,left=2.5mm,right=2.5mm,top=2.4mm,bottom=.8mm,boxsep=0pt,
+title={说明\hspace{1.4mm}\DSBulb},fonttitle=\sffamily\bfseries\fontsize{8.5bp}{10bp}\selectfont,
+attach boxed title to top left={xshift=.3mm,yshift=-1.9mm},
+boxed title style={sharp corners,colframe=DSBlue,colback=DSBlue,boxrule=0pt,boxsep=0pt,left=2.7mm,right=1.9mm,top=.5mm,bottom=.4mm},
+fontupper=\bfseries\fontsize{8.7bp}{15.8bp}\selectfont,before upper={\setlength\parindent{2em}\setlength\parskip{0pt}\indent}}
+
+\endinput

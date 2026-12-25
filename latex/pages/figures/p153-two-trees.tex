@@ -1,0 +1,11 @@
+\begin{minipage}[b]{.47\linewidth}\centering
+\begin{tikzpicture}[x=5.3mm,y=6.2mm,font=\scriptsize,n/.style={draw,circle,inner sep=0pt,minimum size=3.7mm}]
+\foreach \k/\x/\y/\lab in {R/0/3/{},A/-1/2/a,U/1/2/{},B/0/1/b,V/2/1/{},C/1/0/c,D/3/0/d}{\node[n](\k) at(\x,\y){\lab};}
+\foreach \p/\q/\b in {R/A/0,R/U/1,U/B/0,U/V/1,V/C/0,V/D/1}{\draw(\p)--node[pos=.5,above,inner sep=1pt]{\b}(\q);}
+\foreach \k/\v in {A/7,B/5,C/2,D/4}{\node[below right,inner sep=0pt]at(\k.south){\v};}
+\end{tikzpicture}\DSFigCaption{5.4}{哈夫曼树及编码示例}\end{minipage}\hfill
+\begin{minipage}[b]{.5\linewidth}\centering
+\begin{tikzpicture}[x=4.5mm,y=6.3mm,font=\scriptsize,n/.style={draw,circle,inner sep=.4pt,minimum size=3.7mm}]
+\foreach \k/\x/\y/\lab in {R/0/4/$-$,P/-1.5/3/$+$,Q/1.5/3/{$\mathord{/}$},A/-2.3/2/a,M/-.75/2/$*$,E/.75/2/e,F/2.3/2/f,B/-1.28/1/b,S/.2/1/$-$,C/-.32/0/c,D/1.13/0/d}{\node[n](\k) at(\x,\y){\lab};}
+\foreach \p/\q in {R/P,R/Q,P/A,P/M,Q/E,Q/F,M/B,M/S,S/C,S/D}\draw(\p)--(\q);
+\end{tikzpicture}\DSFigCaption{5.5}{表示表达式 $\mathrm a+\mathrm b*(\mathrm c-\mathrm d)-\mathrm e/\mathrm f$ 的二叉树}\end{minipage}

@@ -1,0 +1,41 @@
+\DSPage{125}
+\DSSection{4.6}{案例分析与实现}
+\textbf{案例4.1：植物双生病毒感染检测。}
+
+【案例分析】
+
+因为植物DNA和病毒DNA均是由一些字母组成的字符串序列，要检测某种病毒DNA序列是否在植物DNA序列中出现过，实际上就是字符串的模式匹配问题。可以利用BF算法，也可以利用更高效的KMP算法。但与一般的模式匹配问题不同的是，此案例中病毒DNA序列是环状的，这样需要对传统的BF算法或KMP算法进行改进。
+
+下面给出利用BF算法实现检测的方案。
+
+【案例实现】
+
+对于每一个待检测的任务，假设病毒DNA序列的长度是 $m$，因为病毒DNA序列是环状的，为了线性取到每个可行的长度为 $m$ 的模式串，可将存储病毒DNA序列的字符串长度扩大为 $2m$，将病毒DNA序列连续存储两次。然后循环 $m$ 次，依次取得每个长度为 $m$ 的环状字符串，将此字符串作为模式串，将植物DNA序列作为主串，调用BF算法进行模式匹配。只要匹配成功，即可中止循环，表明该植物感染了对应的病毒；否则，循环 $m$ 次后结束，可通过BF算法的返回值判断该植物是否感染了对应的病毒。
+\DSAlgorithm{4.5}{病毒感染检测}
+【算法步骤】\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont 病毒感染检测}
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},nosep]
+\item 从文件中读取待检测的任务数 $num$。
+\item 根据 $num$ 个数依次检测每对病毒DNA和植物DNA是否匹配，循环 $num$ 次，执行以下操作。
+\begin{itemize}[nosep]
+\item 从文件中分别读取一对病毒DNA序列和植物DNA序列。
+\item 设置一个标志性变量 flag，用来标识是否匹配成功，初始化为0，表示未匹配。
+\item 病毒DNA序列的长度是 $m$，将存储病毒DNA序列的字符串长度扩大为 $2m$，将病毒DNA序列连续存储两次。
+\item 循环 $m$ 次，重复执行以下操作：
+\begin{itemize}[label=$\triangleright$,nosep]
+\item 依次取得每个长度为 $m$ 的病毒DNA环状字符串；
+\item 将此字符串作为模式串，将植物DNA序列作为主串，调用BF算法进行模式匹配，将匹配结果返回赋值给 flag；
+\item 若 flag 非0，表示匹配成功，中止循环，表明该植物感染了对应的病毒。
+\end{itemize}
+\item 退出循环时，判断 flag 的值，若 flag 非0，输出“YES”；否则，输出“NO”。
+\end{itemize}\end{enumerate}
+【算法描述】
+\begin{DSCode}
+void Virus_detection()
+{//利用BF算法实现病毒检测
+   ifstream inFile("病毒感染检测输入数据.txt");
+   ofstream outFile("病毒感染检测输出结果.txt");
+   inFile>>num;                      //读取待检测的任务数
+   while(num--)                      //依次检测每对病毒DNA和植物DNA是否匹配
+   {
+     inFile>>Virus.ch+1;             //读取病毒DNA序列，字符串从下标1开始存放
+\end{DSCode}

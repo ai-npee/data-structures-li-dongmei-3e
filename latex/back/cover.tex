@@ -1,0 +1,41 @@
+% Physical page 343 = unnumbered true back cover. No terminal empty page.
+\clearpage\DSbodyfalse\thispagestyle{empty}
+\begingroup
+\definecolor{DSCoverFrame}{RGB}{181,153,130}
+\definecolor{DSCoverWord}{RGB}{62,58,57}
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x={\dimexpr\paperwidth/944\relax},y={-\dimexpr\paperheight/1327\relax}]
+\input{pages/figures/p343-paint.tex}
+\fill[white,opacity=.92] (0,1046) rectangle (944,1327);
+\fill[DSCoverFrame] (188,209) rectangle (750,899);
+\fill[white!97!DSCoverFrame] (202,223) rectangle (736,884);
+\node[anchor=north,align=center,font=\sffamily\bfseries\fontsize{10.3bp}{12bp}\selectfont] at (469,260) {本 / 书 / 特 / 色};
+\node[anchor=west,inner sep=0pt,text=DSCoverWord,font=\sffamily\fontsize{9.10bp}{12bp}\selectfont] at (237,313.0){本书在选材与编排上，贴近当前普通高等院校“数据结构”课};
+\node[anchor=west,inner sep=0pt,text=DSCoverWord,font=\sffamily\fontsize{9.10bp}{12bp}\selectfont] at (237,343.4){程的现状和发展趋势，符合最新的全国硕士研究生统一入学考};
+\node[anchor=west,inner sep=0pt,text=DSCoverWord,font=\sffamily\fontsize{9.10bp}{12bp}\selectfont] at (237,373.8){试计算机科学与技术学科数据结构考试大纲，内容难度适中，};
+\node[anchor=west,inner sep=0pt,text=DSCoverWord,font=\sffamily\fontsize{9.10bp}{12bp}\selectfont] at (237,404.2){突出实用性和应用性。全书共8章，内容包括绪论，线性表，};
+\node[anchor=west,inner sep=0pt,text=DSCoverWord,font=\sffamily\fontsize{9.10bp}{12bp}\selectfont] at (237,434.6){栈和队列，串、数组和广义表，树和二叉树，};
+\node[anchor=west,inner sep=0pt,text=DSCoverWord,font=\sffamily\fontsize{9.10bp}{12bp}\selectfont] at (237,465.0){图，查找和排序。全书采用类C语言作为};
+\node[anchor=west,inner sep=0pt,text=DSCoverWord,font=\sffamily\fontsize{9.10bp}{12bp}\selectfont] at (237,495.4){数据结构和算法的描述语言。};
+\node[anchor=west,inner sep=0pt,text=DSCoverWord,font=\sffamily\fontsize{9.10bp}{12bp}\selectfont] at (237,540.0){本书可作为普通高等院校计算机和信息技};
+\node[anchor=west,inner sep=0pt,text=DSCoverWord,font=\sffamily\fontsize{9.10bp}{12bp}\selectfont] at (237,570.4){术相关专业“数据结构”课程的教材，也};
+\node[anchor=west,inner sep=0pt,text=DSCoverWord,font=\sffamily\fontsize{9.10bp}{12bp}\selectfont] at (237,600.8){可供从事计算机工程与应用工作的科技工};
+\node[anchor=west,inner sep=0pt,text=DSCoverWord,font=\sffamily\fontsize{9.10bp}{12bp}\selectfont] at (237,631.2){作者参考。};
+\draw[DSCoverFrame,line width=.45pt] (237,654)--(701,654);
+\node[fill=DSCoverFrame,text=white,inner xsep=3pt,inner ysep=.6pt,font=\small] at (469,654){本教材的结构框图};
+\input{pages/figures/p343-structure.tex}
+% Source publisher mark; beside it is the original service address (not an invented QR).
+\begin{scope}[shift={(193,1085)}]
+\fill[cyan!70!blue] (0,0)--(22,0)..controls(43,0)and(61,18)..(61,39)--(61,50)--(50,50)--(50,38)..controls(50,23)and(39,11)..(22,11)--(0,11)--cycle;
+\fill[teal!85] (79,0)--(59,0)..controls(46,0)and(41,5)..(38,10)--(45,17)..controls(49,11)and(54,10)..(60,10)--(79,10)--cycle;
+\fill[blue!55!cyan] (0,16)--(21,16)..controls(35,16)and(42,26)..(42,35)--(27,35)--(43,50)--(26,50)--(10,33)--(10,50)--(0,50)--cycle;
+\fill[blue!70!cyan] (79,15)--(64,15)..controls(48,15)and(45,25)..(45,38)--(45,50)--(57,50)--(57,39)..controls(57,31)and(60,27)..(68,27)--(68,50)--(79,50)--cycle;
+\end{scope}
+\node[anchor=north west,text=DSCoverWord,font=\sffamily\bfseries\large] at (280,1087){人邮教育};
+\node[anchor=north west,text=DSCoverWord,font=\scriptsize] at (280,1120){www.ryjiaoyu.com};
+\node[anchor=north west,align=left,text=DSCoverWord,font=\scriptsize] at (193,1147){教材服务热线：010-81055256\\反馈／投稿／推荐信箱：315@ptpress.com.cn\\人邮教育服务与资源下载社区：www.ryjiaoyu.com};
+\node[anchor=north west,text=DSCoverWord,font=\scriptsize] at (696,1093){ISBN 978-7-115-65125-9};
+\node[anchor=north west,align=center,text=DSCoverWord,font=\tiny] at (75,1174){用书教师扫码下载\\本书配套资源};
+\node[anchor=north west,text=DSCoverWord,font=\scriptsize] at (76,1235){封面设计：董志桢};
+\end{scope}\end{tikzpicture}\null\par
+\endgroup

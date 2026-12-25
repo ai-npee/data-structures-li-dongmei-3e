@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=0.7cm,y=0.7cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](na) at (0,0) {$a$};
+\node[v](nb) at (1.5,0.86) {$b$};
+\node[v](nc) at (1.5,-1.1) {$c$};
+\node[v](nd) at (3.05,-0.14) {$d$};
+\node[v](ne) at (4.08,1.75) {$e$};
+\node[v](nf) at (5.4,0.45) {$f$};
+\node[v](ng) at (5.4,-0.93) {$g$};
+\node[v](nh) at (4.08,-1.98) {$h$};
+\draw(na) -- node[midway,above,inner sep=.7pt]{4}(nb);
+\draw(na) -- node[midway,below,inner sep=.7pt]{3}(nc);
+\draw(nb) -- node[midway,above,inner sep=.7pt]{9}(ne);
+\draw(nb) -- node[midway,left,inner sep=.7pt]{5}(nc);
+\draw(nb) -- node[midway,above,inner sep=.7pt]{5}(nd);
+\draw(nc) -- node[midway,above,inner sep=.7pt]{5}(nd);
+\draw(nc) -- node[midway,below,inner sep=.7pt]{5}(nh);
+\draw(nd) -- node[midway,left,inner sep=.7pt]{7}(ne);
+\draw(ne) -- node[midway,above,inner sep=.7pt]{3}(nf);
+\draw(nd) -- node[midway,above,inner sep=.7pt]{6}(nf);
+\draw(nd) -- node[midway,above,inner sep=.7pt]{5}(ng);
+\draw(nd) -- node[midway,left,inner sep=.7pt]{4}(nh);
+\draw(nf) -- node[midway,right,inner sep=.7pt]{2}(ng);
+\draw(nh) -- node[midway,below right,inner sep=.7pt]{6}(ng);
+\end{tikzpicture}

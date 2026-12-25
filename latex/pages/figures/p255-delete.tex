@@ -1,0 +1,110 @@
+\begin{center}\resizebox{\linewidth}{!}{\begin{tabular}{ccc}
+\begin{tikzpicture}[x=0.82cm,y=0.82cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](n09) at (0,-1.72) {$09$};
+\node[v](n17) at (0.56,-0.86) {$17$};
+\node[v](n23) at (1.12,-2.58) {$23$};
+\node[v](n45) at (1.6800000000000002,-1.72) {$45$};
+\node[v](n53) at (2.24,0) {$53$};
+\node[v](n65) at (2.8000000000000003,-1.72) {$65$};
+\node[v](n78) at (3.3600000000000003,-0.86) {$78$};
+\node[v](n87) at (3.9200000000000004,-1.72) {$87$};
+\draw(n17) -- (n09);
+\draw(n53) -- (n17);
+\draw(n45) -- (n23);
+\draw(n17) -- (n45);
+\draw(n78) -- (n65);
+\draw(n53) -- (n78);
+\draw(n78) -- (n87);
+\draw[->] ([xshift=6mm,yshift=8mm]n45.center) node[above]{删除 45} -- (n45);\end{tikzpicture}
+&\begin{tikzpicture}[x=0.82cm,y=0.82cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](n09) at (0,-1.72) {$09$};
+\node[v](n17) at (0.56,-0.86) {$17$};
+\node[v](n23) at (1.12,-1.72) {$23$};
+\node[v](n53) at (1.6800000000000002,0) {$53$};
+\node[v](n78) at (2.24,-0.86) {$78$};
+\node[v](n88) at (2.8000000000000003,-2.58) {$88$};
+\node[v](n94) at (3.3600000000000003,-1.72) {$94$};
+\draw(n17) -- (n09);
+\draw(n53) -- (n17);
+\draw(n17) -- (n23);
+\draw(n53) -- (n78);
+\draw(n94) -- (n88);
+\draw(n78) -- (n94);
+\draw[->] ([xshift=6mm,yshift=8mm]n78.center) node[above]{删除 78} -- (n78);\end{tikzpicture}
+&\begin{tikzpicture}[x=0.82cm,y=0.82cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](n09) at (0,-1.72) {$09$};
+\node[v](n17) at (0.56,-0.86) {$17$};
+\node[v](n23) at (1.12,-2.58) {$23$};
+\node[v](n45) at (1.6800000000000002,-1.72) {$45$};
+\node[v](n53) at (2.24,0) {$53$};
+\node[v](n60) at (2.8000000000000003,-2.58) {$60$};
+\node[v](n70) at (3.3600000000000003,-1.72) {$70$};
+\node[v](n75) at (3.9200000000000004,-2.58) {$75$};
+\node[v](n78) at (4.48,-0.86) {$78$};
+\node[v](n88) at (5.040000000000001,-2.58) {$88$};
+\node[v](n94) at (5.6000000000000005,-1.72) {$94$};
+\draw(n17) -- (n09);
+\draw(n53) -- (n17);
+\draw(n45) -- (n23);
+\draw(n17) -- (n45);
+\draw(n70) -- (n60);
+\draw(n78) -- (n70);
+\draw(n70) -- (n75);
+\draw(n53) -- (n78);
+\draw(n94) -- (n88);
+\draw(n78) -- (n94);
+\draw[->] ([xshift=6mm,yshift=8mm]n78.center) node[above]{删除 78} -- (n78);\draw[->,dotted] (n75) -- (n78);\end{tikzpicture}
+\\
+缺右子树用左孩子填补&缺左子树用右孩子填补&\shortstack{在左子树上找中序\\最后一个结点填补}\\
+$\Downarrow$&$\Downarrow$&$\Downarrow$\\
+\begin{tikzpicture}[x=0.82cm,y=0.82cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](n09) at (0,-1.72) {$09$};
+\node[v](n17) at (0.56,-0.86) {$17$};
+\node[v](n23) at (1.12,-1.72) {$23$};
+\node[v](n53) at (1.6800000000000002,0) {$53$};
+\node[v](n65) at (2.24,-1.72) {$65$};
+\node[v](n78) at (2.8000000000000003,-0.86) {$78$};
+\node[v](n87) at (3.3600000000000003,-1.72) {$87$};
+\draw(n17) -- (n09);
+\draw(n53) -- (n17);
+\draw(n17) -- (n23);
+\draw(n78) -- (n65);
+\draw(n53) -- (n78);
+\draw(n78) -- (n87);
+\end{tikzpicture}
+&\begin{tikzpicture}[x=0.82cm,y=0.82cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](n09) at (0,-1.72) {$09$};
+\node[v](n17) at (0.56,-0.86) {$17$};
+\node[v](n23) at (1.12,-1.72) {$23$};
+\node[v](n53) at (1.6800000000000002,0) {$53$};
+\node[v](n88) at (2.24,-1.72) {$88$};
+\node[v](n94) at (2.8000000000000003,-0.86) {$94$};
+\draw(n17) -- (n09);
+\draw(n53) -- (n17);
+\draw(n17) -- (n23);
+\draw(n94) -- (n88);
+\draw(n53) -- (n94);
+\end{tikzpicture}
+&\begin{tikzpicture}[x=0.82cm,y=0.82cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](n09) at (0,-1.72) {$09$};
+\node[v](n17) at (0.56,-0.86) {$17$};
+\node[v](n23) at (1.12,-2.58) {$23$};
+\node[v](n45) at (1.6800000000000002,-1.72) {$45$};
+\node[v](n53) at (2.24,0) {$53$};
+\node[v](n60) at (2.8000000000000003,-2.58) {$60$};
+\node[v](n70) at (3.3600000000000003,-1.72) {$70$};
+\node[v](n75) at (3.9200000000000004,-0.86) {$75$};
+\node[v](n88) at (4.48,-2.58) {$88$};
+\node[v](n94) at (5.040000000000001,-1.72) {$94$};
+\draw(n17) -- (n09);
+\draw(n53) -- (n17);
+\draw(n45) -- (n23);
+\draw(n17) -- (n45);
+\draw(n70) -- (n60);
+\draw(n75) -- (n70);
+\draw(n53) -- (n75);
+\draw(n94) -- (n88);
+\draw(n75) -- (n94);
+\end{tikzpicture}
+\\
+（a）被删结点缺右子树&（b）被删结点缺左子树&（c）被删结点左、右子树都存在\\\end{tabular}}\end{center}

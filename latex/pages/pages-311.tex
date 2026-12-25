@@ -1,0 +1,26 @@
+\DSPage{311}
+【算法特点】
+
+（1）是稳定排序。
+
+（2）可用于链式结构，且不需要附加存储空间，但递归实现时仍需要开辟相应的递归工作栈。
+\DSSection{8.6}{基数排序}
+前述各类排序方法都建立在关键字比较的基础上，而分配类排序不需要比较关键字的大小，它是根据关键字中各位的值，通过对待排序记录进行若干趟“分配”与“收集”来实现排序的，是一种借助于多关键字排序的思想对单关键字进行排序的方法。\DSTerm{基数排序}（Radix Sorting）是典型的分配类排序。
+\DSSubsection{8.6.1}{多关键字的排序}
+先看一个具体例子。
+
+已知扑克牌中52张牌面的次序关系为
+\[
+{\scriptstyle\clubsuit\,2<\clubsuit\,3<\cdots<\clubsuit\,\mathrm A<\blacklozenge\,2<\blacklozenge\,3<\cdots<\mathrm A<\text{\fontspec{DejaVuSans.ttf}♥}\,2<\text{\fontspec{DejaVuSans.ttf}♥}\,3<\cdots<\ \mathrm A<\spadesuit\,2<\spadesuit\,3<\cdots<\spadesuit\,\mathrm A}
+\]
+每一张牌有两个“关键字”：花色（$\clubsuit<\blacklozenge<\text{\fontspec{DejaVuSans.ttf}♥}<\spadesuit$）和面值（$2<3<\cdots<\mathrm A$），且花色的地位高于面值。在比较任意两张牌面的大小时，必须先比较花色，若花色相同，则再比较面值。
+
+由此，将扑克牌整理成如上所述次序关系时，有以下两种排序法。
+
+（1）\DSTerm{最高位优先法}：先按不同花色分成有次序的4堆牌，每堆牌均具有相同的花色，然后分别对每堆牌按面值大小整理排序。
+
+\noindent\begin{minipage}[t]{.58\linewidth}
+（2）\DSTerm{最低位优先法}：这是一种分配与收集交替进行的方法。先按不同面值将牌分成13堆，然后将这13堆牌自小至大叠在一起（“3”在“2”之上，“4”在“3”之上，……，最上面的是4张“A”），再将每堆按照面值的次序收集到一起。接着重新对这些牌按不同花色分成4堆，最后将这4堆牌按花色的次序再收集到一起（$\clubsuit$在最下面，$\spadesuit$在最上面），此时同样得到一副满足如上次序关系的牌，如图8.14所示。
+\DSSubsection{8.6.2}{链式基数排序}
+基数排序的思想类似于上述最低位优先法的洗牌过程，是借助分配和收集两种操作对单逻辑关键字进行排序的一种内部排序方法。有的逻辑关键字可以看成由若干个关键字复合而成。例如，若关键字是数值，且其值都为$0\leqslant K\leqslant999$，则可把每一个十进制数字看成一个关键字，即可认为$K$由3个关键字$(K^0,K^1,K^2)$组成，其中$K^0$是百位数，$K^1$是十位数，$K^2$是个位数；又若关键字$K$是由5个字母组成的单词，则可看
+\end{minipage}\hfill\begin{minipage}[t]{.40\linewidth}\vspace{0pt}\centering\input{pages/figures/p323-poker}\DSFigCaption{8.14}{扑克牌的一种洗牌过程}\end{minipage}

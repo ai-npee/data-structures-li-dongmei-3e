@@ -1,0 +1,27 @@
+\DSPage{155}
+\begin{center}\input{pages/figures/p167-threaded.tex}\DSFigCaption{5.16}{线索二叉树及其存储结构}\end{center}
+\DSParaTitle{2．构造线索二叉树}
+由于线索二叉树构造的实质是将二叉链表中的空指针改为指向前驱或后继的线索，而前驱或后继的信息只有在遍历时才能得到，因此线索化的过程即在遍历的过程中修改空指针的过程，可用递归算法。对二叉树按照不同的遍历次序进行线索化，可以得到不同的线索二叉树，包括先序线索二叉树、中序线索二叉树和后序线索二叉树。下面重点介绍中序线索化的算法。
+\par 为了记下遍历过程中访问结点的先后关系，附设一个指针 pre 始终指向刚刚访问过的结点，而指针 p 指向当前访问的结点，由此记录下遍历过程中访问结点的先后关系。算法 5.7 是对树中任意一个以结点 p 为根的子树进行中序线索化的过程，算法 5.8 通过调用算法 5.7 来完成对整个二叉树的中序线索化。
+\DSAlgorithm{5.7}{以结点 p 为根的子树中序线索化}
+\par【算法步骤】
+\par ① 如果 p 非空，左子树递归线索化。
+\par ② 如果 p 的左孩子为空，则给 p 加上左线索，将其 LTag 置为 1，让 p 的左孩子指针指向 pre（前驱）；否则将 p 的 LTag 置为 0。
+\par ③ 如果 pre 的右孩子为空，则给 pre 加上右线索，将其 RTag 置为 1，让 pre 的右孩子指针指向 p（后继）；否则将 pre 的 RTag 置为 0。
+\par ④ 将 pre 指向刚访问过的结点 p，即 $\mathrm{pre}=\mathrm p$。
+\par ⑤ 右子树递归线索化。
+\par{\footnotesize 以结点 p 为根的子树中序线索化}
+\par【算法描述】
+\begin{DSCode}
+void InThreading(BiThrTree p)
+{//pre是全局变量，初始化时其右孩子指针为空，便于在树的最左点开始建线索
+   if(p)
+   {
+      InThreading(p->lchild);                     //左子树递归线索化
+      if(!p->lchild)                              //p的左孩子为空
+      {
+         p->LTag=1;                               //给p加上左线索
+         p->lchild=pre;                           //p的左孩子指针指向pre(前驱)
+      }                                           //if
+      else p->LTag=0;
+\end{DSCode}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=stealth,font=\small]\def\dsnode#1#2#3{\draw(#1,#2)rectangle(#1+1.12,#2+.58);\draw(#1+.72,#2)--(#1+.72,#2+.58);\node at(#1+.36,#2+.29){#3};}
+\def\dshatch#1#2{\begin{scope}\clip(#1,#2)rectangle(#1+.72,#2+.58);\foreach\q in{-.6,-.45,...,.75}{\draw[thin](#1+\q,#2)--(#1+\q+.6,#2+.6);}\end{scope}}
+\dsnode{0}{0}{}\dshatch{0}{0}\dsnode{2.50}{0}{\(a_{i-1}\)}\dsnode{4.10}{0}{\(a_i\)}\dsnode{5.72}{0}{\(a_{i+1}\)}
+\draw[->](-.85,.58)node[left]{L}--(-.55,.58)|-(0,.29);\draw[->](.92,.29)--(1.52,.29);\node at(1.74,.29){\(\cdots\)};\draw[->](1.98,.29)--(2.5,.29);
+\foreach\a/\b in{3.42/4.10,5.02/5.72,6.64/7.28}{\draw[->](\a,.29)--(\b,.29);}\node at(7.5,.29){\(\cdots\)};
+\foreach\x in{3.71,5.33}{\draw(\x,.20)--(\x+.11,.38)(\x+.09,.20)--(\x+.20,.38);}
+\draw[->](2.48,1.24)node[above]{p ①}to[bend left=16](2.78,.58);\draw[->](3.65,-1.04)node[left]{q}to[bend right=30](4.48,0);\node at(3.88,-.71){②};
+\draw[->,dashed](3.44,.46)to[bend left=19]node[above]{③}(5.72,.48);
+\draw[->,dashed](5.04,0)to[bend right=27]node[above right]{④}(6.0,-.75);
+\draw(6.16,-1.02)..controls(6.15,-.61)and(6.38,-.42)..(6.70,-.54)..controls(7.15,-.59)and(7.32,-.72)..(7.59,-.67)..controls(7.79,-.68)and(7.79,-1.25)..(7.54,-1.40)..controls(7.15,-1.65)and(6.52,-1.14)..cycle;\node at(6.95,-1.02){存储池};
+\end{tikzpicture}

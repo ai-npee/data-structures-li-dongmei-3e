@@ -1,0 +1,29 @@
+\begin{center}\resizebox{.78\linewidth}{!}{\begin{tikzpicture}[x=.73cm,y=.66cm,font=\scriptsize,>=stealth,c/.style={draw,circle,minimum size=4.7mm,inner sep=.5pt}]
+\node[c](v6) at (4.4,0) {6};
+\node[c](v3) at (2.2,-1) {3};
+\node[c](v9) at (6.6,-1) {9};
+\node[c](v1) at (1.1,-2) {1};
+\node[c](v4) at (3.25,-2) {4};
+\node[c](v7) at (5.55,-2) {7};
+\node[c](v10) at (7.65,-2) {10};
+\node[c](v2) at (1.62,-3) {2};
+\node[c](v5) at (3.82,-3) {5};
+\node[c](v8) at (6.1,-3) {8};
+\node[c](v11) at (8.22,-3) {11};
+\draw(v6)--(v3);
+\draw(v6)--(v9);
+\draw(v3)--(v1);
+\draw(v3)--(v4);
+\draw(v9)--(v7);
+\draw(v9)--(v10);
+\draw(v1)--(v2);
+\draw(v4)--(v5);
+\draw(v7)--(v8);
+\draw(v10)--(v11);
+\draw[dashed,->,transform canvas={yshift=1.1mm}](v6)--(v3);
+\draw[dashed,->,transform canvas={yshift=1.1mm}](v3)--(v4);
+\draw[dashed](5.1,0)--(8.1,0) node[right]{比较1次};
+\draw[dashed](7.3,-1)--(10.3,-1) node[right]{比较2次};
+\draw[dashed](8.35,-2)--(11.35,-2) node[right]{比较3次};
+\draw[dashed](8.9,-3)--(11.9,-3) node[right]{比较4次};
+\end{tikzpicture}}\end{center}

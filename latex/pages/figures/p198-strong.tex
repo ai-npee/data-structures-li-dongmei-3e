@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=5mm,y=5mm,>=stealth,font=\scriptsize,c/.style={draw,circle,minimum size=4mm,inner sep=.5pt}]
+\node[c] (v1) at (0,2.5) {$v_{1}$};
+\node[c] (v2) at (4,2.25) {$v_{2}$};
+\node[c] (v3) at (0,0) {$v_{3}$};
+\node[c] (v4) at (3,0) {$v_{4}$};
+\draw[->] (v1) -- (v3);
+\draw[->] (v3) -- (v4);
+\draw[->] (v4) -- (v1);
+
+\end{tikzpicture}

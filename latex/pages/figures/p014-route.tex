@@ -1,0 +1,12 @@
+\begin{tikzpicture}[>=stealth,city/.style={draw,circle,inner sep=1.4pt,minimum size=5mm}]
+\node[city](a) at (0,0){A};\node[city](b) at (1.8,1.35){B};
+\node[city](d) at (4,0){D};\node[city](c) at (2.95,-.85){C};
+\node[city](e) at (1.95,-1.85){E};
+\draw[->] (a)--node[above left]{\scriptsize100}(b);
+\draw[->] (d)--node[above right]{\scriptsize60}(b);
+\draw[->] (a)--node[above,pos=.33]{\scriptsize30}(d);
+\draw[->] (c)--node[left,pos=.34]{\scriptsize10}(b);
+\draw[->] (d)--node[right]{\scriptsize20}(c);
+\draw[->] (a)--node[below left,pos=.36]{\scriptsize10}(e);
+\draw[->] (e)--node[below right]{\scriptsize50}(c);
+\end{tikzpicture}

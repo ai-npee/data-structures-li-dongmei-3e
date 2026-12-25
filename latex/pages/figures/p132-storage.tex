@@ -1,0 +1,48 @@
+\begin{center}
+\begin{tikzpicture}[x=4mm,y=4.0mm,font=\tiny]
+\node[anchor=east] at (-.2,-0.5){$\mathrm{LOC}(\overline A_{0}^{(1)})=\mathrm{LOC}(a_{0,0})$};
+\draw[decorate,decoration={brace,amplitude=2pt}] (3.1,-0)--(3.1,-4) node[midway,right=3pt]{$\overline A_{0}^{(1)}$};
+\draw (0,-0) rectangle (3.0,-1);\node at (1.5,-0.5){$a_{0,0}$};
+\draw (0,-1) rectangle (3.0,-2);\node at (1.5,-1.5){$a_{1,0}$};
+\draw (0,-2) rectangle (3.0,-3);\node at (1.5,-2.5){$\cdots$};
+\draw (0,-3) rectangle (3.0,-4);\node at (1.5,-3.5){$a_{m-1,0}$};
+\node[anchor=east] at (-.2,-4.5){$\mathrm{LOC}(\overline A_{1}^{(1)})=\mathrm{LOC}(a_{0,1})$};
+\draw[decorate,decoration={brace,amplitude=2pt}] (3.1,-4)--(3.1,-8) node[midway,right=3pt]{$\overline A_{1}^{(1)}$};
+\draw (0,-4) rectangle (3.0,-5);\node at (1.5,-4.5){$a_{0,1}$};
+\draw (0,-5) rectangle (3.0,-6);\node at (1.5,-5.5){$a_{1,1}$};
+\draw (0,-6) rectangle (3.0,-7);\node at (1.5,-6.5){$\cdots$};
+\draw (0,-7) rectangle (3.0,-8);\node at (1.5,-7.5){$a_{m-1,1}$};
+\draw (0,-8) rectangle (3.0,-9);\node at (1.5,-8.5){$\cdots$};
+\node[anchor=east] at (-.2,-9.5){$\mathrm{LOC}(\overline A_{n-1}^{(1)})=\mathrm{LOC}(a_{0,n-1})$};
+\draw[decorate,decoration={brace,amplitude=2pt}] (3.1,-9)--(3.1,-13) node[midway,right=3pt]{$\overline A_{n-1}^{(1)}$};
+\draw (0,-9) rectangle (3.0,-10);\node at (1.5,-9.5){$a_{0,n-1}$};
+\draw (0,-10) rectangle (3.0,-11);\node at (1.5,-10.5){$a_{1,n-1}$};
+\draw (0,-11) rectangle (3.0,-12);\node at (1.5,-11.5){$\cdots$};
+\draw (0,-12) rectangle (3.0,-13);\node at (1.5,-12.5){$a_{m-1,n-1}$};
+\node at (0,-15){$A^{(2)}=(\overline A^{(1)}_0,\ \overline A^{(1)}_1,\cdots,\ \overline A^{(1)}_{n-1})$};
+\node at (0,-16.2){$\overline A^{(1)}_j=(a_{0,j},\ a_{1,j},\cdots,\ a_{m-1,j})$};
+\end{tikzpicture}\hspace{2mm}\begin{tikzpicture}[x=4mm,y=4.0mm,font=\tiny]
+\node[anchor=east] at (-.2,-0.5){$\mathrm{LOC}(A_{0}^{(1)})=\mathrm{LOC}(a_{0,0})$};
+\draw[decorate,decoration={brace,amplitude=2pt}] (3.1,-0)--(3.1,-4) node[midway,right=3pt]{$A_{0}^{(1)}$};
+\draw (0,-0) rectangle (3.0,-1);\node at (1.5,-0.5){$a_{0,0}$};
+\draw (0,-1) rectangle (3.0,-2);\node at (1.5,-1.5){$a_{0,1}$};
+\draw (0,-2) rectangle (3.0,-3);\node at (1.5,-2.5){$\cdots$};
+\draw (0,-3) rectangle (3.0,-4);\node at (1.5,-3.5){$a_{0,n-1}$};
+\node[anchor=east] at (-.2,-4.5){$\mathrm{LOC}(A_{1}^{(1)})=\mathrm{LOC}(a_{1,0})$};
+\draw[decorate,decoration={brace,amplitude=2pt}] (3.1,-4)--(3.1,-8) node[midway,right=3pt]{$A_{1}^{(1)}$};
+\draw (0,-4) rectangle (3.0,-5);\node at (1.5,-4.5){$a_{1,0}$};
+\draw (0,-5) rectangle (3.0,-6);\node at (1.5,-5.5){$a_{1,1}$};
+\draw (0,-6) rectangle (3.0,-7);\node at (1.5,-6.5){$\cdots$};
+\draw (0,-7) rectangle (3.0,-8);\node at (1.5,-7.5){$a_{1,n-1}$};
+\draw (0,-8) rectangle (3.0,-9);\node at (1.5,-8.5){$\cdots$};
+\node[anchor=east] at (-.2,-9.5){$\mathrm{LOC}(A_{m-1}^{(1)})=\mathrm{LOC}(a_{m-1,0})$};
+\draw[decorate,decoration={brace,amplitude=2pt}] (3.1,-9)--(3.1,-13) node[midway,right=3pt]{$A_{m-1}^{(1)}$};
+\draw (0,-9) rectangle (3.0,-10);\node at (1.5,-9.5){$a_{m-1,0}$};
+\draw (0,-10) rectangle (3.0,-11);\node at (1.5,-10.5){$a_{m-1,1}$};
+\draw (0,-11) rectangle (3.0,-12);\node at (1.5,-11.5){$\cdots$};
+\draw (0,-12) rectangle (3.0,-13);\node at (1.5,-12.5){$a_{m-1,n-1}$};
+\node at (0,-15){$A^{(2)}=(A^{(1)}_0,\ A^{(1)}_1,\cdots,\ A^{(1)}_{m-1})$};
+\node at (0,-16.2){$A^{(1)}_i=(a_{i,0},\ a_{i,1},\cdots,\ a_{i,n-1})$};
+\end{tikzpicture}\\
+（a）以列序为主序\hspace{12mm}（b）以行序为主序
+\DSFigCaption{4.15}{二维数组的两种存储方式}\end{center}

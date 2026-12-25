@@ -1,0 +1,49 @@
+\DSPage{175}
+\begin{DSCode}
+    else
+       switch(Precede(GetTop(OPTR),ch))    //比较OPTR的栈顶元素和ch的优先级
+       {
+         case '<':
+            Push(OPTR,ch);cin>>ch;        //当前字符ch压入OPTR栈，读入下一字符
+            break;
+         case '>':
+            Pop(OPTR,theta);              //弹出OPTR栈顶的运算符
+            Pop(EXPT,b);Pop(EXPT,a);      //弹出EXPT栈顶的两个操作数
+            CreateExpTree(T,a,b,theta);
+            //以theta为根，a为左子树，b为右子树，创建一棵二叉树
+            Push(EXPT,T);                 //使二叉树根结点T进EXPT栈
+            break;
+         case '=':                        //OPTR的栈顶元素是“(”且ch是“)” 
+            Pop(OPTR,x);cin>>ch;          //弹出OPTR栈顶的“(”，读入下一字符ch
+            break;
+       }                                  //switch
+  }                                       //while
+}
+\end{DSCode}
+【算法分析】
+\par 此算法从头到尾读取表达式中每个字符，若表达式的字符串长度为$n$，则此算法的时间复杂度为$O(n)$。算法在运行时所占用的辅助空间主要取决于OPTR栈和EXPT栈的大小，显然，它们的空间大小之和不会超过$n$，所以此算法的空间复杂度也同样为$O(n)$。
+\DSAlgorithm{5.17}{表达式树的求值}
+\par【算法步骤】
+\par ① 设变量lvalue和rvalue分别用以记录表达式树中左子树和右子树的值，初始均为0。
+\par ② 如果当前结点为叶子（结点为操作数），则返回该结点的数值，否则（结点为运算符）执行以下操作：
+\par ● 递归计算左子树的值，记为lvalue；
+\par ● 递归计算右子树的值，记为rvalue；
+\par ● 根据当前结点运算符的类型，将lvalue和rvalue进行相应运算并返回。
+\par{\footnotesize 表达式树的求值}
+\par【算法描述】
+\begin{DSCode}
+int EvaluateExpTree(BiTree T)
+{//遍历表达式树进行表达式求值
+   lvalue=rvalue=0;                    //初始为0
+   if(T->lchild==NULL && T->rchild==NULL)
+     return T->data-'0';               //如果结点为操作数，则返回该结点的数值
+   else                                //如果结点为运算符
+   {
+     lvalue=EvaluateExpTree(T->lchild); //递归计算左子树的值，记为lvalue
+     rvalue=EvaluateExpTree(T->rchild); //递归计算右子树的值，记为rvalue
+     return GetValue(T->data,lvalue,rvalue); //根据当前结点运算符的类型进行相应运算
+   }
+}
+\end{DSCode}
+【算法分析】
+\par 遍历表达式进行求值的过程实际上是一个后序遍历二叉树的过程，因此时间和空间复杂度均为$O(n)$。

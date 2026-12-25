@@ -1,0 +1,93 @@
+\begin{tikzpicture}[x=.68cm,y=.61cm,font=\scriptsize,bn/.style={draw,rounded corners=5pt,inner xsep=3pt,inner ysep=2pt,minimum width=7mm,fill=white}]
+\node[bn] (root) at (0,0) {45};
+\node[bn] (b) at (-2.3,-1.3) {24};
+\node[bn] (e) at (2.3,-1.3) {53\quad90};
+\node[bn] (c) at (-3.3,-2.55) {3};
+\node[bn] (d) at (-1.32,-2.55) {37};
+\node[bn] (f) at (0.65,-2.55) {50};
+\node[bn] (g) at (2.3,-2.55) {61\quad70};
+\node[bn] (h) at (3.95,-2.55) {100};
+\draw (root)--(b);
+\draw (root)--(e);
+\draw (b)--(c);
+\draw (b)--(d);
+\draw (e)--(g);
+\draw (e)--(h);
+\draw (e)--(f);
+\node[anchor=south west,inner sep=.4pt] at (root.north west){a};
+\node[anchor=south west,inner sep=.4pt] at (b.north west){b};
+\node[anchor=south west,inner sep=.4pt] at (e.north west){e};
+\node[anchor=south west,inner sep=.4pt] at (c.north west){c};
+\node[anchor=south west,inner sep=.4pt] at (d.north west){d};
+\node[anchor=south west,inner sep=.4pt] at (f.north west){f};
+\node[anchor=south west,inner sep=.4pt] at (g.north west){g};
+\node[anchor=south west,inner sep=.4pt] at (h.north west){h};
+\draw[->] ([xshift=-8mm,yshift=5mm]root.north) node[left]{bt} .. controls +(.9,-.2) and +(-1,.25) .. (root.north);
+\node at (0,-3.29){（a）};
+\end{tikzpicture}\par
+\begin{tikzpicture}[x=.68cm,y=.61cm,font=\scriptsize,bn/.style={draw,rounded corners=5pt,inner xsep=3pt,inner ysep=2pt,minimum width=7mm,fill=white}]
+\node[bn] (root) at (0,0) {45};
+\node[bn] (b) at (-2.3,-1.3) {24};
+\node[bn] (e) at (2.3,-1.3) {61\quad90};
+\node[bn] (c) at (-3.3,-2.55) {3};
+\node[bn] (d) at (-1.32,-2.55) {37};
+\node[bn] (f) at (0.65,-2.55) {53};
+\node[bn] (g) at (2.3,-2.55) {70};
+\node[bn] (h) at (3.95,-2.55) {100};
+\draw (root)--(b);
+\draw (root)--(e);
+\draw (b)--(c);
+\draw (b)--(d);
+\draw (e)--(g);
+\draw (e)--(h);
+\draw (e)--(f);
+\node[anchor=south west,inner sep=.4pt] at (root.north west){a};
+\node[anchor=south west,inner sep=.4pt] at (b.north west){b};
+\node[anchor=south west,inner sep=.4pt] at (e.north west){e};
+\node[anchor=south west,inner sep=.4pt] at (c.north west){c};
+\node[anchor=south west,inner sep=.4pt] at (d.north west){d};
+\node[anchor=south west,inner sep=.4pt] at (f.north west){f};
+\node[anchor=south west,inner sep=.4pt] at (g.north west){g};
+\node[anchor=south west,inner sep=.4pt] at (h.north west){h};
+\draw[->] ([xshift=-8mm,yshift=5mm]root.north) node[left]{bt} .. controls +(.9,-.2) and +(-1,.25) .. (root.north);
+\node at (0,-3.29){（b）};
+\end{tikzpicture}\par
+\begin{tikzpicture}[x=.68cm,y=.61cm,font=\scriptsize,bn/.style={draw,rounded corners=5pt,inner xsep=3pt,inner ysep=2pt,minimum width=7mm,fill=white}]
+\node[bn] (root) at (0,0) {45};
+\node[bn] (b) at (-2.3,-1.3) {24};
+\node[bn] (e) at (2.3,-1.3) {90};
+\node[bn] (c) at (-3.3,-2.55) {3};
+\node[bn] (d) at (-1.32,-2.55) {37};
+\node[bn] (g) at (1.38,-2.55) {61\quad70};
+\node[bn] (h) at (3.95,-2.55) {100};
+\draw (root)--(b);
+\draw (root)--(e);
+\draw (b)--(c);
+\draw (b)--(d);
+\draw (e)--(g);
+\draw (e)--(h);
+\node[anchor=south west,inner sep=.4pt] at (root.north west){a};
+\node[anchor=south west,inner sep=.4pt] at (b.north west){b};
+\node[anchor=south west,inner sep=.4pt] at (e.north west){e};
+\node[anchor=south west,inner sep=.4pt] at (c.north west){c};
+\node[anchor=south west,inner sep=.4pt] at (d.north west){d};
+\node[anchor=south west,inner sep=.4pt] at (g.north west){g};
+\node[anchor=south west,inner sep=.4pt] at (h.north west){h};
+\draw[->] ([xshift=-8mm,yshift=5mm]root.north) node[left]{bt} .. controls +(.9,-.2) and +(-1,.25) .. (root.north);
+\node at (0,-3.29){（c）};
+\end{tikzpicture}\par
+\begin{tikzpicture}[x=.68cm,y=.61cm,font=\scriptsize,bn/.style={draw,rounded corners=5pt,inner xsep=3pt,inner ysep=2pt,minimum width=7mm,fill=white}]
+\node[bn] (root) at (0,0) {45\quad90};
+\node[bn] (c) at (-1.65,-1.35) {3\quad24};
+\node[bn] (g) at (0,-1.35) {61\quad70};
+\node[bn] (h) at (1.65,-1.35) {100};
+\draw (root)--(c);
+\draw (root)--(g);
+\draw (root)--(h);
+\node[anchor=south west,inner sep=.4pt] at (root.north west){e};
+\node[anchor=south west,inner sep=.4pt] at (c.north west){c};
+\node[anchor=south west,inner sep=.4pt] at (g.north west){g};
+\node[anchor=south west,inner sep=.4pt] at (h.north west){h};
+\draw[->] ([xshift=-8mm,yshift=5mm]root.north) node[left]{bt} .. controls +(.9,-.2) and +(-1,.25) .. (root.north);
+\node at (0,-2.09){（d）};
+\end{tikzpicture}

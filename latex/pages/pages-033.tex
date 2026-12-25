@@ -1,0 +1,46 @@
+\DSPage{33}
+③ 退出循环时，如果指针p为空，或者计数器 \(j\) 大于 \(i\)，说明指定的序号 \(i\) 值不合法（\(i\) 大于表长 \(n\) 或 \(i\) 小于等于0），取值失败返回ERROR；否则取值成功，此时 \(j=i\) 时，p所指的结点就是要找的第i个结点，用参数e保存当前结点的数据域，返回OK。
+
+\textbf{【算法描述】}
+\begin{DSCode}
+Status GetElem(LinkList L,int i,ElemType &e)
+{//在带头结点的单链表L中根据序号i获取元素的值，用e返回L中第i个数据元素的值
+   p=L->next;j=1;                    //初始化，p指向首元结点，计数器j初值赋为1
+   while(p&&j<i)                     //顺链域向后查找，直到p为空或p指向第i个元素
+   {
+      p=p->next;                     //p指向下一个结点
+      ++j;                           //计数器j相应加1
+   }
+   if(!p||j>i)return ERROR;          //i值不合法i>n或i<=0
+   e=p->data;                        //取第i个结点的数据域
+   return OK;
+}
+\end{DSCode}
+\textbf{【算法分析】}
+
+该算法的基本操作是比较 \(j\) 和 \(i\) 并后移指针p，while循环体中的语句频度与位置 \(i\) 有关。若 \(1\leqslant i\leqslant n\)，则频度为 \(i-1\)，一定能取值成功；若 \(i>n\)，则频度为 \(n\)，取值失败。因此算法2.7的最坏时间复杂度为 \(O(n)\)。假设每个位置上元素的取值概率相等，即：
+\[p_i=1/n\]
+\noindent 则：
+\begin{equation*}\mathrm{ASL}=\dfrac1n\sum_{i=1}^n(i-1)=\dfrac{n-1}{2}\tag{2-9}\end{equation*}
+由此可见，单链表取值算法的平均时间复杂度为 \(O(n)\)。
+\DSParaTitle{3．查找}
+链表中按值查找的过程和顺序表类似，从链表的首元结点出发，依次将结点值和给定值e进行比较，返回查找结果。
+\DSAlgorithm{2.8}{单链表的按值查找}
+\textbf{【算法步骤】}\hfill{\scriptsize 单链表的查找}
+
+① 用指针p指向首元结点。
+
+② 从首元结点开始依次顺着链域next向下查找，只要指向当前结点的指针p不为空，并且p所指结点的数据域不等于给定值e，则循环执行以下操作：p指向下一个结点。
+
+③ 返回p。若查找成功，p此时指向结点的地址值，若查找失败，则p的值为NULL。
+
+\textbf{【算法描述】}
+\begin{DSCode}
+LNode *LocateElem(LinkList L,ElemType e)
+{//在带头结点的单链表L中查找值为e的元素
+   p=L->next;                   //初始化，p指向首元结点
+   while(p && p->data!=e)       //顺链域向后查找，直到p为空或p所指结点的数据域等于e
+      p=p->next;                //p指向下一个结点
+   return p;                    //查找成功返回值为e的结点地址p，查找失败p为NULL
+}
+\end{DSCode}

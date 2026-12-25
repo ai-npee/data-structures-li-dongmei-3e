@@ -1,0 +1,44 @@
+\DSPage{52}
+③ 计算链表实际需要向右移动次数 movenum。\par
+④ 若 \(k\) 为 \(n\) 的整数倍，返回原链表。\par
+⑤ 若 \(k\) 不是 \(n\) 的整数倍，则将链表尾结点指针域指向首元结点，使链表闭合成环。\par
+⑥ 确定旋转后链表的尾结点，在环形链表第 addnum（\(n-\mathrm{movenum}\)）个结点位置将链表断开。\par
+⑦ 返回旋转后的链表 newhead。\par
+【算法描述】
+\begin{DSCode}
+struct ListNode* rotateRight(struct ListNode* head, int k)
+{ //将链表的每个结点向右移动k个位置
+    if (k == 0 || head == NULL || head->next == NULL)
+        return head;                        //如果链表长度不大于1，或k=0，返回原链表
+    int n = 1;
+    struct ListNode* tail = head;
+    while (tail->next != NULL)              //统计链表结点，tail指向链表尾部
+    {
+        tail = tail->next;
+        n++;
+    }
+    int movenum = k%n;                      //链表实际需向右移动次数
+    if (movenum == 0)                       //k为n的整数倍，返回原链表
+        return head;
+    tail->next = head;                      //链表闭合成环
+    int addnum = n-movenum;                 //计算旋转后链表的尾结点的位置
+    while (addnum--)
+        tail = tail->next;                  //确定旋转后链表的尾结点
+    struct ListNode* newhead = tail->next;
+    tail->next = NULL;                      //环形链表断开
+    return newhead;                         //返回旋转后链表
+}
+\end{DSCode}
+【算法分析】
+
+最坏情况下，需要遍历原链表两次，因此时间复杂度为 \(O(n)\)；算法不需要额外空间，因此空间复杂度为 \(O(1)\)。
+
+\textbf{【算法练习题2.3】}LeetCode 86 分隔链表\ding{72}\ding{72}\par
+【问题描述】
+
+给定一个链表和特定值 \(x\)，对链表进行分隔，使得所有小于 \(x\) 的结点都出现在大于或等于 \(x\) 的结点之前，并保留以 \(x\) 为界的左右两个区域中结点的初始相对位置。\par
+【输入输出示例】\par
+输入：head = [1, 4, 3, 2, 5, 2]，\(x=3\)\par
+输出：[1, 2, 2, 4, 3, 5]\par
+链表分隔过程如图2.27所示。
+\begin{center}\resizebox{.43\linewidth}{!}{\input{pages/figures/p064-partition.tex}}\DSFigCaption{2.27}{链表分隔过程}\end{center}

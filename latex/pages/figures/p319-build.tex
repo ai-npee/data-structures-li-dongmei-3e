@@ -1,0 +1,57 @@
+\resizebox{1\linewidth}{!}{\begin{tikzpicture}[font=\scriptsize,every node/.style={inner sep=1pt}]
+\node[draw,circle,minimum size=4.4mm] (n1) at (0,0) {49};
+\node[draw,circle,minimum size=4.4mm] (n2) at (-1.2,-0.76) {38};
+\node[draw,circle,minimum size=4.4mm] (n3) at (1.2,-0.76) {65};
+\node[draw,circle,minimum size=4.4mm] (n4) at (-1.7999999999999998,-1.52) {97};
+\node[draw,circle,minimum size=4.4mm] (n5) at (-0.6,-1.52) {76};
+\node[draw,circle,minimum size=4.4mm] (n6) at (0.6,-1.52) {13};
+\node[draw,circle,minimum size=4.4mm] (n7) at (1.7999999999999998,-1.52) {27};
+\node[draw,circle,minimum size=4.4mm] (n8) at (-2.1,-2.2800000000000002) {$\overline{49}$};
+\draw[] (n1)--(n2);
+\draw[] (n1)--(n3);
+\draw[] (n2)--(n4);
+\draw[] (n2)--(n5);
+\draw[] (n3)--(n6);
+\draw[] (n3)--(n7);
+\draw[] (n4)--(n8);
+\node at (0,-2.7) {（a）无序序列};
+\draw[->] (n2) to[bend right=26] (n8); \draw[->] (n8) to[bend left=20] (n4); \draw[->] (n4) to[bend left=18] (n2);
+\end{tikzpicture}\quad
+\begin{tikzpicture}[font=\scriptsize,every node/.style={inner sep=1pt}]
+\node[draw,circle,minimum size=4.4mm] (n1) at (0,0) {49};
+\node[draw,circle,minimum size=4.4mm] (n2) at (-1.2,-0.76) {97};
+\node[draw,circle,minimum size=4.4mm] (n3) at (1.2,-0.76) {65};
+\node[draw,circle,minimum size=4.4mm] (n4) at (-1.7999999999999998,-1.52) {$\overline{49}$};
+\node[draw,circle,minimum size=4.4mm] (n5) at (-0.6,-1.52) {76};
+\node[draw,circle,minimum size=4.4mm] (n6) at (0.6,-1.52) {13};
+\node[draw,circle,minimum size=4.4mm] (n7) at (1.7999999999999998,-1.52) {27};
+\node[draw,circle,minimum size=4.4mm] (n8) at (-2.1,-2.2800000000000002) {38};
+\draw[] (n1)--(n2);
+\draw[] (n1)--(n3);
+\draw[] (n2)--(n4);
+\draw[] (n2)--(n5);
+\draw[] (n3)--(n6);
+\draw[] (n3)--(n7);
+\draw[] (n4)--(n8);
+\node at (0,-2.7) {（b）38被筛选之后序列的状态};
+\draw[->] (n1) to[bend left=24] (n5); \draw[->] (n5) to[bend right=18] (n2); \draw[->] (n2) to[bend right=18] (n1);
+\end{tikzpicture}\quad
+\begin{tikzpicture}[font=\scriptsize,every node/.style={inner sep=1pt}]
+\node[draw,circle,minimum size=4.4mm] (n1) at (0,0) {97};
+\node[draw,circle,minimum size=4.4mm] (n2) at (-1.2,-0.76) {76};
+\node[draw,circle,minimum size=4.4mm] (n3) at (1.2,-0.76) {65};
+\node[draw,circle,minimum size=4.4mm] (n4) at (-1.7999999999999998,-1.52) {$\overline{49}$};
+\node[draw,circle,minimum size=4.4mm] (n5) at (-0.6,-1.52) {49};
+\node[draw,circle,minimum size=4.4mm] (n6) at (0.6,-1.52) {13};
+\node[draw,circle,minimum size=4.4mm] (n7) at (1.7999999999999998,-1.52) {27};
+\node[draw,circle,minimum size=4.4mm] (n8) at (-2.1,-2.2800000000000002) {38};
+\draw[] (n1)--(n2);
+\draw[] (n1)--(n3);
+\draw[] (n2)--(n4);
+\draw[] (n2)--(n5);
+\draw[] (n3)--(n6);
+\draw[] (n3)--(n7);
+\draw[] (n4)--(n8);
+\node at (0,-2.7) {（c）49被筛选之后得到的大根堆};
+
+\end{tikzpicture}}

@@ -1,0 +1,28 @@
+\begin{center}\begin{tabular}{cc}
+\begin{tikzpicture}[x=0.89cm,y=0.89cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](n45) at (1.4,0) {$45$};
+\node[v](n24) at (0.7,-0.7) {$24$};
+\node[v](n53) at (2.1,-0.7) {$53$};
+\node[v](n12) at (0,-1.4) {$12$};
+\node[v](n37) at (1.4,-1.4) {$37$};
+\node[v](n93) at (2.8,-1.4) {$93$};
+\draw(n45) -- (n24);
+\draw(n45) -- (n53);
+\draw(n24) -- (n12);
+\draw(n24) -- (n37);
+\draw(n53) -- (n93);
+\end{tikzpicture}
+&\begin{tikzpicture}[x=0.84cm,y=0.84cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](n12) at (0,0) {$12$};
+\node[v](n24) at (0.72,-0.72) {$24$};
+\node[v](n37) at (1.44,-1.44) {$37$};
+\node[v](n45) at (2.16,-2.16) {$45$};
+\node[v](n53) at (2.88,-2.88) {$53$};
+\node[v](n93) at (3.5999999999999996,-3.5999999999999996) {$93$};
+\draw(n12) -- (n24);
+\draw(n24) -- (n37);
+\draw(n37) -- (n45);
+\draw(n45) -- (n53);
+\draw(n53) -- (n93);
+\end{tikzpicture}
+\\\shortstack{（a）关键字序列为(45,24,53,12,37,93)\\的二叉排序树}&\shortstack{（b）关键字序列为(12,24,37,45,53,93)\\的单支树}\end{tabular}\end{center}

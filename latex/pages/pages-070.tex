@@ -1,0 +1,36 @@
+\DSPage{70}
+\DSSection{3.4}{栈与递归}
+栈有一个重要应用是在程序设计语言中实现递归。递归是算法设计中常用的手段，它通常可把一个大型复杂问题的描述和求解变得简洁和清晰。因此递归算法常常比非递归算法更易设计，尤其是当问题本身或所涉及的数据结构是递归定义的时候，使用递归方法更加合适。递归算法是数据结构学习的难点之一，这其实需要一种正确的思维方法，即归纳思维的方法。归纳思维的方法和数学归纳法类似。
+
+为使读者增强理解和设计递归算法的能力，本节将介绍栈在递归算法的内部实现中所起的作用。
+\DSSubsection{3.4.1}{采用递归算法解决的问题}
+所谓递归是指，若在一个函数、过程或者数据结构定义的内部又直接（或间接）出现定义本身的应用，则称其是递归的，或者是递归定义的。在以下 3 种情况下，常常使用递归的方法。
+\DSParaTitle{1．定义是递归的}
+有很多数学函数是递归定义的，如大家熟悉的阶乘函数：
+\begin{equation}\tag{3-1}\label{eq:dsfact}
+\mathit{Fact}(n)=\begin{cases}1 & \text{若 }n=0\\ n\cdot\mathit{Fact}(n-1)&\text{若 }n>0\end{cases}
+\end{equation}
+二阶斐波那契数列：
+\begin{equation}\tag{3-2}\label{eq:dsfib}
+\mathit{Fib}(n)=\begin{cases}1 &\text{若 }n=1\text{ 或 }n=2\\
+\mathit{Fib}(n-1)+\mathit{Fib}(n-2)&\text{其他情形}\end{cases}
+\end{equation}
+对于~\eqref{eq:dsfact} 中的阶乘函数，可以使用递归过程来求解。
+\begin{DSCode}
+long Fact(long n)
+{
+   if (n==0) return 1;       //递归终止的条件
+   else return n*Fact(n-1);  //递归步骤
+}
+\end{DSCode}
+图 3.7 所示为主程序调用函数 Fact (4) 的执行过程。在函数体中，else 语句以参数 3、2、1、0 执行递归调用。最后一次递归调用的函数因参数 n 为 0 执行 if 语句，递归终止，逐步返回，返回时依次计算 $1\times1$、$2\times1$、$3\times2$、$4\times6$，最后将计算结果 24 返回给主程序。
+
+类似地，可写出斐波那契数列的递归程序：
+\begin{DSCode}
+long Fib(long n)
+{
+   if(n==1||n==2) return 1;       //递归终止的条件
+   else return Fib(n-1)+ Fib(n-2); //递归步骤
+}
+\end{DSCode}
+对于类似的复杂问题，若将之分解成几个相对简单且解法相同或类似的子问题来求解，便称作递归求解。例如，在图 3.7 中，计算 $4!$ 时先计算 $3!$，再进一步分解进行求解，这种分解－求解的策略叫作“分治法”。

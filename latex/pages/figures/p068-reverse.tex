@@ -1,0 +1,4 @@
+\begin{tikzpicture}[>=Latex,x=1cm,y=1cm,font=\small]
+\foreach \list/\y in{{1,2,3,4,5}/1.37,{2,1,4,3,5}/0}{\foreach \v[count=\i from 0]in\list{\pgfmathtruncatemacro{\shade}{\v==5 ? 0 : (\v>2 ? 18 : 9)}\ifnum\v=5\def\col{black}\else\def\col{gray!45}\fi\node[draw=\col,circle,inner sep=0pt,minimum size=.51cm,fill=black!\shade]at(\i,\y){\v};\ifnum\i<4\draw[->](\i+.26,\y)--(\i+.73,\y);\fi}}
+\draw(1.94,1.00)--(2.06,1.00)--(2.06,.61)--(2.15,.61)--(2,.44)--(1.85,.61)--(1.94,.61)--cycle;
+\end{tikzpicture}

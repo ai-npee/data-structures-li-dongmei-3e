@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=.67cm,y=.80cm,font=\scriptsize,every node/.style={inner sep=1pt}]
+\node[draw,circle,minimum size=4.2mm] (n0) at (1,0){2};
+\node[draw,circle,minimum size=4.2mm] (n1) at (2,0){3};
+\node[draw,circle,minimum size=4.2mm] (n2) at (3,0){6};
+\node[draw,circle,minimum size=4.2mm] (n3) at (1,-1){9};
+\node[draw,minimum width=6mm] (n4) at (2,-1){11};
+\node[draw,circle,minimum size=4.2mm] (n5) at (3,-1){12};
+\node[draw,circle,minimum size=4.2mm] (n6) at (4,-1){17};
+\node[draw,circle,minimum size=4.2mm] (n7) at (5,-1){18};
+\node[draw,circle,minimum size=4.2mm] (n8) at (6,-1){24};
+\node[draw,circle,minimum size=4.2mm] (n9) at (0,-2){30};
+\node[draw,minimum width=6mm] (n10) at (2,-2){32};
+\node[draw,minimum width=6mm] (n11) at (5,-2){59};
+\node[draw,minimum width=6mm] (n12) at (2,-3){121};
+\draw(n0)--(n4);
+\draw(n1)--(n4);
+\draw(n2)--(n4);
+\draw(n3)--(n10);
+\draw(n4)--(n10);
+\draw(n5)--(n10);
+\draw(n6)--(n11);
+\draw(n7)--(n11);
+\draw(n8)--(n11);
+\draw(n9)--(n12);
+\draw(n10)--(n12);
+\draw(n11)--(n12);
+\end{tikzpicture}

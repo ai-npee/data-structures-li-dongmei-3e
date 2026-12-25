@@ -1,0 +1,30 @@
+\DSPage{195}
+条边$(v_i,v_j)$有两个结点，分别在第$i$个和第$j$个链表中，这给某些图的操作带来不便。例如在某些图的应用问题中需要对边进行某种操作，如对已被搜索过的边进行标记或删除一条边等，此时需要找到表示同一条边的两个结点。因此，在进行这一类操作的无向图的问题中采用邻接多重表作为存储结构更为适宜。
+\par 邻接多重表的结构和十字链表类似。在邻接多重表中，每一条边用一个结点表示，它由如图6.15（a）所示的6个域组成。其中，mark为标志域，可用以标记该条边是否被搜索过；ivex和jvex为该边依附的两个顶点在图中的位置；ilink指向下一条依附于顶点ivex的边；jlink指向下一条依附于顶点jvex的边，info为指向和边相关的各种信息的指针域。
+\par 每一个顶点也用一个结点表示，它由如图6.15（b）所示的两个域组成。其中，data域存储和该顶点相关的信息，firstedge域指示第一条依附于该顶点的边。例如，图6.16所示为无向图$G_2$的邻接多重表。在邻接多重表中，所有依附于同一顶点的边串联在同一链表中，由于每条边依附于两个顶点，则每个边结点同时链接在两个链表中。可见，对无向图而言，其邻接多重表和邻接表的差别，仅仅在于同一条边在邻接表中用两个结点表示，而在邻接多重表中只用一个结点表示。因此，除了在边结点中增加一个标志域外，邻接多重表所需的存储量和邻接表所需的相同。
+\begin{center}\scriptsize\begin{tabular}{|c|c|c|c|c|c|}\hline mark&ivex&ilink&jvex&jlink&info\\\hline\end{tabular}\quad
+\begin{tabular}{|c|c|}\hline data&firstedge\\\hline\end{tabular}\par （a）边结点\qquad\qquad（b）顶点结点
+\DSFigCaption{6.15}{边结点和顶点结点}\end{center}
+\begin{center}\input{pages/figures/p207-multilist.tex}\DSFigCaption{6.16}{无向图$G_2$的邻接多重表}\end{center}
+在邻接多重表上，各种基本操作的实现亦和邻接表相似。邻接多重表的类型说明如下：
+\begin{DSCode}
+//-----无向图的邻接多重表存储表示-----
+#define MAX_VERTEX_NUM  20
+typedef enum{unvisited,visited} VisitIf;
+typedef struct EBox
+{
+  VisitIf mark;                       //访问标记
+  int ivex, jvex;                     //该边依附的两个顶点的位置
+  struct EBox *ilink, *jlink;         //分别指向依附这两个顶点的下一条边
+  InfoType *info;                     //该边信息指针
+}Ebox;
+typedef struct VexBox
+{
+  VertexType data;
+  EBox *firstedge;                    //指向第一条依附该顶点的边
+}VexBox;
+typedef struct{
+  VexBox adjmulist[MAX_VERTEX_NUM];
+  int vexnum, edgenum;                 //无向图的当前顶点数和边数
+}AMLGraph;
+\end{DSCode}

@@ -1,0 +1,48 @@
+\DSPage{165}
+\DSTabCaption{5.2}{例5.2的存储结构}
+\begin{center}\scriptsize
+\par\noindent\begin{minipage}{.48\linewidth}\centering（a）HT的初始状态\par \arrayrulecolor{DSRule}\begin{tabular}{c|c|c|c|c}
+\rowcolor{DSBlue}\DSTHead{结点$i$}&\DSTHead{weight}&\DSTHead{parent}&\DSTHead{lchild}&\DSTHead{rchild}\\\hline
+1&5&0&0&0\\\hline
+2&29&0&0&0\\\hline
+3&7&0&0&0\\\hline
+4&8&0&0&0\\\hline
+5&14&0&0&0\\\hline
+6&23&0&0&0\\\hline
+7&3&0&0&0\\\hline
+8&11&0&0&0\\\hline
+9&--&0&0&0\\\hline
+10&--&0&0&0\\\hline
+11&--&0&0&0\\\hline
+12&--&0&0&0\\\hline
+13&--&0&0&0\\\hline
+14&--&0&0&0\\\hline
+15&--&0&0&0\\\hline\end{tabular}\end{minipage}\hfill%
+\begin{minipage}{.48\linewidth}\centering（b）HT的终结状态\par \arrayrulecolor{DSRule}\begin{tabular}{c|c|c|c|c}
+\rowcolor{DSBlue}\DSTHead{结点$i$}&\DSTHead{weight}&\DSTHead{parent}&\DSTHead{lchild}&\DSTHead{rchild}\\\hline
+1&5&9&0&0\\\hline
+2&29&14&0&0\\\hline
+3&7&10&0&0\\\hline
+4&8&10&0&0\\\hline
+5&14&12&0&0\\\hline
+6&23&13&0&0\\\hline
+7&3&9&0&0\\\hline
+8&11&11&0&0\\\hline
+9&8&11&7&1\\\hline
+10&15&12&3&4\\\hline
+11&19&13&9&8\\\hline
+12&29&14&5&10\\\hline
+13&42&15&11&6\\\hline
+14&58&15&2&12\\\hline
+15&100&0&13&14\\\hline\end{tabular}\end{minipage}
+\end{center}
+哈夫曼树在通信、编码和数据压缩等技术领域有着广泛的应用，下面讨论一个构造通信码的典型应用——哈夫曼编码。
+\DSSubsection{5.7.3}{哈夫曼编码}
+\DSParaTitle{1. 哈夫曼编码的主要思想}
+在5.2节提出的案例5.1中已经讨论，在进行数据压缩时，为了使压缩后的数据文件尽可能短，可采用不定长编码。其基本思想是：为出现次数较多的字符编以较短的编码。为确保对数据文件进行有效的压缩和对压缩文件进行正确的解码，可以利用哈夫曼树来设计二进制编码。哈夫曼树的具体构造过程可以参考算法5.10，图5.26所示为图5.4所示的哈夫曼树的构造过程。在图5.4所示的哈夫曼树中，约定左分支标记为0，右分支标记为1，则根结点到每个叶子结点路径上的0、1序列即相应字符的编码。
+\par 下面给出有关编码的两个概念。
+\par（1）前缀编码：如果在一个编码方案中，任一个编码都不是其他任何编码的前缀（最左子串），则称编码是前缀编码。例如，案例5.1中的第2种编码方案［见表5.1（b）］的编码0、10、110、111是前缀编码，而第3种编码方案［见表5.1（c）］的编码0、01、010、111就不是前缀编码。前缀编码可以保证对压缩文件进行解码时不产生二义性，确保正确解码。
+\par（2）哈夫曼编码：对一棵具有$n$个叶子的哈夫曼树，若对树中的每个左分支赋予0，对每个右分支赋予1，则从根到每个叶子的路径上，各分支的赋值分别构成一个二进制串，该二进制串就称为哈夫曼编码。
+\par 哈夫曼编码具有下面的两个性质。
+\par\textbf{性质1}\quad 哈夫曼编码是前缀编码。
+\par\textbf{证明：}\quad 哈夫曼编码是根到叶子路径上的编码序列。由树的特点知，若路径A是另一条路

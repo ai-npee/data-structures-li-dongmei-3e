@@ -1,0 +1,40 @@
+\DSPage{148}
+回顾二叉树的递归定义可知，二叉树由 3 个基本单元组成：根结点、左子树和右子树。因此，若能依次遍历这 3 个部分，便是遍历了整个二叉树。假如用 L、D、R 分别表示遍历左子树、访问根结点和遍历右子树，则可有 DLR、LDR、LRD、DRL、RDL、RLD 这 6 种遍历二叉树的方案。若限定先左后右，则只有前 3 种情况，分别称之为先（根）序遍历、中（根）序遍历和后（根）序遍历。基于二叉树的递归定义，可得下述遍历二叉树的递归算法定义。
+\par 先序遍历二叉树的操作定义如下：
+\par 若二叉树为空，则操作为空；否则
+\par（1）访问根结点；
+\par（2）先序遍历左子树；
+\par（3）先序遍历右子树。
+\par 中序遍历二叉树的操作定义如下：
+\par 若二叉树为空，则操作为空；否则
+\par（1）中序遍历左子树；
+\par（2）访问根结点；
+\par（3）中序遍历右子树。
+\par 后序遍历二叉树的操作定义如下：
+\par 若二叉树为空，则操作为空；否则
+\par（1）后序遍历左子树；
+\par（2）后序遍历右子树；
+\par（3）访问根结点。
+\par 例如，图 5.5 所示的二叉树表示下述表达式：
+\[ \mathrm a+\mathrm b*(\mathrm c-\mathrm d)-\mathrm e/\mathrm f \]
+若先序遍历此二叉树，按访问结点的先后次序将结点排列起来，可得到二叉树的先序序列为：
+\begin{equation} -+\mathrm a*\mathrm b-\mathrm{cd}/\mathrm{ef} \tag{5-3}\end{equation}
+类似地，中序遍历此二叉树，可得此二叉树的中序序列为：
+\begin{equation}\mathrm a+\mathrm b*\mathrm c-\mathrm d-\mathrm e/\mathrm f \tag{5-4}\end{equation}
+后序遍历此二叉树，可得此二叉树的后序序列为：
+\begin{equation}\mathrm{abcd}-*+\mathrm{ef}/- \tag{5-5}\end{equation}
+从表达式来看，以上 3 个序列（5-3）～（5-5）恰好为表达式的前缀表示（波兰式）、中缀表示和后缀表示（逆波兰式）。
+\par 算法 5.1 给出了中序遍历二叉树基本操作的递归算法在二叉链表上的实现，算法将结点的访问简化成数据的输出。
+\par\noindent\begin{minipage}[b]{.73\linewidth}\DSAlgorithm{5.1}{中序遍历的递归算法}
+\par【算法描述】\end{minipage}\hfill\begin{minipage}{.24\linewidth}\centering\scriptsize 中序遍历的递归算法\end{minipage}
+\begin{DSCode}
+void InOrderTraverse(BiTree T)
+{//中序遍历二叉树T的递归算法
+   if(T)                                    //若二叉树非空
+   {
+      InOrderTraverse(T->lchild);           //中序遍历左子树
+      cout<<T->data;                        //访问根结点
+      InOrderTraverse(T->rchild);           //中序遍历右子树
+   }
+}
+\end{DSCode}

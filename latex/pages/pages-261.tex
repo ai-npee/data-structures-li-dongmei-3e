@@ -1,0 +1,54 @@
+\DSPage{261}
+由于B$-$树主要用于文件的索引，因此它的查找涉及外存的存取，在此略去外存的读/写，只做示意性的描述。假设结点类型定义如下：
+\begin{DSCode}
+#define m 3                       // B-树的阶，暂设为3
+typedef struct BTNode
+{
+  int keynum;                     //结点中关键字的个数，即结点的大小
+  struct BTNode *parent;          //指向双亲结点
+  KeyType K[m+1];                 //关键字向量，0号单元未用
+  struct BTNode *ptr[m+1];        //子树指针向量
+  Record *recptr[m+1];            //记录指针向量，0号单元未用
+}BTNode,*BTree;                   //B-树结点和B-树的类型
+typedef struct
+{
+  BTNode *pt;                     //指向找到的结点
+  int i;                          //1～m，在结点中的关键字序号
+  int tag;                        //1表示查找成功，0表示查找失败
+}Result;                          //B-树的查找结果类型
+\end{DSCode}
+\DSAlgorithm{7.8}{B$-$树的查找}
+\noindent【算法步骤】
+
+将给定值$key$与根结点的各个关键字$K_1,K_2,\cdots,K_j$（$1\leqslant j\leqslant m-1$）进行比较，由于该关键字序列是有序的，因此查找时可采用顺序查找，也可采用折半查找。查找时：
+
+① 若$key=K_i$（$1\leqslant i\leqslant j$），则查找成功；
+
+② 若$key<K_1$，则顺着指针$P_0$所指向的子树继续向下查找；
+
+③ 若$K_i<key<K_{i+1}$（$1\leqslant i\leqslant j-1$），则顺着指针$P_i$所指向的子树继续向下查找；
+
+④ 若$key>K_j$，则顺着指针$P_j$所指向的子树继续向下查找。
+
+如果在自上而下的查找过程中，找到了值为$key$的关键字，则查找成功；如果直到叶子结点也未找到值为key的关键字，则查找失败。
+\noindent【算法描述】
+\begin{DSCode}
+Result SearchBTree(BTree T,KeyType key)
+{//在m阶B-树T上查找关键字key，返回结果(pt,i,tag)
+ //若查找成功，则特征值tag=1，指针pt所指结点中第i个关键字等于key
+ //否则特征值tag=0，等于key的关键字应插入在指针pt所指结点中第i个和第i+1个关键字之间
+  p=T;q=NULL;found=FALSE;i=0;               //初始化，p指向待查结点，q指向p的双亲
+  while(p&&!found)
+  {
+    i=Search(p,key);
+    //在p->K[1..keynum]中查找i，使得p->K[i]<=key<p->K[i+1]
+    if(i>0&&p->K[i]==key) found=TRUE;       //找到待查关键字
+    else{q=p; p=p->ptr[i];}
+  }
+  if(found) return(p,i,1);                  //查找成功
+  else return(q,i,0);                       //查找不成功，返回key的插入位置信息
+}
+\end{DSCode}
+\noindent【算法分析】
+
+从算法7.8可见，在B$-$树上进行查找包含两种基本操作：①在B$-$树中找结点；②在结点中找关键字。由于B$-$树通常存储在磁盘上，则前一查找操作是在磁盘上进行的（在算法7.8中%

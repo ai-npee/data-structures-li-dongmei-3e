@@ -1,0 +1,10 @@
+\DSPage{278}
+\noindent\begin{minipage}[t]{.66\linewidth}【输入输出示例】\par
+输入：root = [6, 2, 8, 0, 4, 7, 9, NULL, NULL, 3, 5]，$p=2$，$q=8$\par
+该二叉排序树如图7.57所示。\par
+输出：6\par
+解释：结点2和结点8的最近公共祖先是结点6。\par
+\end{minipage}\hfill\begin{minipage}[t]{.32\linewidth}\centering\input{pages/figures/p290-tree.tex}\DSFigCaption{7.57}{二叉排序树}\end{minipage}
+【问题分析】\par
+本题可以从根结点开始遍历，比较当前结点 ancestor 的值与结点 $p$ 和 $q$ 的值的大小关系，若结点 ancestor 的值大于结点 $p$ 和 $q$ 的值，说明结点 $p$ 和 $q$ 在结点 ancestor 的左子树，则继续遍历结点 ancestor 的左子树；若结点 ancestor 的值小于结点 $p$ 和 $q$ 的值，说明结点 $p$ 和 $q$ 在结点 ancestor 的右子树，则继续遍历结点 ancestor 的右子树；若不满足以上两个条件，则此时结点 $p$ 和 $q$ 在结点 ancestor 的不同子树，或者结点 $p$ 和 $q$ 中的一个结点就是结点 ancestor，说明结点 ancestor 就是结点 $p$ 和 $q$ 的公共祖先。图7.58所示为寻找二叉排序树中结点3和5的最近公共祖先的具体实现步骤。\par
+\begin{center}\input{pages/figures/p290-lca.tex}\DSFigCaption{7.58}{LeetCode 235具体实现步骤}\end{center}

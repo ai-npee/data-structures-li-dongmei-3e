@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=7.2mm,y=5mm,>=stealth,font=\tiny,c/.style={draw,circle,minimum size=5.1mm,inner sep=0pt}]
+\node[c] (a) at (0,0) {$0$};
+\node[c] (b) at (2,0) {$1$};
+\node[c] (c) at (3.7,0) {$2$};
+\node[c] (d) at (6.7,0) {$n-1$};
+\node[c] (u) at (2,-7.9) {$0$};
+\node[c] (v) at (2,-6.5) {$1$};
+\node[c] (p) at (3.7,-7.9) {$0$};
+\node[c] (q) at (3.7,-6.5) {$1$};
+\node[c] (r) at (3.7,-5.1) {$2$};
+\node[c] (A) at (6.7,-7.9) {$0$};
+\node[c] (B) at (6.7,-6.5) {$1$};
+\node[c] (D) at (6.7,-4.4) {$n-2$};
+\node[c] (E) at (6.7,-2.9) {$n-1$};
+\draw[->] (u) -- (v);
+\draw[->] (p) -- (q);
+\draw[->] (q) -- (r);
+\draw[->] (A) -- (B);
+\draw[->] (D) -- (E);
+\node at (5.2,0){$\cdots$};\node at (5.2,-6.5){$\cdots$};
+\foreach \x/\s in {0/0,2/1,3.7/2,6.7/{n-1}}{\node at (\x,.9){$S_{\s}$};}
+\node at (2.5,-1.2){（a）$n$个元素};\node at (2,-5.8){$S_0\cup S_1$};\node at (3.7,-4.3){$S_0\cup S_1\cup S_2$};\node at (7.5,-1.85){$S_0\cup S_1\cdots\cup S_{n-1}$};
+\draw[->] (B.north) -- (6.7,-5.4);\node at (6.7,-5.05){$\vdots$};\draw[->] (6.7,-4.8) -- (D.south);
+\node at (3.8,-9){（b）“并”操作};
+\end{tikzpicture}

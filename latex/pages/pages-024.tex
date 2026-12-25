@@ -1,0 +1,21 @@
+\DSPage{24}
+\noindent 据结构中的顺序存储结构。在此，由于线性表的长度可变，且所需最大存储空间随问题不同而不同，则在C语言中可用动态分配的一维数组表示线性表，描述如下：
+\begin{center}\resizebox{.39\linewidth}{!}{\input{pages/figures/p036-memory.tex}}\DSFigCaption{2.2}{线性表的顺序存储结构示意}\end{center}
+\begin{DSCode}
+//- - - - - 顺序表的存储结构- - - - -
+#define MAXSIZE 100                 //顺序表可能达到的最大长度
+typedef struct
+{
+   ElemType *elem;                  //存储空间的基地址
+   int length;                      //当前长度
+}SqList;                            //顺序表的结构类型为SqList
+\end{DSCode}
+\begin{DSNote}
+（1）数组空间通过后面的算法2.1初始化动态分配得到，初始化完成后，数组指针elem指示顺序表的基地址，数组空间大小为MAXSIZE。
+
+（2）元素类型定义中的ElemType数据类型是为了描述统一而自定的，在实际应用中，用户可根据实际需要具体定义表中数据元素的数据类型，既可以是基本数据类型，如int、float、char等，也可以是构造数据类型，如struct结构体类型。
+
+（3）length表示顺序表中当前数据元素的个数。因为C语言数组的下标是从0开始的，而位置序号是从1开始的，所以要注意区分元素的位置序号和该元素在数组中的下标位置之间的对应关系，数据元素 \(a_1\)、\(a_2\)、\(\cdots\)、\(a_n\) 依次存放在数组 elem[0]、elem[1]、\(\cdots\)、elem[length\(-1\)]中。
+\end{DSNote}
+用顺序表存储案例2.2的稀疏多项式数据时，其顺序存储分配情况如图2.3所示。多项式的顺序存储结构的类型定义如下：
+\begin{center}\resizebox{.73\linewidth}{!}{\input{pages/figures/p036-array.tex}}\DSFigCaption{2.3}{稀疏多项式的顺序存储分配情况}\end{center}

@@ -1,0 +1,16 @@
+\DSPage{160}
+\begingroup\emergencystretch=2em
+\begin{center}\input{pages/figures/p172-child-sibling.tex}\DSFigCaption{5.23}{图 5.19 中树的二叉链表}\end{center}
+这种存储结构的优点是它和二叉树的二叉链表表示完全一样，便于将一般的树结构转换为二叉树进行处理，利用二叉树的算法来实现对树的操作。因此孩子兄弟表示法是应用较为普遍的一种树的存储表示方法。
+\DSSubsection{5.6.2}{森林与二叉树的转换}
+从树的二叉链表表示的定义可知，任何一棵和树对应的二叉树，其根结点的右子树必为空。若把森林中第二棵树的根结点看成第一棵树的根结点的兄弟，则同样可导出森林和二叉树的对应关系。
+\par 图 5.24 所示为森林与二叉树的对应关系。
+\begin{center}\input{pages/figures/p172-forest.tex}\DSFigCaption{5.24}{森林与二叉树的对应关系}\end{center}
+这种一一对应的关系说明森林或树与二叉树可以相互转换。
+\DSParaTitle{1．森林转换成二叉树}
+如果 $F=\{T_1,T_2,\cdots,T_m\}$ 是森林，则可按如下规则将其转换成一棵二叉树 $B=(\mathit{root},\mathit{LB},\mathit{RB})$：
+\par（1）若 $F$ 为空，即 $m=0$，则 $B$ 为空树；
+\par（2）若 $F$ 非空，即 $m\ne0$，则 $B$ 的根 root 即森林中第一棵树的根 $\mathrm{ROOT}(T_1)$；$B$ 的左子树 $\mathit{LB}$ 是从 $T_1$ 中根结点的子树森林 $F_1=\{T_{11},T_{12},\cdots,T_{1m}\}$ 转换而成的二叉树；其右子树 $\mathit{RB}$ 是从森林 $F'=\{T_2,T_3,\cdots,T_m\}$ 转换而成的二叉树。
+\DSParaTitle{2．二叉树转换成森林}
+如果 $B=(\mathit{root},\mathit{LB},\mathit{RB})$ 是一棵二叉树，则可按如下规则将其转换成森林 $F=\{T_1,T_2,\cdots,T_m\}$：
+\par\endgroup

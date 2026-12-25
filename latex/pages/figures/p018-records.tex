@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1cm,y=-1cm,>=stealth,font=\small]
+\foreach \x/\id/\nam/\sex/\reg in{0/060214201/杨阳/男/安徽,3.65/060214202/薛林/男/福建,7.30/060214215/王诗萌/女/吉林,10.95/060214216/冯子晗/女/山东}{
+\begin{scope}[shift={(\x,0)}]\draw(0,0)rectangle(3.05,3.9);
+\foreach\y in{.65,1.3,1.95,2.60,3.25}{\draw(0,\y)--(3.05,\y);}
+\node at(1.525,.325){\id};\node at(1.525,.975){\nam};\node at(1.525,1.625){\sex};\node at(1.525,2.275){\reg};\node at(1.525,2.925){计算机科学与技术};
+\end{scope}}
+\draw[->](-.42,.29)--(0,.29);
+\foreach\x in{0,3.65,7.30}{\draw[->](\x+1.525,3.575)--(\x+3.36,3.575)--(\x+3.36,.325)--(\x+3.65,.325);}
+\node at(12.475,3.575){\textasciicircum};
+\end{tikzpicture}

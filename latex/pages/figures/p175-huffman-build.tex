@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=0.15mm,y=-0.15mm,>=stealth,font=\scriptsize,c/.style={draw,circle,inner sep=.6pt,minimum size=3mm}]
+\node[c] (aa) at (746,755) {a};
+\node[c] (ab) at (782,755) {b};
+\node[c] (ac) at (816,755) {c};
+\node[c] (ad) at (852,755) {d};
+\node[c] (ba) at (898,755) {a};
+\node[c] (bb) at (936,755) {b};
+\node[c] (bX) at (971,755) {};
+\node[c] (bc) at (954,798) {c};
+\node[c] (bd) at (986,798) {d};
+\draw (bX) -- (bc);
+\draw (bX) -- (bd);\node[c] (ca) at (764,869) {a};
+\node[c] (cX) at (807,869) {};
+\node[c] (cb) at (782,910) {b};
+\node[c] (cR) at (831,910) {};
+\node[c] (cc) at (807,952) {c};
+\node[c] (cd) at (855,952) {d};
+\draw (cX) -- (cb);
+\draw (cX) -- (cR);
+\draw (cR) -- (cc);
+\draw (cR) -- (cd);\node[c] (dX) at (909,869) {};
+\node[c] (da) at (885,910) {a};
+\node[c] (dR) at (934,910) {};
+\node[c] (db) at (909,952) {b};
+\node[c] (dT) at (958,952) {};
+\node[c] (dc) at (934,993) {c};
+\node[c] (dd) at (982,993) {d};
+\draw (dX) -- (da);
+\draw (dX) -- (dR);
+\draw (dR) -- (db);
+\draw (dR) -- (dT);
+\draw (dT) -- (dc);
+\draw (dT) -- (dd);\node[inner sep=0pt] at (746,735) {7};\node[inner sep=0pt] at (782,735) {5};\node[inner sep=0pt] at (816,735) {2};\node[inner sep=0pt] at (852,735) {4};\node[inner sep=0pt] at (898,735) {7};\node[inner sep=0pt] at (936,735) {5};\node[inner sep=0pt] at (971,735) {6};\node[inner sep=0pt] at (764,849) {7};\node[inner sep=0pt] at (807,849) {11};\node[inner sep=0pt] at (909,849) {18};\node[inner sep=0pt] at (801,822) {（a）};\node[inner sep=0pt] at (944,822) {（b）};\node[inner sep=0pt] at (806,1016) {（c）};\node[inner sep=0pt] at (956,1016) {（d）};
+\end{tikzpicture}

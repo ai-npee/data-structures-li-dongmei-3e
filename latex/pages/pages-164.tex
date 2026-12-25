@@ -1,0 +1,64 @@
+\DSPage{164}
+① 初始化：首先动态申请 $2n$ 个单元；然后循环 $2n-1$ 次，从 1 号单元开始，依次将 1 至 $2n-1$ 所有单元中的双亲、左孩子、右孩子的下标都初始化为 0；最后循环 $n$ 次，输入前 $n$ 个单元中叶子结点的权值。
+\par ② 创建树：循环 $n-1$ 次，通过 $n-1$ 次的选择、删除与合并来创建哈夫曼树。选择是从当前森林中选择双亲为 0 且权值最小的两个树根结点 s1 和 s2；删除是指将结点 s1 和 s2 的双亲改为非 0；合并就是将 s1 和 s2 的权值和作为一个新结点的权值依次存入数组的 $n+1$ 号及之后的单元中，同时记录这个新结点左孩子的下标为 s1，右孩子的下标为 s2。
+\par{\footnotesize 构造哈夫曼树}
+\par【算法描述】
+\begin{DSCode}
+void CreateHuffmanTree(HuffmanTree &HT,int n)
+{//构造哈夫曼树HT
+   if(n<=1) return;
+   m=2*n-1;
+   HT=new HTNode[m+1];       //0号单元未用，所以需要动态分配m+1个单元，HT[m]表示根结点
+   for(i=1;i<=m;++i)         //将1~m号单元中的双亲、左孩子、右孩子的下标都初始化为0
+      {HT[i].parent=0;HT[i].lchild=0;HT[i].rchild=0;}
+   for(i=1;i<=n;++i)         //输入前n个单元中叶子结点的权值
+      cin>>HT[i].weight;
+/*- - - - - - - - - - -初始化工作结束，下面开始创建哈夫曼树- - - - - - - - - -*/
+   for(i=n+1;i<=m;++i)
+   {//通过n-1次的选择、删除、合并来创建哈夫曼树
+      Select(HT,i-1,s1,s2);
+      //在HT[k](1≤k≤i-1)中选择两个其双亲域为0且权值最小的结点，并返回它们在HT中的序号s1和s2
+      HT[s1].parent=i;HT[s2].parent=i;
+      //得到新结点i，从森林中删除s1,s2，将s1和s2的双亲域由0改为i
+      HT[i].lchild=s1;HT[i].rchild=s2;         //s1,s2分别作为i的左右孩子
+      HT[i].weight=HT[s1].weight+HT[s2].weight; //i的权值为左右孩子权值之和
+   }                                           //for
+}
+\end{DSCode}
+\DSExample{5.2}{已知 $w=(5,29,7,8,14,23,3,11)$，利用算法 5.10 试构造一棵哈夫曼树，计算树的带权路径长度，并给出其构造过程中存储结构 HT 的初始状态和终结状态。}
+$n=8$，则 $m=15$，按算法 5.10 可构造一棵哈夫曼树，如图 5.28 所示。
+\begin{center}\begin{tikzpicture}[x=7mm,y=6mm,font=\scriptsize,v/.style={draw,circle,inner sep=.4pt,minimum size=4.2mm}]
+\node[v](vR) at (0,4){};
+\node[v](vA) at (-1.2,3){};
+\node[v](vB) at (1,3){};
+\node[v](vC) at (-2,2){};
+\node[v](vD) at (-0.6,2){23};
+\node[v](vE) at (0.38,2){29};
+\node[v](vF) at (1.7,2){};
+\node[v](vG) at (-3,1){};
+\node[v](vH) at (-1.3,1){11};
+\node[v](vI) at (1,1){14};
+\node[v](vJ) at (2.5,1){};
+\node[v](vK) at (-3.8,0){3};
+\node[v](vL) at (-2.3,0){5};
+\node[v](vM) at (1.65,0){7};
+\node[v](vN) at (3.2,0){8};
+\draw(vR)--(vA);
+\draw(vR)--(vB);
+\draw(vA)--(vC);
+\draw(vA)--(vD);
+\draw(vB)--(vE);
+\draw(vB)--(vF);
+\draw(vC)--(vG);
+\draw(vC)--(vH);
+\draw(vF)--(vI);
+\draw(vF)--(vJ);
+\draw(vG)--(vK);
+\draw(vG)--(vL);
+\draw(vJ)--(vM);
+\draw(vJ)--(vN);
+\end{tikzpicture}
+\DSFigCaption{5.28}{例 5.2 的哈夫曼树}\end{center}
+树的带权路径长度计算如下：
+\[\mathit{WPL}=\sum_{k=1}^nw_kl_k=23\times2+11\times3+5\times4+3\times4+29\times2+14\times3+7\times4+8\times4=271\]
+其存储结构 HT 的初始状态如表 5.2（a）所示，其终结状态如表 5.2（b）所示。

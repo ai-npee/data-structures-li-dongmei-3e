@@ -1,0 +1,32 @@
+\DSPage{141}
+\begingroup\fontsize{9.68bp}{14.35bp}\selectfont
+\par\textbf{案例 5.2：利用二叉树求解表达式的值。}
+\par 一般情况下，一个表达式由一个运算符和两个操作数构成，两个操作数之间有次序之分，并且操作数本身也可以是表达式。这个结构类似于二叉树，因此可以利用二叉树来表示表达式。
+\par 以二叉树表示表达式的递归定义如下：
+\par（1）若表达式为数或简单变量，则相应二叉树中仅有一个根结点，其数据域存放该表达式信息；
+\par（2）若表达式为“第一操作数　运算符　第二操作数”的形式，则相应的二叉树中以左子树表示第一操作数，以右子树表示第二操作数，根结点的数据域存放运算符（若为一元运算符，则左子树为空），其中，操作数本身又为表达式。
+\par 图 5.5 所示的二叉树表示表达式 $\mathrm a+\mathrm b*(\mathrm c-\mathrm d)-\mathrm e/\mathrm f$，在二叉树中表达式中并无括号，但其结构却有效地表达了其运算符间的运算次序。利用二叉树的遍历等操作，可实现表达式的求值运算，有关内容将在 5.8 节详细介绍。
+\noindent\input{pages/figures/p153-two-trees.tex}
+\DSSection{5.3}{树和二叉树的抽象数据类型定义}
+根据树的结构定义，加上树的一组基本操作，就构成了如下树的抽象数据类型定义。
+\begin{tcolorbox}[colback=blue!9,colframe=blue!9,boxrule=0pt,arc=0pt,left=.2mm,right=.2mm,top=.2mm,bottom=.2mm,boxsep=0pt]\fontsize{8.1bp}{10.4bp}\selectfont
+\texttt{ADT Tree\{}
+\par\DSTerm{数据对象} D：D 是具有相同特性的数据元素的集合。
+\par\DSTerm{数据关系} R：若 D 为空集，则称为空树。
+\par 若 D 仅含一个数据元素，则 R 为空集，否则 $\mathrm R=\{\mathrm H\}$，H 是如下二元关系：
+\par（1）在 D 中存在唯一的称为根的数据元素 root，它在关系 H 下无前驱；
+\par（2）若 $\mathrm D-\{\mathrm{root}\}\ne\varnothing$，则存在 $\mathrm D-\{\mathrm{root}\}$ 的一个划分 $\mathrm D_1,\mathrm D_2,\cdots,\mathrm D_m$（$m>0$），对任意 $j\ne k$（$1\leq j,k\leq m$）有 $\mathrm D_j\cap\mathrm D_k=\varnothing$，且对任意的 $i$（$1\leq i\leq m$），唯一存在数据元素 $x_i\in\mathrm D_i$，有 $\langle\mathrm{root},x_i\rangle\in\mathrm H$；
+\par（3）对应于 $\mathrm D-\{\mathrm{root}\}$ 的划分，$\mathrm H-\{\langle\mathrm{root},x_1\rangle,\cdots,\langle\mathrm{root},x_m\rangle\}$ 有唯一的一个划分 $\mathrm H_1,\mathrm H_2,\cdots,\mathrm H_m$（$m>0$），对任意 $j\ne k$（$1\leq j,k\leq m$）有 $\mathrm H_j\cap\mathrm H_k=\varnothing$，且对任意 $i$（$1\leq i\leq m$），$\mathrm H_i$ 是 $\mathrm D_i$ 上的二元关系，$(\mathrm D_i,\{\mathrm H_i\})$ 是一棵符合本定义的树，称为根 root 的子树。
+\par\DSTerm{基本操作} P：
+\par\texttt{InitTree(\&T)}
+\par 操作结果：构造空树 T。
+\par\texttt{DestroyTree(\&T)}
+\par 初始条件：树 T 存在。
+\par 操作结果：销毁树 T。
+\par\texttt{CreateTree(\&T,definition)}
+\par 初始条件：definition 给出树 T 的定义。
+\par 操作结果：按 definition 构造树 T。
+\par\texttt{ClearTree(\&T)}
+\par 初始条件：树 T 存在。
+\end{tcolorbox}
+\par\endgroup

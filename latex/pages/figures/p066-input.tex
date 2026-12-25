@@ -1,0 +1,5 @@
+\begin{tikzpicture}[>=Latex,x=.88cm,y=.9cm,font=\small]
+\foreach \v[count=\j from 0]in{3,2,0,-4}{\node[draw,circle,inner sep=0pt,minimum size=.49cm](a\j)at(\j,0){\v};}
+\foreach \j/\k in{0/1,1/2,2/3}{\draw[->](a\j)--(a\k);}
+\draw[->](a3.east)..controls(4,-1)and(1,-1.20)..(a1.south);
+\end{tikzpicture}

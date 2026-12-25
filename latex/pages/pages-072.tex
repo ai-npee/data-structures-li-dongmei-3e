@@ -1,0 +1,36 @@
+\DSPage{72}
+\noindent【算法描述】
+\begin{DSCode}
+void TraverseList(LinkList p)
+{
+   if(p==NULL) return;       //递归终止
+   else
+   {
+      cout<<p->data<<endl;   //输出当前结点的数据域
+      TraverseList(p->next); //p指向后继结点继续递归
+   }
+}
+\end{DSCode}
+在递归算法中，如果当递归结束条件成立，只执行 return 操作时，采用“分治法”求解递归问题算法的一般形式可以简化为：
+\begin{DSCode}
+void p(参数表)
+{
+   if(递归结束条件不成立)
+      p(较小的参数);
+}
+\end{DSCode}
+因此，算法 3.9 可以简化为：
+\begin{DSCode}
+void TraverseList(LinkList p)
+{
+   if(p)
+   {
+      cout<<p->data<<endl;
+      TraverseList(p->next);
+   }
+}
+\end{DSCode}
+后文要介绍的广义表、二叉树等也是典型的具有递归特性的数据结构，其相应算法也可采用递归的方法来实现。
+\DSParaTitle{3．问题的解法是递归的}
+还有一类问题，虽然问题本身没有明显的递归结构，但用递归求解比迭代求解更简单，如 Hanoi（汉诺）塔问题、八皇后问题、迷宫问题等。
+\begin{center}\input{pages/figures/p084-hanoi}\DSFigCaption{3.8}{求解 Hanoi 塔问题具体移动过程}\end{center}

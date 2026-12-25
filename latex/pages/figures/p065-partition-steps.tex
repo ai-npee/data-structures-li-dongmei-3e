@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=Latex,font=\small]\def\dsnode#1#2#3{\draw(#1,#2)rectangle(#1+1.12,#2+.58);\draw(#1+.72,#2)--(#1+.72,#2+.58);\node at(#1+.36,#2+.29){#3};}
+\def\dshatch#1#2{\begin{scope}\clip(#1,#2)rectangle(#1+.72,#2+.58);\foreach\q in{-.6,-.45,...,.75}{\draw[thin](#1+\q,#2)--(#1+\q+.6,#2+.6);}\end{scope}}
+\def\lab#1#2{\node[anchor=east]at(-.54,#1+.29){#2};\draw[->](-.55,#1+.29)--(0,#1+.29);}
+\def\ls#1#2#3{\foreach \v[count=\i from 0]in{#2}{\pgfmathsetmacro{\xx}{\i*1.55}\dsnode{\xx}{#1}{\v}\ifnum\i<#3\draw[->](\xx+.90,#1+.29)--(\xx+1.55,#1+.29);\else\node at(\xx+.92,#1+.29){\(\wedge\)};\fi}}
+\ls{0}{1,4,3,2,5,2}{5}\lab{0}{head}
+\foreach \y/\txt in{-1.13/small,-2.0/large}{\dsnode{0}{\y}{}\dshatch{0}{\y}\lab{\y}{\txt}}
+\node at(4,-2.37){（a）链表初始状态（\(x=3\)）};
+\ls{-3.37}{{},1,2,2}{3}\dshatch{0}{-3.37}\lab{-3.37}{small}
+\ls{-4.26}{{},4,3,5}{3}\dshatch{0}{-4.26}\lab{-4.26}{large}
+\node at(4,-4.76){（b）原链表分隔为两个链表};
+\ls{-5.99}{1,2,2,4,3,5}{5}\lab{-5.99}{newhead}
+\node at(4,-6.48){（c）分隔并重新拼接的新链表};
+\end{tikzpicture}

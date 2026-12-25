@@ -1,0 +1,30 @@
+\DSPage{53}
+【问题分析】
+
+本题可以另外设置 small 和 large 两个带头结点的链表，分别用来存储原链表中小于 \(x\) 的结点和大于或等于 \(x\) 的结点。首先遍历原链表，判断当前结点的值是否小于 \(x\)，若是，则使用后插法将其插入链表 small，否则插入链表 large。由于 small 和 large 两个链表中的结点复用了原链表的结点，而链表 large 尾结点的指针域可能指向一个小于 \(x\) 的结点，因此遍历原链表之后需要将链表 large 尾结点的指针域置空。最后将链表 small 尾结点的指针域指向链表 large 的首元结点，返回分隔后的链表即可。具体实现步骤如图2.28所示。
+\begin{center}\resizebox{.67\linewidth}{!}{\input{pages/figures/p065-partition-steps.tex}}\DSFigCaption{2.28}{LeetCode 86具体实现步骤}\end{center}
+【算法步骤】\par
+① 定义 small 和 large 两个指针，分别指向新生成的两个链表的头结点。\par
+② 指针 pa、pb 和 pc 初始化，pa 指向原链表的首元结点，pb 和 pc 分别指向 small 和 large 的头结点。\par
+③ 遍历原链表，并循环执行以下操作：
+\begin{itemize}[nosep,label=\textcolor{DSBlue}{\(\bullet\)}]
+\item 若 pa 所指结点的值小于 \(x\)，则将其插入链表 small，并将 pb 指向新插入结点；
+\item 若 pa 所指结点的值大于或等于 \(x\)，则将其插入链表 large，并将 pc 指向新插入结点；
+\item pa 指向下一个结点。
+\end{itemize}
+④ 将 pc 的指针域置空。\par
+⑤ 将 pb 的指针域指向 large 链表的首元结点。\par
+⑥ 将 newhead 指向链表 small 的首元结点，并返回分隔后的链表 newhead。\par
+【算法描述】
+\begin{DSCode}
+struct ListNode* partition(struct ListNode* head, int x)
+{//以特定值x为界对链表进行分隔
+    struct ListNode* small=(struct ListNode*)malloc(sizeof(struct ListNode));
+    struct ListNode*large=(struct ListNode*)malloc(sizeof(struct ListNode));
+    struct ListNode*pa=head;
+    struct ListNode*pb=small;
+    struct ListNode*pc=large;
+    while (pa != NULL)
+    {
+       if (pa->val < x)                    //当前结点的值小于x，将其插入small
+\end{DSCode}

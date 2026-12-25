@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=5mm,y=5mm,>=stealth,font=\scriptsize,c/.style={draw,circle,minimum size=4mm,inner sep=.5pt}]
+\node[c] (v1) at (0,2) {$v_{1}$};
+\node[c] (v2) at (1.7,2) {$v_{2}$};
+\node[c] (v3) at (3.4,2) {$v_{3}$};
+\node[c] (v6) at (0,0) {$v_{6}$};
+\node[c] (v5) at (1.7,0) {$v_{5}$};
+\node[c] (v4) at (3.4,0) {$v_{4}$};
+\draw[->] (v1) -- (v2);
+\draw[->] (v3) -- (v2);
+\draw[->] (v1) -- (v6);
+\draw[->] (v6) -- (v2);
+\draw[->] (v5) -- (v1);
+\draw[->] (v6) -- (v5);
+\draw[->] (v5) -- (v2);
+\draw[->] (v3) -- (v5);
+\draw[->] (v4) -- (v5);
+\draw[->] (v4) -- (v3);
+\node[c] (b1) at (5.7,2) {$v_{1}$};
+\node[c] (b6) at (4.9,0.6) {$v_{6}$};
+\node[c] (b2) at (6.5,0.6) {$v_{2}$};
+\node[c] (b5) at (4.9,-0.8) {$v_{5}$};
+\node[c] (b4) at (7.9,2) {$v_{4}$};
+\node[c] (b3) at (7.9,0.6) {$v_{3}$};
+\draw[->] (b1) -- (b6);
+\draw[->] (b1) -- (b2);
+\draw[->] (b6) -- (b5);
+\draw[->] (b4) -- (b3);
+
+\end{tikzpicture}

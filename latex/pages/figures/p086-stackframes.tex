@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=5.0mm,y=5.0mm,font=\scriptsize]
+\foreach \o/\lx/\tagname in {0/1.8/a,-4.2/2.5/b}{
+ \begin{scope}[yshift=\o*5mm]
+ \draw (0,0)--(6.2,0)--(6.2,2.4)--(0,2.4);
+ \foreach \x in {2.16,2.97,3.78}{\draw (\x,0)--++(0,2.4);}
+ \foreach \y/\val in {2.05/1,1.62/m,1.18/n,.73/i}{\node at (2.56,\y) {\val};}
+ \node at (3.37,1.59) {$\vdots$};\node at (3.37,.74) {m};\node at (3.37,.30) {n};\node at (5.0,1.2) {$\cdots$};
+ \node[align=center,below,inner sep=1pt] at (\lx,-.04) {$\blacktriangle$\\栈\\顶};
+ \node at (3.1,-1.23) {（\tagname）};
+ \end{scope}}
+\draw (1.35,0)--(1.35,2.4);
+\foreach \y/\val in {2.05/2,1.62/i,.73/x,.29/y}{\node at (1.77,\y){\val};}
+\node[anchor=north west,align=left,inner sep=0] at (7.1,2.4) {void\quad first(int s, int t);\\void\quad second(int d);\\void\quad main() \{\\ \quad int m, n;\\\quad $\cdots$\\\quad first(m, n);\\\quad 1:\quad $\cdots$\\\}\\[2mm]int\quad first (int s,int t)\{\\\quad int i;\\\quad $\cdots$\\\quad second (i);\\\quad 2:\quad $\cdots$\\\}\\[2mm]int\quad second (int d) \{\\\quad int x, y;\\\quad $\cdots$\\\}};
+\node at (8.9,-5.43){（c）};
+\end{tikzpicture}

@@ -1,0 +1,37 @@
+\DSPage{88}
+\begin{DSCode}
+   }                       //while
+   return GetTop(OPND);    //OPND栈顶元素即表达式求值结果
+}
+\end{DSCode}
+算法调用的 3 个函数需要读者自行补充完成。其中 In() 是判定读入的字符 ch 是否为运算符的函数，Precede() 是判定运算符栈的栈顶元素与读入的运算符之间优先关系的函数，Operate() 是进行二元运算的函数。
+
+另外需要特别说明的是，上述算法中的操作数只能是一位数，因为这里使用的 OPND 栈是字符栈，如果要进行多位数的运算，则需要将 OPND 栈改为数栈，即将读入的数字字符拼成数之后再入栈。读者可以改进此算法，使之能完成多位数的运算。
+\par【算法分析】
+\par 同算法 3.21 一样，此算法从头到尾读取表达式中每个字符，若表达式的字符串长度为 $n$，则此算法的时间复杂度为 $O(n)$。算法在运行时所占用的辅助空间主要取决于 OPTR 栈和 OPND 栈的大小，显然，它们的空间大小之和不会超过 $n$，所以此算法的空间复杂度也同样为 $O(n)$。
+\DSExample{3.2}{算法表达式的求值过程。}
+利用算法 3.22 对算术表达式 $3*(7-2)$ 进行求值，给出其求值的具体过程。
+
+在表达式两端先增加“\#”，将其改写为
+\begin{DSCode}
+#3*(7-2)#
+\end{DSCode}
+具体操作过程如表 3.2 所示。
+\DSTabCaption{3.2}{算术表达式 $3*(7-2)$ 求值的具体操作过程}
+\begin{center}{\fontsize{8.3bp}{12bp}\selectfont\arrayrulecolor{DSRule}\setlength{\arrayrulewidth}{.23bp}\setlength\tabcolsep{3bp}\begin{tabularx}{\linewidth}{c|c|c|c|X}\rowcolor{DSBlue}
+\color{white}步骤&\color{white}OPTR栈&\color{white}OPND栈&\color{white}读入字符&\multicolumn{1}{c}{\color{white}主要操作}\\\hline
+1&\#&&\underline{3}*(7$-$2)\#&Push(OPND, ‘3’)\\\hline
+2&\#&3&\underline{*}(7$-$2)\#&Push(OPTR, ‘*’)\\\hline
+3&\#*&3&\underline{(}7$-$2)\#&Push(OPTR, ‘(’)\\\hline
+4&\#*(&3&\underline{7}$-$2)\#&Push(OPND, ‘7’)\\\hline
+5&\#*(&3 7&\underline{$-$}2)\#&Push(OPTR, ‘$-$’)\\\hline
+6&\#*($-$&3 7&\underline{2})\#&Push(OPND, ‘2’)\\\hline
+7&\#*($-$&3 7 2&\underline{)}\#&Push(OPND, Operate(‘7’, ‘$-$’, ‘2’))\\\hline
+8&\#*(&3 5&\underline{)}\#&Pop(OPTR)\{消去一对括号\}\\\hline
+9&\#*&3 5&\underline{\#}&Push(OPND, Operate(‘3’, ‘*’, ‘5’))\\\hline
+10&\#&15&\underline{\#}&return(GetTop(OPND))\\\hline
+\end{tabularx}}\end{center}
+在高级语言的编译处理过程中，实际上不只是表达式求值可以借助栈来实现，高级语言中一般语法成分的分析都可以借助栈来实现，在编译原理课程中会涉及栈在语法、语义等分析算法中的应用。
+\par\textbf{案例 3.4：舞伴问题。}
+\par【案例分析】
+\par 对于舞伴配对问题，先入队的男士或女士先出队配成舞伴，因此设置两个队列分别存放男士和女士入队者。假设男士和女士的记录存放在一个数组中作为输入，然后依次读取该数组的各元素，并根据性别来决定是进入男队还是女队。当这两个队列构造完成之后，依次使两队当前的队头元素出队来配成舞伴，直至某队列变空为止。此时，若某队仍有等待配对者，则输出此队列中排在队头的等待者的姓名，此人将是下一轮舞曲开始时第一个可获得舞伴的人。

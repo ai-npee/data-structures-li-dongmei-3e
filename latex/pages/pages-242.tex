@@ -1,0 +1,27 @@
+\DSPage{242}
+② 令 *p 的直接前驱（或直接后继）替代 *p，然后再从二叉排序树中删去它的直接前驱（或直接后继）。如图7.9（d）所示，当以直接前驱 *s 替代 *p 时，由于 *s 只有左子树 $\mathrm{S_L}$，因此在删去 *s 之后，只要令 $\mathrm{S_L}$ 为 *s 的双亲 *q 的右子树即可。
+\begin{center}\texttt{p->data = s->data; q->rchild = s->lchild;}\end{center}
+\input{pages/figures/p254-delete.tex}
+\DSFigCaption{7.9}{在二叉排序树中删除 *p}
+
+显然，前一种处理方法可能增加树的深度，而后一种方法是以被删结点左子树中关键字最大的结点替代被删结点，然后从左子树中删除这个结点。此结点一定没有右子树（否则它就不是左子树中关键字最大的结点），这样不会增加树的高度，所以常采用这种处理方案。下面的算法描述即采用这种方案。
+
+【算法描述】
+\begin{DSCode}
+void DeleteBST(BSTree &T,KeyType key)
+{//从二叉排序树T中删除关键字等于key的结点
+  p=T;f=NULL;                           //初始化
+  /*------------下面的while循环从根开始查找关键字等于key的结点*p--------------*/
+  while(p)
+  {
+    if(p->data.key==key) break;         //找到关键字等于key的结点*p，结束循环
+    f=p;                                //*f为*p的双亲结点
+    if(p->data.key>key) p=p->lchild;    //在*p的左子树中继续查找
+    else p=p->rchild;                   //在*p的右子树中继续查找
+  }                                     //while
+  if(!p) return;                        //找不到被删结点则返回
+  /*----考虑3种情况实现p所指子树内部的处理：*p左右子树均不空、无右子树、无左子树---*/
+  q=p;
+  if((p->lchild)&&(p->rchild))          //被删结点*p左右子树均不空
+  {
+\end{DSCode}

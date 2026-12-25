@@ -1,0 +1,11 @@
+\begin{tikzpicture}[font=\scriptsize,>=stealth,v/.style={circle,draw,inner sep=1.4pt,minimum size=5mm}]
+\node[v] (v0) at (0,0) {0};\node[v] (v1) at (2.8,0) {1};\node[v] (v2) at (0,2.2) {2};\node[v] (v3) at (2.8,2.2) {3};
+\draw[->] (v3) to[bend right=29] node[midway,above]{6}(v2);
+\draw[->] (v2) -- node[above]{8}(v3);
+\draw[->] (v2) -- node[left]{3}(v0);
+\draw[->] (v0) -- node[below]{1}(v1);
+\draw[->] (v1) -- node[right]{2}(v3);
+\draw[->] (v0) -- node[below]{4}(v3);
+\draw[->] (v2) to[bend left=21] node[pos=.36,below]{5}(v1);
+\draw[->] (v1) to[bend left=21] node[pos=.4,above]{9}(v2);
+\end{tikzpicture}

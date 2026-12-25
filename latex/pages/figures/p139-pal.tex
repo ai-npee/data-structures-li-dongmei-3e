@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=4mm,y=3.5mm,font=\scriptsize]
+\node at (0,0){A};
+\node at (1.7,0){man,};
+\node at (3.8,0){a};
+\node at (4.85,0){plan,};
+\node at (6.8,0){a};
+\node at (8.1,0){canal:};
+\node at (11.5,0){Panama};
+\draw[->] (0,-1.15)node[below]{left}--(0,-0.4);\draw[->] (12,-1.15)node[below]{right}--(12,-0.4);\node at (5.7,-3){（a）初始状态};
+\node at (0,-4.5){A};
+\node at (1.7,-4.5){man,};
+\node at (3.8,-4.5){a};
+\node at (4.85,-4.5){plan,};
+\node at (6.8,-4.5){a};
+\node at (8.1,-4.5){canal:};
+\node at (11.5,-4.5){Panama};
+\draw[->] (1.1,-5.65)node[below]{left}--(1.1,-4.9);\draw[->] (11.55,-5.65)node[below]{right}--(11.55,-4.9);\node at (5.7,-7.5){（b）left和right所指字符相同，移动至下一个字母或数字字符};
+\node at (0,-9){A};
+\node at (1.7,-9){man,};
+\node at (3.8,-9){a};
+\node at (4.85,-9){plan,};
+\node at (6.8,-9){a};
+\node at (8.1,-9){canal:};
+\node at (11.5,-9){Panama};
+\draw[->] (7.1,-10.15)node[below]{left}--(7.55,-9.4);\draw[->] (8.35,-10.15)node[below]{right}--(7.9,-9.4);\node at (5.7,-12){（c）left == right，返回true};
+\end{tikzpicture}

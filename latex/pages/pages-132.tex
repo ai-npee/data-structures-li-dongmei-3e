@@ -1,0 +1,39 @@
+\DSPage{132}
+\begin{DSCode}
+       mat[x][columSize[x]++] = s[i];            //将s[i]放入矩阵当前位置
+       i % t < r - 1 ? ++x : --x;                //计算下一个元素所在行
+   }
+   int pos = 0;
+   for (int i = 0; i < r; i++)                   //逐行遍历压缩矩阵
+   {
+      for (int j = 0; j < columSize[i]; j++)
+         s[pos++] = mat[i][j];                   //从矩阵读取字符并写回原字符串
+      free(mat[i]);
+   }
+   free(columSize);
+   free(mat);
+   return s;
+}
+\end{DSCode}
+【算法分析】
+
+初始化矩阵和数组的时间复杂度为 $O(r\times n)$，填充压缩矩阵的过程中，需要遍历字符串中的每个字符，时间复杂度为 $O(n)$，遍历压缩矩阵并获取新的字符串的过程，时间复杂度也为 $O(n)$，一般情况下，认为 $r$ 远小于 $n$，因此，算法的整体时间复杂度为 $O(n)$；算法使用 $O(n)$ 的空间来存储压缩矩阵，因此，空间复杂度为 $O(n)$。
+
+\textbf{【算法练习题4.5】}LeetCode 443 压缩字符串$\bigstar\bigstar$
+
+【问题描述】
+
+给定一个字符数组 chars，请使用下述算法压缩。从一个空字符串 s 开始，对于 chars 中的每组连续重复字符：如果这一组长度为1，则将该字符追加到 s 中，否则，需要向 s 追加该字符，后跟这一组的长度。压缩后得到的字符串 s 不应该直接返回，需要转存到字符数组 chars 中。需要注意的是，如果组长度为10或10以上，则该数字会被拆分为多个字符。要求设计并实现一个只使用常量额外空间的算法，在修改完输入数组后，返回该数组的新长度。
+
+【输入输出示例】
+
+输入：chars = ["a", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b", "b"]
+
+输出：4
+
+\par\noindent\begin{minipage}[t]{.51\linewidth}\vspace{0pt}解释：压缩后的数组是 ["a","b","1","2"]。字符 "a" 不重复，所以不会被压缩。"bbbbbbbbbbbb" 被“b12”替代。
+
+【问题分析】
+
+为了实现原地压缩，本题可以使用两个变量 write 和 read，分别标识在字符数组中读和写的位置。对于每组连续相同字符，read 移动到该子串的最右侧，在 chars[write] 写入该子串对应的字符 chars[read]，并记录该子串长度 num = read - left + 1。其中，left 为记录子串最左侧位置的变量。若 num = 1，则 left 向右移动到下一组字符的最左侧；若 num > 1，则采用短除法将 num 倒序写入 chars，并将其反转。最后返回压缩字符数组的长度 write 即可。具体实现步骤如图4.27所示。\end{minipage}\hfill\begin{minipage}[t]{.465\linewidth}\vspace{0pt}\centering \resizebox{\linewidth}{!}{\input{pages/figures/p144-compress}}\DSFigCaption{4.27}{LeetCode 443具体实现步骤}\end{minipage}\par
+

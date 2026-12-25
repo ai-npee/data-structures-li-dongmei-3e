@@ -1,0 +1,47 @@
+\DSPage{26}
+\noindent 间的基地址。
+
+② 将表的当前长度设为0。
+
+\textbf{【算法描述】}
+\begin{DSCode}
+Status InitList(SqList &L)
+{//构造一个空的顺序表L
+   L.elem=new ElemType[MAXSIZE];    //为顺序表分配一个大小为MAXSIZE的数组空间
+   if(!L.elem) exit(OVERFLOW);      //存储分配失败退出
+   L.length=0;                      //空表长度为0
+   return OK;
+}
+\end{DSCode}
+动态分配线性表的存储区域可以更有效地利用系统的资源，当不需要该线性表时，可以使用销毁操作及时释放占用的存储空间。
+\DSParaTitle{2．取值}
+取值操作是根据指定的位置序号i，获取顺序表中第i个数据元素的值。
+
+由于顺序存储结构具有随机存取的特点，可以直接通过数组下标定位得到，elem[i-1]单元存储第i个数据元素。
+\DSAlgorithm{2.2}{顺序表的取值}
+\textbf{【算法步骤】}\hfill{\scriptsize 顺序表的取值}
+
+① 判断指定的位置序号i值是否合理（\(1\leqslant\mathrm i\leqslant\mathrm{L.length}\)），若不合理，则返回ERROR。
+
+② 若i值合理，则将第i个数据元素L.elem[i-1]赋给参数e，通过e返回第i个数据元素的传值。
+
+\textbf{【算法描述】}
+\begin{DSCode}
+Status GetElem(SqList L,int i,ElemType &e)
+{
+   if (i<1||i>L.length) return ERROR;    //判断i值是否合理，若不合理，返回ERROR
+   e=L.elem[i-1];                        //elem[i-1]单元存储第i个数据元素
+   return OK;
+}
+\end{DSCode}
+\textbf{【算法分析】}
+
+显然，顺序表取值算法的时间复杂度为 \(O(1)\)。
+\DSParaTitle{3．查找}
+查找操作是根据指定的元素值e，查找顺序表中第1个值与e相等的元素。若查找成功，则返回该元素在表中的位置序号；若查找失败，则返回0。
+\DSAlgorithm{2.3}{顺序表的查找}
+\textbf{【算法步骤】}\hfill{\scriptsize 顺序表的查找}
+
+① 从第一个元素起，依次将其值和e相比较，若找到值与e相等的元素L.elem[i]，则查找成功，返回该元素的序号i+1。
+
+② 若查遍整个顺序表都没有找到，则查找失败，返回0。

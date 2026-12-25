@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1cm,y=-1cm]
+\draw[fill=white](0,0)rectangle(10.55,8.65);
+\shade[top color=gray!12,bottom color=gray!45](.01,.01)rectangle(10.54,.52);
+\draw[fill=white](.14,.10)rectangle(.35,.40);\foreach\y in {.18,.23,.28}{\draw[gray,line width=.2pt](.17,\y)--(.32,\y);}
+\node[anchor=west,font=\sffamily\scriptsize]at(.42,.26){book.txt - 记事本};
+\shade[top color=gray!5,bottom color=gray!29](.06,.55)rectangle(10.54,.96);
+\node[anchor=west,font=\tiny]at(.14,.75){文件(F)\quad 编辑(E)\quad 格式(O)\quad 查看(V)\quad 帮助(H)};
+\draw[gray](.06,1)--(10.54,1);
+\node[anchor=north west,inner sep=1pt,font=\small\ttfamily]at(.10,1.02){\begin{tabular}{@{}l@{\quad}l@{\quad}r@{}}ISBN&书名&定价\\
+9787302257646&程序设计基础&25\\
+9787302219972&单片机技术及应用&32\\
+9787302203513&编译原理&46\\
+9787811234923&汇编语言程序设计教程&21\\
+9787512100831&计算机操作系统&17\\
+9787302265436&计算机导论实验指导&18\\
+9787302180630&实用数据结构&29\\
+9787302225065&数据结构（C语言版）&38\\
+9787302171676&C\#面向对象程序设计&39\\
+9787302250692&C语言程序设计&42\\
+9787302150664&数据库原理&35\\
+9787302260806&Java编程与实践&56\\
+9787302252887&Java程序设计与应用教程&39\\
+9787302198505&嵌入式操作系统及编程&25\\
+9787302169666&软件测试&24\\
+9787811231557&Eclipse基础与应用&35
+\end{tabular}};\end{tikzpicture}

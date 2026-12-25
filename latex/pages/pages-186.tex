@@ -1,0 +1,12 @@
+\DSPage{186}
+图6.1（b）中的$G_2$就是一个连通图，而图6.3（a）中的$G_3$则是非连通图，但$G_3$有3个连通分量，如图6.3（b）所示。所谓\DSTerm{连通分量}，指的是无向图中的极大连通子图。
+\begin{center}\input{pages/figures/p198-components.tex}\DSFigCaption{6.3}{无向图及其连通分量}\end{center}
+（11）\DSTerm{强连通图和强连通分量}：在有向图$G$中，如果对于每一对$v_i,\ v_j\in V$，$v_i\ne v_j$，从$v_i$到$v_j$和从$v_j$到$v_i$都存在路径，则称$G$是强连通图。有向图中的极大强连通子图称作有向图的强连通分量。例如图6.1（a）中的$G_1$不是强连通图，但它有两个强连通分量，如图6.4所示。
+\begin{center}\input{pages/figures/p198-strong.tex}\DSFigCaption{6.4}{$G_1$的两个强连通分量}\end{center}
+（12）\DSTerm{连通图的生成树}：一个极小连通子图，它含有图中全部顶点，但只有足以构成一棵树的$n-1$条边，这样的连通子图称为\DSTerm{连通图的生成树}。图6.5所示为$G_3$中最大连通分量的一棵生成树。如果在一棵生成树上添加一条边，必定构成一个环，因为这条边使得它依附的那两个顶点之间有了第二条路径。
+\par 一棵有$n$个顶点的生成树有且仅有$n-1$条边。如果一个图有$n$个顶点和小于$n-1$条边，则是非连通图。如果它多于$n-1$条边，则一定有环。但是，有$n-1$条边的图不一定是生成树。
+\par（13）\DSTerm{有向树和生成森林}：有一个顶点的入度为0，其余顶点的入度均为1的有向图称为\DSTerm{有向树}。一个有向图的\DSTerm{生成森林}是由若干棵有向树组成，含有图中全部顶点，但只有足以构成若干棵不相交的有向树的弧。图6.6所示为其一例。
+\begin{center}\begin{minipage}{.44\linewidth}\centering\input{pages/figures/p198-spanning.tex}\DSFigCaption{6.5}{$G_3$的最大连通分量的一棵生成树}\end{minipage}\hfill%
+\begin{minipage}{.53\linewidth}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p198-forest.tex}}\DSFigCaption{6.6}{一个有向图及其生成森林}\end{minipage}\end{center}
+\DSSection{6.2}{案例引入}
+SNS（Social Networking Services），即社会性网络服务，是指帮助人们建立社会性网络的互联网应用服务，也指社会现有的已成熟且普及的信息载体，如短消息业务（Short Message Service，SMS）。SNS的另一种常用解释是“社交网站”或“社交网”（Social Network Site）。SNS的理论

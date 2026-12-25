@@ -1,0 +1,53 @@
+\DSPage{158}
+\begin{DSCode}
+ //中序遍历二叉线索树T的非递归算法，对每个数据元素直接输出
+   p=T->lchild;                          //p指向根结点
+   while(p!=T)                           //空树或遍历结束时，p==T
+   {
+      while(p->LTag==0) p=p->lchild;     //沿左孩子向下
+      cout<<p->data;                     //访问其左子树为空的结点
+      while(p->RTag==1&&p->rchild!=T)
+      {
+         p=p->rchild;cout<<p->data;      //沿右线索访问后继结点
+      }
+      p=p->rchild;                       //转向p的右子树
+   }
+}
+\end{DSCode}
+\par【算法分析】
+\par 遍历线索二叉树的时间复杂度为 $O(n)$，空间复杂度为 $O(1)$，这是因为线索二叉树的遍历不需要使用栈来实现递归操作。
+\DSSection{5.6}{树和森林}
+本节将讨论树的表示及其遍历操作，并建立森林与二叉树的对应关系。
+\DSSubsection{5.6.1}{树的存储结构}
+在大量的应用中，人们曾使用多种形式的存储结构来表示树。这里介绍 3 种常用的表示方法。
+\DSParaTitle{1．双亲表示法}
+这种表示方法中，以一组连续的存储单元存储树的结点，每个结点除了数据域 data 外，还附设一个 parent 域用以指示其双亲结点的位置，其结点形式如图 5.18 所示。
+\par 图 5.19 所示为一棵树及其双亲表示的存储结构。
+\begin{center}\begin{minipage}[b]{.36\linewidth}\centering\begin{tabular}{|c|c|}\hline data&parent\\\hline\end{tabular}\DSFigCaption{5.18}{双亲表示法的结点形式}\end{minipage}\hfill%
+\begin{minipage}[b]{.61\linewidth}\centering
+\begin{tikzpicture}[x=4mm,y=6mm,font=\scriptsize,v/.style={draw,circle,inner sep=.4pt,minimum size=3.8mm}]
+\node[v](vR) at (0,0){R};
+\node[v](vA) at (-2,-1){A};
+\node[v](vB) at (0,-1){B};
+\node[v](vC) at (1.7,-1){C};
+\node[v](vD) at (-3,-2){D};
+\node[v](vE) at (-1.5,-2){E};
+\node[v](vF) at (1.7,-2){F};
+\node[v](vG) at (0.5,-3){G};
+\node[v](vH) at (1.7,-3){H};
+\node[v](vK) at (2.8,-3){K};
+\draw(vR)--(vA);
+\draw(vR)--(vB);
+\draw(vR)--(vC);
+\draw(vA)--(vD);
+\draw(vA)--(vE);
+\draw(vC)--(vF);
+\draw(vF)--(vG);
+\draw(vF)--(vH);
+\draw(vF)--(vK);
+\end{tikzpicture}
+{\scriptsize\setlength{\tabcolsep}{2pt}\begin{tabular}{r|c|r|}\multicolumn{3}{c}{数组索引}\\\cline{2-3}0&R&$-1$\\\cline{2-3}1&A&0\\\cline{2-3}2&B&0\\\cline{2-3}3&C&0\\\cline{2-3}4&D&1\\\cline{2-3}5&E&1\\\cline{2-3}6&F&3\\\cline{2-3}7&G&6\\\cline{2-3}8&H&6\\\cline{2-3}9&K&6\\\cline{2-3}\end{tabular}}
+\DSFigCaption{5.19}{一棵树及其双亲表示的存储结构}\end{minipage}\end{center}
+这种存储结构利用了每个结点（除根以外）只有唯一的双亲的性质。在这种存储结构下，求结点的双亲十分方便，求树的根也很容易，但求结点的孩子时需要遍历整个结构。
+\DSParaTitle{2．孩子表示法}
+由于树中每个结点可能有多棵子树，则可用多重链表，即每个结点有多个指针域，其中每个指针指向一棵子树的根结点，此时链表中的结点可以有如图 5.20 所示的两种结点形式。

@@ -1,0 +1,41 @@
+\DSPage{54}
+\begin{DSCode}
+       {
+          pb->next = pa;
+          pb = pb->next;
+       }
+       else                             //当前结点插入large
+       {
+          pc->next = pa;
+          pc = pc->next;
+       }
+       pa = pa->next;
+    }
+    pc->next = NULL;
+    pb->next = large->next;             //链表拼接
+    struct ListNode* newhead = small->next;
+    return newhead;
+}
+\end{DSCode}
+【算法分析】
+
+由于需要对链表进行一次遍历，因此时间复杂度为 \(O(n)\)；算法不需要额外空间，因此空间复杂度为 \(O(1)\)。
+
+\textbf{【算法练习题2.4】}LeetCode 142 环形链表 II \ding{72}\ding{72}\par
+【问题描述】
+
+给定一个链表，判断链表中是否有环。如果有环，则返回链表开始入环的第一个结点，否则返回 NULL。\par
+【输入输出示例】\par
+\noindent\begin{minipage}{.665\linewidth}
+\hspace*{2em}输入：head = [3, 2, 0, -4]，pos = 1。
+
+\hspace*{2em}为了表示给定链表中的环，使用整数 pos 来表示链表尾结节链接到链表中的位置（索引从0开始）。如果 pos 是\(-1\)，则该链表中没有环。注意：pos 不作为参数进行传递，仅用于标识链表的实际情况。该链表输入如图2.29所示。
+\end{minipage}\hfill\begin{minipage}{.32\linewidth}\centering\resizebox{.95\linewidth}{!}{\input{pages/figures/p066-input.tex}}\DSFigCaption{2.29}{链表输入示例}\end{minipage}\par
+输出：索引为1的链表结点\par
+解释：链表中有一个环，其尾部链接到第二个结点。\par
+【问题分析】
+
+本题可以利用双指针的方法判断链表中是否有环。首先定义两个指针 fast 和 slow，分别为快指针和慢指针，初始时两个指针均指向链表首元结点。之后，fast 每次向后移动两个位置，slow 每次向后移动一个位置，如果链表中存在环，则 fast 最终将与 slow 在环中相遇。如图2.30所示，设置链表中环外部分的长度为 \(a\)，slow 入环后，又移动长度为 \(b\) 的距离与 fast 相遇，此时，fast 已经绕环移动 \(n\) 圈。假设 fast 移动的总距离为 \(S\)，则 \(S=a+n(b+c)+b\)。其中，\(c\) 为环内剩余长度。由于任意时刻，fast 移动的距离为 slow 的2倍，因此 \(S=2(a+b)\)。推导可得\par
+\noindent\begin{minipage}{.61\linewidth}
+\(a=c+(n-1)(b+c)\)，即链表头与入环点间的距离恰好等于相遇点与入环点间的距离加上 \(n-1\) 圈环长。根据上述关系，在 fast 和 slow 相遇后设置一个额外指针 p，初始时指向链表首元结点，随后，p 和 slow 每次向后移动一个位置。最终，p 和 slow 在入环点相遇，返回 p 即可。返回链表开始入环的第一个结点5的具体实现步骤如图2.31所示。
+\end{minipage}\hfill\begin{minipage}{.37\linewidth}\centering\resizebox{.98\linewidth}{!}{\input{pages/figures/p066-length.tex}}\DSFigCaption{2.30}{链表各部分长度}\end{minipage}

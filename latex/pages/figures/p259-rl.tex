@@ -1,0 +1,32 @@
+\begin{center}\begin{tikzpicture}[font=\scriptsize,>=stealth,c/.style={draw,circle,inner sep=.7pt,minimum size=5mm},b/.style={draw,minimum width=4mm,minimum height=8mm,inner sep=.6pt}]
+\node[c] (A) at (0,2) {\shortstack{−2\\A}};
+\node[c] (B) at (1.35,1.4) {\shortstack{1\\B}};
+\draw (A)--(B);
+\node[c] (C) at (0.65,0.82) {\shortstack{1\\C}};
+\draw (B)--(C);
+\node[b] (AL) at (-1.2,0.53) {$\mathrm{A_L}$};
+\draw (A)--(AL);
+\node[b] (CL) at (-0.1,-0.3) {$\mathrm{C_L}$};
+\draw (C)--(CL);
+\node[b] (CR) at (1,-0.3) {$\mathrm{C_R}$};
+\draw (C)--(CR);
+\node[b] (BR) at (2.5,0.13) {$\mathrm{B_R}$};
+\draw (B)--(BR);
+\node[c] (CC) at (5.8,2) {\shortstack{0\\C}};
+\node[c] (AA) at (5,1.4) {\shortstack{0\\A}};
+\draw (CC)--(AA);
+\node[c] (BB) at (6.6,1.4) {\shortstack{−1\\B}};
+\draw (CC)--(BB);
+\node[b] (L) at (4.45,0.13) {$\mathrm{A_L}$};
+\draw (AA)--(L);
+\node[b] (M) at (5.45,0.13) {$\mathrm{C_L}$};
+\draw (AA)--(M);
+\node[b] (N) at (6.1,0.13) {$\mathrm{C_R}$};
+\draw (BB)--(N);
+\node[b] (R) at (7.15,0.13) {$\mathrm{B_R}$};
+\draw (BB)--(R);
+\draw (-0.31,-0.72) rectangle (0.10999999999999999,-0.9199999999999999) (-0.31,-0.72)--(0.10999999999999999,-0.9199999999999999) (0.10999999999999999,-0.72)--(-0.31,-0.9199999999999999);\node[below] at (-0.1,-0.9199999999999999){插入结点};\draw[<->] (2,0.05)--node[left]{$h{-}1$}(2,0.8);\node at (3.65,1.4){RL};\node at (3.65,1.1){$\Longrightarrow$};\draw[<->] ([xshift=-2mm]CL.north west)--node[left]{$h{-}1$} ([xshift=-2mm,yshift=-2mm]CL.south west);
+\draw[<->] ([xshift=2mm]CL.north east)--node[right]{$h{-}2$} ([xshift=2mm]CL.south east);
+\draw[dashed] (CL.south west)--(CR.south east);
+\draw[dashed] (N.south west)--++(0,-2mm)--++(4mm,0)--(N.south east);
+\end{tikzpicture}\end{center}

@@ -1,0 +1,49 @@
+\DSPage{80}
+\DSParaTitle{1．初始化}
+循环队列的初始化操作就是动态分配一个预定义大小为 MAXQSIZE 的数组空间。
+\DSAlgorithm{3.11}{循环队列的初始化}
+\par【算法步骤】\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont 循环队列的初始化}
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},nosep]
+\item 为队列分配一个最大容量为 MAXQSIZE 的数组空间，base 指向数组空间的首地址。
+\item 将头指针和尾指针置为 0，表示队列为空。
+\end{enumerate}
+\noindent【算法描述】
+\begin{DSCode}
+Status InitQueue(SqQueue & Q)
+{//构造一个空队列Q
+   Q.base=new QElemType[MAXQSIZE];  //为队列分配一个最大容量为MAXQSIZE的数组空间
+   if(!Q.base) exit(OVERFLOW);      //存储分配失败
+   Q.front=Q.rear=0;                //将头指针和尾指针置为0，队列为空
+   return OK;
+}
+\end{DSCode}
+\DSParaTitle{2．求队列长度}
+对于非循环队列，尾指针和头指针的差值便是队列长度；而对于循环队列，差值可能为负数，所以需要将差值加上 MAXQSIZE，然后与 MAXQSIZE 求余。
+\DSAlgorithm{3.12}{求循环队列的长度}
+\par【算法描述】\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont 求循环队列的长度}
+\begin{DSCode}
+int QueueLength(SqQueue Q)
+{//返回Q的元素个数，即队列的长度
+   return(Q.rear-Q.front+MAXQSIZE)%MAXQSIZE;
+}
+\end{DSCode}
+\DSParaTitle{3．入队}
+入队操作是指在队尾插入一个新的元素。
+\DSAlgorithm{3.13}{循环队列的入队}
+\par【算法步骤】\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont 循环队列的入队}
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},nosep]
+\item 判断队列是否满，若满则返回 ERROR。
+\item 将新元素插入队尾。
+\item 队尾指针加 1。
+\end{enumerate}
+\noindent【算法描述】
+\begin{DSCode}
+Status EnQueue(SqQueue & Q,QElemType e)
+{//插入元素e为Q的新的队尾元素
+   if((Q.rear+1)%MAXQSIZE==Q.front) //若尾指针在循环意义上加1后等于头指针，表明队满
+      return ERROR;
+   Q.base[Q.rear]=e;                //新元素插入队尾
+   Q.rear=(Q.rear+1)%MAXQSIZE;      //队尾指针加1
+   return OK;
+}
+\end{DSCode}

@@ -1,0 +1,50 @@
+\DSPage{96}
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},start=2,nosep]
+\item 将 $n$ 个小伙伴的编号存入无头结点的链队，head 指向队头，tail 指向队尾。
+\item 当队列中元素个数大于 1 时，循环执行以下操作。
+\begin{itemize}[nosep]\item 重复以下操作 $k-1$ 次：将队头元素出队并将其在队尾处重新入队，将 head 指向新的队头，tail 指向新的队尾。\item 将队头元素出队。\end{itemize}
+\item 返回游戏获胜者编号 res。
+\end{enumerate}
+\noindent【算法描述】
+\begin{DSCode}
+int findTheWinner(int n, int k)
+{//返回游戏的获胜者，本题链队的存储结构同2.9节给出的链表结构
+    struct ListNode* head = NULL;
+    struct ListNode* tail = NULL;
+    for (int i = 1; i <= n; i++)
+    {
+        struct ListNode* node = (struct ListNode*)malloc(sizeof(struct ListNode));
+        node->val = i;
+        node->next = NULL;
+        if (!head)
+        {
+            head = node;
+            tail = node;
+        }
+        else
+        {
+            tail->next = node;
+            tail = tail->next;
+        }
+    }
+    while (head != tail)              //队列不止一个元素
+    {
+        for (int i = 1; i < k; i++)   //循环k-1次
+        {
+            struct ListNode* node = head;
+            head = head->next;       //队头元素出队
+            tail->next = node;       //队尾处重新入队
+            tail = tail->next;
+            tail->next = NULL;
+        }
+        struct ListNode* node = head;
+        head = head->next;           //队头元素出队
+        free(node);
+    }
+    int res = head->val;
+    free(head);
+    return res;                      //返回获胜者编号
+}
+\end{DSCode}
+\noindent【算法分析】
+\par 初始时需要将 $n$ 个元素入队，每一轮游戏需要将 $k$ 个元素依次出队，将 $k-1$ 个元素依次入队，游戏总计进行 $n-1$ 轮，因此时间复杂度为 $O(nk)$；队列中最多有 $n$ 个元素，空间复杂度%

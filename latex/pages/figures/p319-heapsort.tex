@@ -1,0 +1,76 @@
+\resizebox{1\linewidth}{!}{\begin{tikzpicture}[font=\scriptsize,every node/.style={inner sep=1pt}]
+\node[draw,circle,minimum size=4.4mm] (n1) at (0,0) {97};
+\node[draw,circle,minimum size=4.4mm] (n2) at (-1.1,-0.68) {76};
+\node[draw,circle,minimum size=4.4mm] (n3) at (1.1,-0.68) {65};
+\node[draw,circle,minimum size=4.4mm] (n4) at (-1.6500000000000001,-1.36) {$\overline{49}$};
+\node[draw,circle,minimum size=4.4mm] (n5) at (-0.55,-1.36) {49};
+\node[draw,circle,minimum size=4.4mm] (n6) at (0.55,-1.36) {13};
+\node[draw,circle,minimum size=4.4mm] (n7) at (1.6500000000000001,-1.36) {27};
+\node[draw,circle,minimum size=4.4mm] (n8) at (-1.9250000000000003,-2.04) {38};
+\draw[] (n1)--(n2);
+\draw[] (n1)--(n3);
+\draw[] (n2)--(n4);
+\draw[] (n2)--(n5);
+\draw[] (n3)--(n6);
+\draw[] (n3)--(n7);
+\draw[] (n4)--(n8);
+\node at (0,-2.46) {（a）初始大根堆r[1..8]};
+\draw[<->] (n1) to[bend right=32] (n8);
+\end{tikzpicture}\quad
+\begin{tikzpicture}[font=\scriptsize,every node/.style={inner sep=1pt}]
+\node[draw,circle,minimum size=4.4mm] (n1) at (0,0) {38};
+\node[draw,circle,minimum size=4.4mm] (n2) at (-1.1,-0.68) {76};
+\node[draw,circle,minimum size=4.4mm] (n3) at (1.1,-0.68) {65};
+\node[draw,circle,minimum size=4.4mm] (n4) at (-1.6500000000000001,-1.36) {$\overline{49}$};
+\node[draw,circle,minimum size=4.4mm] (n5) at (-0.55,-1.36) {49};
+\node[draw,circle,minimum size=4.4mm] (n6) at (0.55,-1.36) {13};
+\node[draw,circle,minimum size=4.4mm] (n7) at (1.6500000000000001,-1.36) {27};
+\node[draw,circle,minimum size=4.4mm] (n8) at (-1.9250000000000003,-2.04) {97};
+\draw[] (n1)--(n2);
+\draw[] (n1)--(n3);
+\draw[] (n2)--(n4);
+\draw[] (n2)--(n5);
+\draw[] (n3)--(n6);
+\draw[] (n3)--(n7);
+\draw[dashed] (n4)--(n8);
+\node at (0,-2.46) {（b）第一趟排序的交换操作之后};
+
+\end{tikzpicture}\quad
+\begin{tikzpicture}[font=\scriptsize,every node/.style={inner sep=1pt}]
+\node[draw,circle,minimum size=4.4mm] (n1) at (0,0) {76};
+\node[draw,circle,minimum size=4.4mm] (n2) at (-1.1,-0.68) {$\overline{49}$};
+\node[draw,circle,minimum size=4.4mm] (n3) at (1.1,-0.68) {65};
+\node[draw,circle,minimum size=4.4mm] (n4) at (-1.6500000000000001,-1.36) {38};
+\node[draw,circle,minimum size=4.4mm] (n5) at (-0.55,-1.36) {49};
+\node[draw,circle,minimum size=4.4mm] (n6) at (0.55,-1.36) {13};
+\node[draw,circle,minimum size=4.4mm] (n7) at (1.6500000000000001,-1.36) {27};
+\node[draw,circle,minimum size=4.4mm] (n8) at (-1.9250000000000003,-2.04) {97};
+\draw[] (n1)--(n2);
+\draw[] (n1)--(n3);
+\draw[] (n2)--(n4);
+\draw[] (n2)--(n5);
+\draw[] (n3)--(n6);
+\draw[] (n3)--(n7);
+\draw[dashed] (n4)--(n8);
+\node at (0,-2.46) {（c）第一趟重调整堆r[1..7]之后};
+\draw[<->] (n1) to[bend left=30] (n7);
+\end{tikzpicture}\quad
+\begin{tikzpicture}[font=\scriptsize,every node/.style={inner sep=1pt}]
+\node[draw,circle,minimum size=4.4mm] (n1) at (0,0) {27};
+\node[draw,circle,minimum size=4.4mm] (n2) at (-1.1,-0.68) {$\overline{49}$};
+\node[draw,circle,minimum size=4.4mm] (n3) at (1.1,-0.68) {65};
+\node[draw,circle,minimum size=4.4mm] (n4) at (-1.6500000000000001,-1.36) {38};
+\node[draw,circle,minimum size=4.4mm] (n5) at (-0.55,-1.36) {49};
+\node[draw,circle,minimum size=4.4mm] (n6) at (0.55,-1.36) {13};
+\node[draw,circle,minimum size=4.4mm] (n7) at (1.6500000000000001,-1.36) {76};
+\node[draw,circle,minimum size=4.4mm] (n8) at (-1.9250000000000003,-2.04) {97};
+\draw[] (n1)--(n2);
+\draw[] (n1)--(n3);
+\draw[] (n2)--(n4);
+\draw[] (n2)--(n5);
+\draw[] (n3)--(n6);
+\draw[dashed] (n3)--(n7);
+\draw[dashed] (n4)--(n8);
+\node at (0,-2.46) {（d）第二趟排序的交换操作之后};
+
+\end{tikzpicture}}

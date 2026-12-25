@@ -1,0 +1,50 @@
+\DSPage{133}
+% physical 145 | printed 133 | 第4章续上页
+\par【算法步骤】
+\par ① 定义变量 write 和 left，初始时值均为 0。
+\par ② 遍历 chars，循环执行以下操作：
+\begin{itemize}
+\item 当 read 位于 chars 的尾部或所指字符不同于下一个字符时，将 read 所指字符写入到 chars 中 write 所指向的位置，write 向右移动一个位置，并记录子串长度 num；
+\item 若 $\mathrm{num}>1$，将 num 采用短除法倒序写入 chars，然后将其反转；
+\item left 向右移动到下一组字符的最左侧。
+\end{itemize}
+\par ③ 返回压缩字符数组的长度 write。
+\par【算法描述】
+\begin{DSCode}
+void swap(char *a, char *b)
+{//交换数值
+   char t = *a;
+   *a = *b, *b = t;
+}
+void reverse(char *a, char *b)
+{//反转字符数组
+    while (a < b)
+       swap(a++, --b);
+}
+int compress(char *chars, int charsSize)
+{//返回压缩字符串长度
+   int write = 0, left = 0;
+   for (int read = 0; read < charsSize; read++)   //遍历字符数组 chars
+   {
+      if (read == charsSize - 1 || chars[read] != chars[read + 1])
+      {//read位于字符串末尾或所指字符不同于下一个字符
+         chars[write++] = chars[read];
+         int num = read - left + 1;               //记录子串长度
+         if (num > 1)                             //子串长度大于1
+         {
+            int anchor = write;
+            while (num > 0)              //数字转化为字符串倒序写入原字符串
+            {
+               chars[write++] = num % 10 + '0';
+               num /= 10;
+            }
+            reverse(&chars[anchor], &chars[write]);  //反转
+         }
+         left = read + 1;                //left移到下一组字符的起始位置
+      }
+   }
+   return write;
+}
+\end{DSCode}
+\par【算法分析】
+\par 算法只需要遍历输入字符串一次，时间复杂度为 $O(n)$；由于只需要常数个变量空间保存若干变量，因此空间复杂度为 $O(1)$。

@@ -1,0 +1,14 @@
+\DSPage{115}
+\noindent “$s_{i-k+1}s_{i-k+2}\cdots s_{i-1}$”相等。由此，匹配仅需从模式中第 $k$ 个字符与主串中第 $i$ 个字符开始，依次向后进行比较。
+
+若令 $\mathrm{next}[j]=k$，则 $\mathrm{next}[j]$ 表明当模式中第 $j$ 个字符与主串中相应字符“失配”时，在模式中需重新和主串中该字符进行比较的字符的位置。由此可引出模式串的 next 函数的定义为：
+\begin{equation*}
+\mathrm{next}[j]=\begin{cases}0& j=1\ \text{（$t_1$ 与 $s_i$ 不等时，下一步进行 $t_1$ 与 $s_{i+1}$ 的比较）}\\
+\multicolumn{2}{l}{\mathrm{Max}\left\{k\mid 1<k<j\text{ 且有“}t_1t_2\cdots t_{k-1}\text{”=“}t_{j-k+1}t_{j-k+2}\cdots t_{j-1}\text{”}\right\}}\\
+1& k=1\ \text{（不存在相同子串，下一步进行 $t_1$ 与 $s_i$ 的比较）}
+\end{cases}\tag{4-5}\end{equation*}
+由此定义可推出模式串的 next 函数值，如图4.10所示。
+\begin{center}\begin{tabular}{c|*{8}{c}}$j$&1&2&3&4&5&6&7&8\\\hline 模式串&a&b&a&a&b&c&a&c\\next[$j$]&0&1&1&2&2&3&1&2\end{tabular}\DSFigCaption{4.10}{模式串的next函数值}\end{center}
+在求得模式的 next 函数之后，匹配可按如下步骤进行。假设以指针 $i$ 和 $j$ 分别指示主串和模式中正待比较的字符，令 $i$ 的初值为pos，$j$ 的初值为1。若在匹配过程中 $s_i=t_j$，则 $i$ 和 $j$ 分别增1，否则，$i$ 不变；而 $j$ 退到 next[$j$] 的位置再比较，若相等，则指针各自增1，否则 $j$ 再退到下一个 next 值的位置，依次类推。直至下列两种可能：一种是 $j$ 退到某个 next 值（next [ next [ $\cdots$next [$j$] $\cdots$ ]]）时字符相等，则指针各自增1，继续进行匹配；另一种是 $j$ 退到值为0（模式的第一个字符“失配”），则此时需将模式继续向右滑动一个位置，即从主串的下一个字符 $s_{i+1}$ 起和模式重新开始匹配。图4.11所示正是上述匹配过程的一个示例。
+\begin{center}\input{pages/figures/p127-passes}\DSFigCaption{4.11}{利用模式的next函数进行匹配的过程示例}\end{center}
+KMP算法如算法4.2所示，它在形式上和算法4.1极为相似，不同之处仅在于：当匹配过程中产生“失配”时，指针 $i$ 不变，指针 $j$ 退回到 next[$j$] 所指示的位置上重新进行比较；并且当指针 $j$ 退至0时，指针 $i$ 和指针 $j$ 需同时增1。即若主串的第 $i$ 个字符和模式的第1个字符不等，应从主串的第 $i+1$ 个字符起重新进行匹配。\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont KMP 算法}

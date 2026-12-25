@@ -1,0 +1,19 @@
+\DSPage{308}
+\begin{center}\input{pages/figures/p320-heapsort}\DSFigCaption{8.12}{堆排序过程（续）}\end{center}
+【算法分析】
+\DSParaTitle{（1）时间复杂度}
+堆排序的运行时间主要耗费在建初堆和调整堆时进行的反复筛选上。
+
+设有$n$个记录的初始序列所对应的完全二叉树的深度为$h$，建初堆时，每个非终端结点都要自上而下进行筛选。由于第$i$层上的结点数小于等于$2^{i-1}$，且第$i$层结点最大下移的深度为$h-i$，每下移一层要做两次比较，因此建初堆时关键字总的比较次数为：
+\[
+\sum_{i=h-1}^{1}2^{i-1}\cdot2(h-i)=\sum_{i=h-1}^{1}2^i\cdot(h-i)=\sum_{j=1}^{h-1}2^{h-j}\cdot j\leqslant2n\sum_{j=1}^{h-1}j/2^j\leqslant4n
+\]
+调整建新堆时要进行$n-1$次筛选，每次筛选都要将根结点下移到合适的位置。$n$个结点的完全二叉树的深度为$\lfloor\log_2n\rfloor+1$，则重建堆时关键字总的比较次数不超过：
+\[
+2(\lfloor\log_2(n-1)\rfloor+\lfloor\log_2(n-2)\rfloor+\cdots+\log_2 2)<2n(\lfloor\log_2n\rfloor)
+\]
+由此，堆排序在最坏的情况下，其时间复杂度也为$O(n\log_2n)$。
+
+实验研究表明，堆排序的平均性能接近于最坏性能。
+\DSParaTitle{（2）空间复杂度}
+仅需一个记录大小供交换用的辅助存储空间，所以空间复杂度为$O(1)$。

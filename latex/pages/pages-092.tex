@@ -1,0 +1,50 @@
+\DSPage{92}
+\begin{DSCode}
+int evalRPN(char** tokens, int tokensSize)
+{//求逆波兰表达式的值
+    int n = tokensSize;
+    int* stk = (int*)malloc(10000*sizeof (int));
+    int top = 0;
+    for (int i = 0; i < n; i++)        //遍历tokens
+    {
+        char* token = tokens[i];
+        if (isNumber(token))           //遇到操作数，字符转化为整型数据，入栈
+            stk[top++] = atoi(token);
+        else
+        {                              //遇到运算符，将两个操作数出栈
+            long long num2 = stk[--top]; //num2记录右操作数
+            long long num1 = stk[--top]; //num1记录左操作数
+            switch (token[0])          //运算得到的新操作数入栈
+            {
+                case '+':
+                    stk[top++] = num1 + num2;
+                    break;
+                case '-':
+                    stk[top++] = num1 - num2;
+                    break;
+                case '*':
+                    stk[top++] = num1 * num2;
+                    break;
+                case '/':
+                    stk[top++] = num1 / num2;
+                    break;
+            }
+        }
+    }
+    int res = stk[top - 1];
+    return res;                        //返回逆波兰表达式的值
+}
+\end{DSCode}
+\noindent【算法分析】
+\par 算法需要遍历 tokens 一次，计算逆波兰表达式的值，因此时间复杂度为 $O(n)$；使用栈存储计算过程中的操作数及其计算结果，栈内元素个数不会超过逆波兰表达式的长度，因此空间复杂度为 $O(n)$。
+\par\textbf{【算法练习题 3.2】}LeetCode 1249 移除无效的括号$\bigstar\,\bigstar$
+\par【问题描述】
+\par 给定一个由“(”“)”和小写字母组成的字符串 s，从字符串中删除最少数目的“(”或“)”，使得剩下的括号字符串有效。有效括号字符串应当符合以下任意一条要求：
+\begin{enumerate}[label={（\arabic*）},nosep]
+\item 空字符或只包含小写字母的字符串；
+\item 可以被写作“AB”的字符串，即“A”连接“B”，其中“A”和“B”都是有效括号字符串；
+\item 可以被写作“(A)”的字符串，其中“A”是一个有效括号字符串。
+\end{enumerate}
+\noindent【输入输出示例】
+\par 输入：s = \texttt{"lee(t(c)o)de)"}
+\par 输出：\texttt{"lee(t(c)o)de"}

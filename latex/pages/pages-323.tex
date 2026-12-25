@@ -1,0 +1,42 @@
+\DSPage{323}
+\textbf{【算法练习题8.2】}LeetCode 215 数组中的第$k$大元素\ding{72}\ding{72}
+
+【问题描述】
+
+给定一个整数数组nums和一个整数$k$，返回数组中第$k$大的元素。请设计并实现时间复杂度为$O(n)$的算法来解决此问题。
+
+【输入输出示例】
+
+输入：nums = [3, 2, 1, 5, 6, 4]，k = 2
+
+输出：5
+
+【问题分析】
+
+\noindent\begin{minipage}[t]{.51\linewidth}
+本题可以使用快速排序的思想来求解，先对原数组排序，再返回倒数第$k$个位置的元素，这样平均时间复杂度是$O(n\log_2n)$。但是，可以对快速排序算法进行改进，使算法时间复杂度更小。在待排序的元素中任取一个元素（通常取第一个元素）作为枢轴，设其为pivotkey。经过一趟快速排序后，把所有小于pivotkey的元素交换到前面，把所有大于pivotkey的元素交换到后面，最后将枢轴放在分界处，该枢轴在随后的排序中不再改变。所以只要某趟排序的枢轴在倒数第$k$个位置，该枢轴即为答案。
+
+改进快速排序算法来解决这个问题：如果某趟排序的枢轴在倒数第$k$个位置，则直接返回该元素；否则，如果枢轴的下标小于倒数第$k$个位置的下标，则递归右子区间，否则递归左子区间。这样就可以把原来递归两个区间变成只递归一个区间，从而避免了对整个数组进行全面排序，显著提高了算法的时间效率，这
+\end{minipage}\hfill\begin{minipage}[t]{.47\linewidth}\vspace{0pt}\centering\input{pages/figures/p335-quickselect}\DSFigCaption{8.25}{LeetCode 215具体实现步骤}\end{minipage}
+
+\noindent 就是“快速选择”算法。具体实现步骤如图8.25所示。
+
+【算法步骤】
+
+① 选择数组nums的第一个元素作为枢轴pivotkey。
+
+② 遍历数组nums，将其划分为两部分：小于或等于枢轴pivotkey的元素移至pivotkey的左边，大于枢轴pivotkey的元素移至pivotkey的右边。
+
+③ 遍历结束后，判断枢轴的下标$j$与目标下标$k$的大小关系。如果$j$小于$k$，在左子区间中继续查找，否则在右子区间中继续查找。
+
+【算法描述】
+\begin{DSCode}
+int quickselect(int *nums, int l, int r, int k)
+{//快速选择函数
+  if (l == r) return nums[k];     //如果区间内只有一个元素，直接返回该元素
+  int pivotkey = nums[l];         //选择第一个元素作为枢轴
+  int i = l - 1, j = r + 1;
+  while (i < j)
+  {
+    do i++; while (nums[i] < pivotkey); //从左向右找第一个大于或等于pivotkey的数
+\end{DSCode}

@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=6.5mm,y=6.5mm,>=latex,font=\scriptsize]
+\draw[fill=black!18] (0,0) rectangle (4.34,.65);\draw (4.34,0) rectangle (6.22,.65);\draw[fill=black!18] (6.22,0) rectangle (10.55,.65);
+\draw[->] (.26,.46)--(4.17,.46);\draw[dotted,->] (4.21,.21)--(.35,.21);
+\draw[->] (10.28,.46)--(6.42,.46);\draw[dotted,->] (6.31,.21)--(10.13,.21);
+\foreach \x/\t in {-.23/{bot[0]},4.25/{top[0]},6.35/{top[1]},10.73/{bot[1]}}{\draw[->] (\x,-.58)--(\x,-.03);\node[below] at (\x,-.53){\t};}
+\end{tikzpicture}

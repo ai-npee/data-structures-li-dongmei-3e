@@ -1,0 +1,40 @@
+\DSPage{216}
+\begingroup\fontsize{9.68bp}{14.8bp}\selectfont
+\noindent\hspace*{2em}$\mathrm{ve}(6)=\max\{\mathrm{ve}(4)+w_{4,6}\}=16$\par
+\noindent\hspace*{2em}$\mathrm{ve}(7)=\max\{\mathrm{ve}(4)+w_{4,7},\mathrm{ve}(5)+w_{5,7}\}=14$\par
+\noindent\hspace*{2em}$\mathrm{ve}(8)=\max\{\mathrm{ve}(6)+w_{6,8},\mathrm{ve}(7)+w_{7,8}\}=18$\par
+（2）计算各顶点事件 $v_i$ 的最迟发生时间 $\mathit{vl}(i)$。
+\noindent\hspace*{2em}$\mathrm{vl}(8)=\mathrm{ve}(8)=18$\par
+\noindent\hspace*{2em}$\mathrm{vl}(7)=\min\{\mathrm{vl}(8)-w_{7,8}\}=14$\par
+\noindent\hspace*{2em}$\mathrm{vl}(6)=\min\{\mathrm{vl}(8)-w_{6,8}\}=16$\par
+\noindent\hspace*{2em}$\mathrm{vl}(5)=\min\{\mathrm{vl}(7)-w_{5,7}\}=10$\par
+\noindent\hspace*{2em}$\mathrm{vl}(4)=\min\{\mathrm{vl}(6)-w_{4,6},\mathrm{vl}(7)-w_{4,7}\}=7$\par
+\noindent\hspace*{2em}$\mathrm{vl}(3)=\min\{\mathrm{vl}(5)-w_{3,5}\}=8$\par
+\noindent\hspace*{2em}$\mathrm{vl}(2)=\min\{\mathrm{vl}(4)-w_{2,4}\}=6$\par
+\noindent\hspace*{2em}$\mathrm{vl}(1)=\min\{\mathrm{vl}(4)-w_{1,4}\}=6$\par
+\noindent\hspace*{2em}$\mathrm{vl}(0)=\min\{\mathrm{vl}(1)-w_{0,1},\mathrm{vl}(2)-w_{0,2},\mathrm{vl}(3)-w_{0,3}\}=0$\par
+（3）计算各活动 $a_i$ 的最早开始时间 $e(i)$。
+\noindent\hspace*{2em}$\mathrm{e}(a_{1})=\mathrm{ve}(0)=0$\par
+\noindent\hspace*{2em}$\mathrm{e}(a_{2})=\mathrm{ve}(0)=0$\par
+\noindent\hspace*{2em}$\mathrm{e}(a_{3})=\mathrm{ve}(0)=0$\par
+\noindent\hspace*{2em}$\mathrm{e}(a_{4})=\mathrm{ve}(1)=6$\par
+\noindent\hspace*{2em}$\mathrm{e}(a_{5})=\mathrm{ve}(2)=4$\par
+\noindent\hspace*{2em}$\mathrm{e}(a_{6})=\mathrm{ve}(3)=5$\par
+\noindent\hspace*{2em}$\mathrm{e}(a_{7})=\mathrm{ve}(4)=7$\par
+\noindent\hspace*{2em}$\mathrm{e}(a_{8})=\mathrm{ve}(4)=7$\par
+\noindent\hspace*{2em}$\mathrm{e}(a_{9})=\mathrm{ve}(5)=7$\par
+\noindent\hspace*{2em}$\mathrm{e}(a_{10})=\mathrm{ve}(6)=16$\par
+\noindent\hspace*{2em}$\mathrm{e}(a_{11})=\mathrm{ve}(7)=14$\par
+（4）计算各活动 $a_i$ 的最迟开始时间 $l(i)$。
+\noindent\hspace*{2em}$\mathrm{l}(a_{11})=\mathrm{vl}(8)-w_{7,8}=14$\par
+\noindent\hspace*{2em}$\mathrm{l}(a_{10})=\mathrm{vl}(8)-w_{6,8}=16$\par
+\noindent\hspace*{2em}$\mathrm{l}(a_{9})=\mathrm{vl}(7)-w_{5,7}=10$\par
+\noindent\hspace*{2em}$\mathrm{l}(a_{8})=\mathrm{vl}(7)-w_{4,7}=7$\par
+\noindent\hspace*{2em}$\mathrm{l}(a_{7})=\mathrm{vl}(6)-w_{4,6}=7$\par
+\noindent\hspace*{2em}$\mathrm{l}(a_{6})=\mathrm{vl}(5)-w_{3,5}=8$\par
+\noindent\hspace*{2em}$\mathrm{l}(a_{5})=\mathrm{vl}(4)-w_{2,4}=6$\par
+\noindent\hspace*{2em}$\mathrm{l}(a_{4})=\mathrm{vl}(4)-w_{1,4}=6$\par
+\noindent\hspace*{2em}$\mathrm{l}(a_{3})=\mathrm{vl}(3)-w_{0,3}=3$\par
+\noindent\hspace*{2em}$\mathrm{l}(a_{2})=\mathrm{vl}(2)-w_{0,2}=2$\par
+\noindent\hspace*{2em}$\mathrm{l}(a_{1})=\mathrm{vl}(1)-w_{0,1}=0$\par
+将顶点的发生时间和活动的开始时间分别汇总为表6.7（a）和表6.7（b）。由表6.7（b）可以看出，图6.28所示的 AOE-网有两条关键路径：一条是由活动 $(a_1,a_4,a_7,a_{10})$ 组成的关键路径，另一条是由 $(a_1,a_4,a_8,a_{11})$ 组成的关键路径，如图6.29所示。\par\endgroup

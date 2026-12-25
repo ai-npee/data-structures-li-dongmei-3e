@@ -1,0 +1,22 @@
+\DSPage{307}
+\begin{center}\input{pages/figures/p319-build}\DSFigCaption{8.11}{建初堆的过程}\end{center}
+\DSParaTitle{3. 堆排序算法的实现}
+根据前面堆排序算法步骤的描述，可知堆排序就是将无序序列建成初堆以后，反复进行交换和堆调整。在建初堆和调整堆算法实现的基础上，下面给出堆排序算法的实现。
+\DSAlgorithm{8.9}{堆排序}
+【算法描述】\hfill{\small 堆排序}
+\begin{DSCode}
+void HeapSort(SqList &L)
+{//对顺序表L进行堆排序
+  CreatHeap(L);                //把无序序列L.r[1..L.length]建成大根堆
+  for(i=L.length;i>1;--i)
+  {
+    x=L.r[1];                  //将堆顶记录和当前未经排序子序列L.r[1..i]中最后一个记录互换
+    L.r[1]=L.r[i];
+    L.r[i]=x;
+    HeapAdjust(L,1,i-1);       //将L.r[1..i-1]重新调整为大根堆
+  }                            //for
+}
+\end{DSCode}
+\DSExample{8.7}{已知待排序记录的关键字序列为$\{49,38,65,97,76,13,27,\overline{49}\}$，给出用堆排序法进行排序的过程。}
+首先将无序序列建初堆，过程如图8.11所示。在初始大根堆的基础上，反复交换堆顶元素和最后一个元素，然后重新调整堆，直至最后得到一个有序序列，整个堆排序过程如图8.12所示。
+\begin{center}\input{pages/figures/p319-heapsort}\DSFigCaption{8.12}{堆排序过程}\end{center}

@@ -1,0 +1,60 @@
+\DSPage{240}
+\begingroup\fontsize{9.68bp}{15.0bp}\selectfont
+【算法描述】
+\begin{DSCode}
+void InsertBST(BSTree &T,ElemType e)
+{//当二叉排序树T中不存在关键字等于e.key的数据元素时，则插入该元素
+  if(!T)
+  {                               //找到插入位置，递归结束
+    S=new BSTNode;                //生成新结点*S
+    S->data=e;                    //新结点*S的数据域置为e
+    S->lchild=S->rchild=NULL;     //新结点*S作为叶子结点
+    T=S;                          //把新结点*S链接到已找到的插入位置
+  }
+  else if(e.key<T->data.key)
+    InsertBST(T->lchild,e);       //将*S插入左子树
+  else if(e.key>T->data.key)
+    InsertBST(T->rchild,e);       //将*S插入右子树
+}
+\end{DSCode}
+
+\noindent\begin{minipage}{.72\linewidth}\setlength{\parindent}{2em}
+例如，在图7.5（a）所示的二叉排序树上插入关键字为55的结点，由于插入前二叉排序树非空，因此，将55和根结点45进行比较，因 $55>45$，则应将55插入45的右子树；又和45的右子树的根53比较，因 $55>53$，则应将55插入53的右子树；依次类推，直至最后 $55<61$，且61的左子树为空，将55作为61的左孩子插入树中。结果如图7.7所示。
+
+【算法分析】
+
+二叉排序树插入的基本过程是查找，所以时间复杂度同查找一样，是 $O(\log_2 n)$。
+\end{minipage}\hfill\begin{minipage}{.26\linewidth}
+\centering\resizebox*{\linewidth}{!}{\input{pages/figures/p252-insert.tex}}
+\DSFigCaption{7.7}{二叉排序树的插入}
+\end{minipage}\par
+\DSParaTitle{4．二叉排序树的创建}
+二叉排序树的创建是从空的二叉排序树开始的，每输入一个结点，经过查找操作，将新结点插入当前二叉排序树的合适位置。
+
+\DSAlgorithm{7.6}{二叉排序树的创建}
+【算法步骤】
+
+① 将二叉排序树 T 初始化为空树。
+
+② 读入一个关键字为 key 的结点。
+
+③ 如果读入的关键字 key 不是输入结束标志，则循环执行以下操作：
+
+$\bullet$\quad 将此结点插入二叉排序树 T 中；
+
+$\bullet$\quad 读入一个关键字为 key 的结点。
+
+【算法描述】
+\begin{DSCode}
+void CreatBST(BSTree &T)
+{//依次读入关键字为key的结点，将相应结点插入二叉排序树T中
+  T=NULL;                       //将二叉排序树T初始化为空树
+  cin>>e;
+  while(e.key!=ENDFLAG)          //ENDFLAG为自定义常量，作为输入结束标志
+  {
+    InsertBST(T,e);             //将此结点插入二叉排序树T中
+    cin>>e;
+  }
+}
+\end{DSCode}
+\par\endgroup

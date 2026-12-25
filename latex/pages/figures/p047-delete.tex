@@ -1,0 +1,7 @@
+\begin{tikzpicture}[>=stealth,font=\small]\def\dsnode#1#2#3{\draw(#1,#2)rectangle(#1+1.12,#2+.58);\draw(#1+.72,#2)--(#1+.72,#2+.58);\node at(#1+.36,#2+.29){#3};}
+\def\dshatch#1#2{\begin{scope}\clip(#1,#2)rectangle(#1+.72,#2+.58);\foreach\q in{-.6,-.45,...,.75}{\draw[thin](#1+\q,#2)--(#1+\q+.6,#2+.6);}\end{scope}}
+\dsnode{0}{0}{\(a\)}\dsnode{2}{0}{\(b\)}\dsnode{4}{0}{\(c\)}
+\node at(-.99,.29){\(\cdots\)};\draw[->](-.69,.29)--(0,.29);\draw[->](-.61,.8)node[left]{p}--(0,.48);
+\draw[->](.92,.29)--(2,.29);\draw[->](2.92,.29)--(4,.29);\draw[->](4.92,.29)--(5.70,.29);\node at(5.98,.29){\(\cdots\)};
+\draw[->,dashed,rounded corners=2pt](.87,.29)--(.87,-.23)--(4.3,-.23)--(4.35,0);
+\end{tikzpicture}

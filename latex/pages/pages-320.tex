@@ -1,0 +1,5 @@
+\DSPage{320}
+\begin{center}\input{pages/figures/p332-loserstate}\DSFigCaption{8.19}{置换－选择过程中的败者树}
+{\color{DSBlue}\sffamily\fontsize{6.7bp}{8.5bp}\selectfont 注：图8.19（a）～（g）建立败者树，选出最小关键字记录wa[0]，图8.19（h）～（k）选好新的MINIMAX记录}\end{center}
+\begin{center}\input{pages/figures/p332-snow}\DSFigCaption{8.20}{环形路上路面积雪状态}\end{center}
+将置换-选择排序与此类比，工作区中的记录好比路面的积雪，输出的MINIMAX记录好比扫走的雪，新输入的记录好比新下的雪，当关键字为随机数时，新记录的关键字比MINIMAX大或小的概率相等。若大，则该关键字属当前归并段（好比落在扫雪机前面的积雪，在这一圈中将被扫走）；若小，则该关键字属下一归并段（好比落在扫雪机后面的积雪，在下一圈中才能被扫走）。由此，得到一个初始归并段好比扫雪机走一圈。假设工作区的容量为$w$，则

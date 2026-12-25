@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=6mm,y=6mm,font=\scriptsize]
+\foreach \x/\y/\first/\last/\tagname in {0/0/1/2/{（a）第一轮},3.8/0/3/4/{（b）第二轮},7.6/0/5/1/{（c）第三轮},1.85/-4.05/3/5/{（d）第四轮},5.65/-4.05/0/0/{（e）结束}}{
+\begin{scope}[shift={(\x,\y)}]\draw (0,0) circle (1.17);
+\foreach \i in {1,...,5}{
+\pgfmathtruncatemacro{\vis}{(\x==0) || (\x==3.8 && \i!=2) || (\x==7.6 && (\i==1 || \i==3 || \i==5)) || (\x==1.85 && (\i==3 || \i==5)) || (\x==5.65 && \i==3)}
+\ifnum\vis=1
+\pgfmathsetmacro{\ang}{90-72*(\i-1)}
+\ifnum\i=\last \def\shade{black!30}\else\def\shade{black!11}\fi
+\node[draw,circle,fill=\shade,inner sep=.4pt,minimum size=3.8mm] at (\ang:1.17){\i};
+\ifnum\i=\first \node at (\ang:1.72){1};\fi
+\ifnum\i=\last \node at (\ang:1.72){2};\fi
+\fi}
+\node at (0,-2){\tagname};\end{scope}}
+\end{tikzpicture}

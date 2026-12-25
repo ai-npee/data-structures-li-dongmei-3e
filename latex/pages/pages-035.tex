@@ -1,0 +1,37 @@
+\DSPage{35}
+\textbf{【算法分析】}
+
+单链表的插入操作虽然不需要像顺序表的插入操作那样移动元素，但平均时间复杂度仍为 \(O(n)\)。这是因为，为了在第 \(i\) 个结点之前插入一个新结点，必须首先找到第 \(i-1\) 个结点，其时间复杂度与算法2.7相同，为 \(O(n)\)。
+\begin{center}\resizebox{.66\linewidth}{!}{\input{pages/figures/p047-insert.tex}}\DSFigCaption{2.12}{在单链表第 \(i\) 个位置上插入新结点的过程}\end{center}
+\DSParaTitle{5．删除}
+要删除单链表中指定位置的元素，同插入元素一样，首先应该找到该位置的前驱结点。如图2.13所示，在单链表中删除元素 \(b\) 时，应该首先找到其前驱结点 \(a\)。为了在单链表中实现元素 \(a\)、\(b\) 和 \(c\) 之间逻辑关系的变化，仅需修改结点 \(a\) 中的指针域即可。假设p为指向结点 \(a\) 的指针，则修改指针的语句为：
+\[\texttt{p->next = p->next->next;}\]
+\begin{center}\resizebox{.41\linewidth}{!}{\input{pages/figures/p047-delete.tex}}\DSFigCaption{2.13}{在单链表中删除结点时指针的变化}\end{center}
+但在删除结点 \(b\) 时，除了修改结点 \(a\) 的指针域外，还要释放结点 \(b\) 所占的空间，所以在修改指针前，应该引入另一指针q，临时保存结点 \(b\) 的地址以备释放。
+\DSAlgorithm{2.10}{单链表的删除}
+\textbf{【算法步骤】}\hfill{\scriptsize 单链表的删除}
+
+删除单链表的第 \(i\) 个结点 \(a_i\) 的具体过程如图2.14所示，图中对应的4个步骤说明如下。
+
+① 查找结点 \(a_{i-1}\) 并由指针p指向该结点。
+
+② 临时保存待删除结点 \(a_i\) 的地址在q中，以备释放。
+
+③ 将结点*p的指针域指向 \(a_i\) 的直接后继结点。
+
+④ 释放结点 \(a_i\) 的空间。
+
+\textbf{【算法描述】}
+\begin{DSCode}
+Status ListDelete(LinkList &L,int i)
+{//在带头结点的单链表L中，删除第i个元素
+   p=L;j=0;
+   while((p->next) && (j<i-1))               //查找第i-1个结点，p指向该结点
+      {p=p->next; ++j;}
+   if(!(p->next)||(j>i-1)) return ERROR;    //当i>n或i<1时，删除位置不合理
+   q=p->next;                               //临时保存被删结点的地址以备释放
+   p->next=q->next;                         //改变删除结点前驱结点的指针域
+   delete q;                                //释放删除结点的空间
+   return OK;
+}
+\end{DSCode}

@@ -1,0 +1,43 @@
+\DSPage{198}
+\begin{DSCode}
+{//对非连通图G进行深度优先遍历
+   for(v=0;v<G.vexnum;++v) visited[v]=false;        //访问标志数组初始化
+   for(v=0;v<G.vexnum;++v)                          //循环调用算法6.3
+     if(!visited[v]) DFS(G,v);                       //对尚未访问的顶点调用DFS
+}
+\end{DSCode}
+对于算法6.4，每调用一次算法6.3将遍历一个连通分量，有多少次调用，就说明图中有多少个连通分量。
+\par 在算法6.3中，对于查找邻接点的操作FirstAdjVex$(G,v)$及NextAdjVex$(G,v,w)$并没有具体展开。如果图的存储结构不同，这两个操作的实现方法不同，时间耗费也不同。下面的算法6.5、算法6.6分别用邻接矩阵和邻接表具体实现了算法6.3的功能。
+\DSAlgorithm{6.5}{采用邻接矩阵表示图的深度优先搜索遍历}
+\par{\footnotesize 采用邻接矩阵表示图的深度优先搜索遍历}
+\par【算法描述】
+\begin{DSCode}
+void DFS_AM(AMGraph G,int v)
+{//图G为邻接矩阵类型，从第v个顶点出发深度优先搜索遍历图G
+   cout<<v;visited[v]=true;  //访问第v个顶点，并置访问标志数组相应分量值为true
+   for(w=0;w<G.vexnum;w++)   //依次检查邻接矩阵v所在的行
+     if((G.arcs[v][w]!=0)&&(!visited[w])) DFS_AM(G,w);
+     //G.arcs[v][w]!=0表示w是v的邻接点，如果w未访问，则递归调用DFS_AM()
+}
+\end{DSCode}
+\DSAlgorithm{6.6}{采用邻接表表示图的深度优先搜索遍历}
+\par{\footnotesize 采用邻接表表示图的深度优先搜索遍历}
+\par【算法描述】
+\begin{DSCode}
+void DFS_AL (ALGraph G,int v)
+{//图G为邻接表类型，从第v个顶点出发深度优先搜索遍历图G
+   cout<<v;visited[v]=true;           //访问第v个顶点
+   p=G.vertices[v].firstarc;          //p指向v的边链表的第一个边结点
+   while(p!=NULL)                     //边结点非空
+   {
+     w=p->adjvex;                     //表示w是v的邻接点
+     if(!visited[w]) DFS_AL(G,w);     //如果w未访问，则递归调用DFS_AL()
+     p=p->nextarc;                    //p指向下一个边结点
+   }                                  //while
+}
+\end{DSCode}
+\DSParaTitle{3. 深度优先搜索遍历的算法分析}
+分析上述算法，在遍历图时，对图中每个顶点至多调用一次DFS()函数，因为一旦某个顶点被标志成已被访问，就不再从它出发进行搜索。因此，遍历图的过程实质上是对每个顶点查找其邻接点的过程，其耗费的时间则取决于所采用的存储结构。当用邻接矩阵表示图时，查找每个顶点的邻接点的时间复杂度为$O(n^2)$，其中$n$为图中顶点数。而当以邻接表作为图的存储结构时，查找邻接点的时间复杂度为$O(e)$，其中$e$为图中边数。由此，当以邻接表作为存储结构时，深度优先搜索遍历图的时间复杂度为$O(n+e)$。
+\DSSubsection{6.5.2}{广度优先搜索}
+\DSParaTitle{1. 广度优先搜索遍历的过程}
+广度优先搜索（Breadth First Search，BFS）遍历类似于树的按层次遍历的过程。

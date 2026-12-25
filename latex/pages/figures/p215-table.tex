@@ -1,0 +1,14 @@
+\begin{center}\arrayrulecolor{DSBlue}\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}\resizebox*{.99\linewidth}{60mm}{\begin{tabular}{c|cccccc|c|c|c|c}\hline
+\rowcolor{DSBlue}\DSTHead{closedge[$i$]}&\multicolumn{10}{c}{\DSTHead{$i$}}\\
+\rowcolor{DSBlue} &\DSTHead{0}&\DSTHead{1}&\DSTHead{2}&\DSTHead{3}&\DSTHead{4}&\DSTHead{5}&\DSTHead{$U$}&\DSTHead{$V-U$}&\DSTHead{$k$}&\DSTHead{$(u_0,v_0)$}\\\hline
+adjvex&&$v_3$&&$v_1$&$v_3$&$v_3$&&&&\\
+lowcost&$0$&$5$&$0$&$5$&$6$&$4$&$\{v_1,v_3\}$&$\{v_2,v_4,v_5,v_6\}$&$5$&$(v_3,v_6)$\\\hline
+adjvex&&$v_3$&&$v_6$&$v_3$&&&&&\\
+lowcost&$0$&$5$&$0$&$2$&$6$&$0$&$\{v_1,v_3,v_6\}$&$\{v_2,v_4,v_5\}$&$3$&$(v_6,v_4)$\\\hline
+adjvex&&$v_3$&&&$v_3$&&&&&\\
+lowcost&$0$&$5$&$0$&$0$&$6$&$0$&$\{v_1,v_3,v_6,v_4\}$&$\{v_2,v_5\}$&$1$&$(v_3,v_2)$\\\hline
+adjvex&&&&&$v_2$&&&&&\\
+lowcost&$0$&$0$&$0$&$0$&$3$&$0$&$\{v_1,v_3,v_6,v_4,v_2\}$&$\{v_5\}$&$4$&$(v_2,v_5)$\\\hline
+adjvex&&&&&&&&&&\\
+lowcost&$0$&$0$&$0$&$0$&$0$&$0$&$\{v_1,v_3,v_6,v_4,v_2,v_5\}$&$\{\ \}$&&\\\hline
+\end{tabular}}\end{center}

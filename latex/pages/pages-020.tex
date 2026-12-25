@@ -1,0 +1,43 @@
+\DSPage{20}
+\begingroup\fontsize{9.55bp}{14.55bp}\selectfont
+\noindent 后继之外，其他每个数据元素均有一个前驱和一个后继；
+
+（2）有限性（有限）：元素个数有限，在计算机中处理的对象都是有限的；
+
+（3）相同性（相同特性）：所有数据元素的类型相同，即数据元素来自于同一数据对象；
+
+（4）抽象性（元素类型不确定）：数据元素的类型需要根据实际的具体问题而确定，在定义中是不具体的，而是抽象的。
+\DSSection{2.2}{案例引入}
+\textbf{案例2.1：一元多项式的运算。}
+
+在数学上，一个一元多项式 \(P_n(x)\) 可按升幂写成：
+\[P_n(x)=p_0+p_1x+p_2x^2+\cdots+p_nx^n\]
+\noindent 要求：实现两个一元多项式的相加、相减和相乘的运算。
+
+实现两个多项式相关运算的前提是在计算机中有效地表示一元多项式，进而在此基础上设计相关运算的算法。这个问题看似很复杂，我们通过学习本章中线性表的表示及其相关运算便可以解决。
+
+可以看出，一元多项式可由 \(n+1\) 个系数唯一确定，因此，可以将一元多项式 \(P_n(x)\) 抽象为一个由 \(n+1\) 个元素组成的有序序列，该序列可用线性表 \(P\) 来表示：
+\[P=(p_0,\ p_1,\ p_2,\ \cdots,\ p_n)\]
+\noindent 这时，每一项的指数 \(i\) 隐含在其系数 \(p_i\) 的索引中。
+
+假设 \(Q_m(x)\) 是一元 \(m\) 次多项式，同样可用线性表 \(Q\) 来表示从中抽象出来的序列：
+\[Q=(q_0,\ q_1,\ q_2,\ \cdots,\ q_m)\]
+不失一般性，设 \(m\leqslant n\)，则两个多项式相加的结果 \(R_n(x)=P_n(x)+Q_m(x)\) 可用线性表 \(R\) 表示：
+\[R=(p_0+q_0,\ p_1+q_1,\ p_2+q_2,\ \cdots,\ p_m+q_m,\ p_{m+1},\ \cdots,\ p_n)\]
+在后面的叙述中将看到，对此类多项式的线性表只需要用数组表示的顺序存储结构便很容易实现上述运算。
+
+然而，在通常的应用中，多项式的次数可能很高且变化很大，这种所谓的稀疏多项式如果采用上述表示方法，将使得线性表中出现很多零元素。下面给出稀疏多项式的例子。
+
+\textbf{案例2.2：稀疏多项式的运算。}
+
+例如，在处理形如
+\[S(x)=1+3x^{10000}+2x^{20000}\]
+\noindent 的多项式时，就要用一个长度为20001的线性表来表示，而表中仅有3个非零元素，将会造成存储空间的很大浪费，这种对空间的浪费是应当避免的。由于线性表中的元素可以包含多个数据项，由此可改变元素设定，对多项式的每一项，{\setlength{\fboxsep}{0pt}\colorbox{yellow}{可}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{用}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{“}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{（}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{系}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{数}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{，}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{指}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{数}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{）}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{”}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{的}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{形}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{式}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{唯}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{一}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{确}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{定}}。
+
+一般情况下的一元 \(n\) 次多项式可写成：
+\begin{equation*}P_n(x)=p_1x^{e_1}+p_2x^{e_2}+\cdots+p_mx^{e_m}\tag{2-1}\end{equation*}
+\noindent 其中，\(p_i\) 是指数为 \(e_i\) 的项的非零系数，且满足：
+\[0\leqslant e_1<e_2<\cdots<e_m=n\]
+\noindent 用一个长度为m且{\setlength{\fboxsep}{0pt}\colorbox{yellow}{每}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{个}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{元}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{素}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{有}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{两}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{个}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{数}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{据}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{项}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{（}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{系}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{数}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{项}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{和}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{指}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{数}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{项}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{）}}的线性表：
+\begin{equation*}((p_1,e_1),(p_2,e_2),\cdots,(p_m,e_m))\tag{2-2}\end{equation*}
+\noindent 便可唯一确定多项式 \(P_n(x)\)。{\setlength{\fboxsep}{0pt}\colorbox{yellow}{在}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{最}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{坏}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{情}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{况}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{下}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{，}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{\(n+1\)}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{（}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{\(=m\)}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{）}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{个}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{系}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{数}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{都}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{不}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{为}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{0}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{，}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{则}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{比}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{只}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{存}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{储}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{每}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{项}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{系}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{数}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{的}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{方}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{案}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{要}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{多}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{存}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{储}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{一}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{倍}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{的}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{数}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{据}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{。}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{但}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{是}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{，}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{对}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{于}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{类}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{似}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{\(S(x)\)}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{的}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{稀}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{疏}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{多}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{项}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{式}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{，}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{这}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{种}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{表}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{示}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{将}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{大}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{大}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{节}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{省}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{空}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{间}\hskip0pt plus .08em minus .035em\relax\colorbox{yellow}{。}}\par\endgroup

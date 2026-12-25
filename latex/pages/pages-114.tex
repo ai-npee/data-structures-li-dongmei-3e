@@ -1,0 +1,44 @@
+\DSPage{114}
+（1）前后缀长度为1时：前缀 a，后缀 b，不相等。
+
+（2）前后缀长度为2时：前缀 ab，后缀 ab，相等。
+
+（3）前后缀长度为3时：前缀 aba，后缀 aab，不相等。
+
+（4）前后缀长度为4时：前缀 abaa，后缀 baab，不相等。
+
+对于上述示例，前后缀相等时的最大长度为2。如果前后缀相等时的最大长度 $l\_max$ 为2，则 $j$ 可以回溯到3的位置。
+
+基于上述分析，可以归纳得出：当 $i$ 和 $j$ 指向的两个字符不相等时，如果 $\mathrm T'$ 的相等前后缀的最大长度为 $l\_max$，则 $i$ 保持不变，$j$ 回溯到 $l\_max+1$ 的位置即可。
+
+若使用 $\mathrm{next}[j]$ 表示 $j$ 需要回溯到的位置，$\mathrm T'=$“$t_1t_2\cdots t_{j-1}$”，则 $\mathrm{next}[j]$ 的定义为：
+\begingroup\fontsize{8.2bp}{12bp}\selectfont\begin{equation*}
+next[j]\quad\begin{cases}0&j=1\\l\_max+1& \text{$\mathrm T'$ 的相等前缀和后缀的最大长度为 $l\_max$}\\1&\text{没有相等的前缀和后缀}\end{cases}\tag{4-1}
+\end{equation*}\endgroup
+根据式（4-1），可以得到模式串 T=“abaabc”如下所示的 next 函数值：
+
+当 j=1 时，next[1]=0；
+
+当 j=2 时，T$'$=“a”，没有相等的前后缀，next[2]=1；
+
+当 j=3 时，T$'$=“ab”，没有相等的前后缀，next[3]=1；
+
+当 j=4 时，T=“aba”，相等前后缀的最大长度为1，next[4]=2；
+
+当 j=5 时，T$'$=“abaa”，相等前后缀的最大长度为1，next[5]=2；
+
+当 j=6 时，T$'$=“abaab”，相等前后缀的最大长度为2，next[6]=3。
+
+故此，很容易求得 next 函数值，如图4.9所示。
+\par{\centering\fontsize{8bp}{12.2bp}\selectfont\begin{tabular}{|c|*{6}{c|}}\hline $j$&1&2&3&4&5&6\\\hline T&a&b&a&a&b&c\\\hline next[$j$]&0&1&1&2&2&3\\\hline\end{tabular}\DSFigCaption{4.9}{模式串的next函数值}\par}
+以上求解 next 函数值的方法属于穷举法，比较直观，但由于穷举法固有的缺点，我们可以选择动态规划算法递归求解 next 的值。
+
+现在讨论一般情况。假设主串为“$s_1s_2\cdots s_n$”，模式串为“$t_1t_2\cdots t_m$”，从上例的分析可知，为了实现改进算法，需要解决下述问题：当匹配过程中产生“失配”（$s_i\ne t_j$）时，模式串可“向右滑动”的距离有多远，换句话说，当主串中第 $i$ 个字符与模式中第 $j$ 个字符“失配”（不等）时，主串中第 $i$ 个字符（$i$ 指针不回溯）应与模式中哪个字符再比较？
+
+假设此时应与模式中第 $k$（$k<j$）个字符继续比较，则模式中前 $k-1$ 个字符的子串必须满足下列关系式（4-2），且不可能存在 $k'>k$ 满足下列关系式（4-2）：
+\begingroup\fontsize{8.2bp}{12bp}\selectfont\begin{equation*}\text{“}t_1t_2\cdots t_{k-1}\text{”}=\text{“}s_{i-k+1}s_{i-k+2}\cdots s_{i-1}\text{”}\tag{4-2}\end{equation*}\endgroup
+而已经得到的“部分匹配”的结果是：
+\begingroup\fontsize{8.2bp}{12bp}\selectfont\begin{equation*}\text{“}t_{j-k+1}t_{j-k+2}\cdots t_{j-1}\text{”}=\text{“}s_{i-k+1}s_{i-k+2}\cdots s_{i-1}\text{”}\tag{4-3}\end{equation*}\endgroup
+由式（4-2）和式（4-3）推得下列等式：
+\begingroup\fontsize{8.2bp}{12bp}\selectfont\begin{equation*}\text{“}t_1t_2\cdots t_{k-1}\text{”}=\text{“}t_{j-k+1}t_{j-k+2}\cdots t_{j-1}\text{”}\tag{4-4}\end{equation*}\endgroup
+反之，若模式串中存在满足式（4-4）的两个子串，则当匹配过程中，主串中第 $i$ 个字符与模式中第 $j$ 个字符不等时，仅需将模式向右滑动至模式中第 $k$ 个字符和主串中第 $i$ 个字符对齐。此时，模式中头 $k-1$ 个字符的子串“$t_1t_2\cdots t_{k-1}$”必定与主串中第 $i$ 个字符之前长度为 $k-1$ 的子串

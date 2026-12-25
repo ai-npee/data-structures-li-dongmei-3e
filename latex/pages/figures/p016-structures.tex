@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=.25mm,y=-.25mm,v/.style={draw,circle,inner sep=0pt,minimum size=3.3mm,fill=white},line width=.3mm]
+\foreach \x/\y in {25/58,50/33,62/57,87/45,88/9,113/20,114/41,139/34,100/69}{\node[v] at(\x,\y){};}
+\draw(253,52)--(405,52);\foreach\x in{253,291,329,367,405}{\node[v]at(\x,52){};}
+\foreach \i/\x/\y in{a/66/160,b/16/194,c/59/194,d/91/194,e/130/194,f/0/224,g/30/224,h/69/224,i/93/224,j/120/224,k/156/224,l/38/264,m/83/264}{\coordinate(\i) at (\x,\y);}
+\foreach \i/\j in{a/b,a/c,a/d,a/e,b/f,b/g,d/h,d/i,d/j,e/k,h/l,h/m}{\draw(\i)--(\j);}
+\foreach \i in {a,b,c,d,e,f,g,h,i,j,k,l,m}{\node[v]at(\i){};}
+\foreach \i/\x/\y in{ga/269/206,gb/321/157,gc/372/181,gd/360/229,ge/392/268,gf/297/253}{\coordinate(\i) at (\x,\y);}
+\foreach \i/\j in{ga/gb,gb/gc,gc/ge,gc/gd,gd/ge,gf/ge,gf/gd,gb/gf,gf/ga}{\draw(\i)--(\j);}
+\foreach \i in{ga,gb,gc,gd,ge,gf}{\node[v] at(\i){};}
+\node at(85,110){集合结构};\node at(324,110){线性结构};\node at(72,306){树结构};\node at(334,306){图结构};
+\end{tikzpicture}

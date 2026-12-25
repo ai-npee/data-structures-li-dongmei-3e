@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=5mm,y=5mm,font=\tiny]
+\node at (1.48,0){退栈的活动记录};\node[right] at (3.7,.16){退栈后执行的计算};
+\foreach \j/\a/\v/\res/\rt in {0/1/1/1/2,1/2/1/2/2,2/3/2/6/2,3/4/6/24/2,4/0/0/24/1}{
+ \pgfmathsetmacro{\y}{-.68-1.54*\j}
+ \draw (0,\y-.24) rectangle (2.95,\y+.24);\draw (.97,\y-.24)--(.97,\y+.24);
+ \node at (.48,\y){\j};\node at (1.96,\y){RetLoc\rt};
+ \ifnum\j<4
+ \node[anchor=west] at (4.0,\y+.24){temp=\a*\v; // 从 Fact (\j)返回 \v};
+ \node[anchor=west] at (4.0,\y-.24){return temp; // temp=\res};\else
+ \node[anchor=west] at (4.0,\y){n= Fact (4) //从 Fact (4)返回24};\fi}
+\end{tikzpicture}

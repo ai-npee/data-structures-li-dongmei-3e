@@ -1,0 +1,38 @@
+\DSPage{131}
+输出："PINALSIGYAHRPI"
+
+解释：
+
+\begin{tabular}{@{}ccccc@{}}P&&I&&N\\A&L&S&I&G\\Y&A&H&R&\\P&&I&&\end{tabular}
+
+【问题分析】
+
+本题首先需要判断行数 $r$ 是否等于1，或者大于或等于字符串长度 $n$，若是，则新字符串与原字符串相同，直接返回字符串 s 即可；否则需要创建一个二维矩阵，然后按 Z 字形填写字符串 s，最后逐行遍历矩阵中的非空字符，返回新字符串。
+
+根据题意，在矩阵中填充字符时，先向下填写 $r$ 个字符，再向右继续填写 $r-2$ 个字符，然后回到第0行，因此 Z 字形的变换周期 $t=2r-2$。当使用传统二维矩阵存储字符串 s 时，矩阵中的大量空间会遭到浪费。本题可以使用压缩矩阵 mat 来存储 s。首先将矩阵中的每行初始化为一个空列表，每次向矩阵中添加字符 s[$i$] 时，将其添加到第 $x$ 行列表的尾部；然后计算下一个元素所在行，若 $i\mathbin{\%}t<r-1$，则下一个元素所在行为 $x$ 的下一行，否则为上一行，直到 s 中的最后一个元素添加到 mat 中；最后遍历 mat，返回新的字符串即可。输入输出示例对应的压缩矩阵如图4.26所示。
+\begin{center}\input{pages/figures/p143-zig}\DSFigCaption{4.26}{压缩矩阵}\end{center}
+【算法步骤】
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},nosep]
+\item 若行数 $r=1$ 或 $r\geqslant n$，返回 s。
+\item 初始化压缩矩阵 mat。
+\item 遍历字符串 s，循环执行以下操作：将元素 s[$i$] 追加到 mat 对应的第 $x$ 行列表中，计算下一个元素所在行，若 $i\mathbin{\%}t<r-1$，则下一个元素所在行为 $x$ 的下一行，否则为上一行。
+\item 遍历压缩矩阵，将元素赋值给 s。
+\item 返回新的字符串 s。
+\end{enumerate}
+【算法描述】
+\begin{DSCode}
+char* convert(char* s, int numRows) {
+   int n = strlen(s), r = numRows;
+   if (r == 1 || r >= n)
+       return s;
+   char** mat = (char**) malloc(r * sizeof(char*));
+   int* columSize = (int*) malloc(numRows * sizeof(int));
+   memset(columSize, 0, sizeof(int) * numRows);
+   for (int i = 0; i < r; i++)                 //矩阵初始化
+   {
+       mat[i] = (char*) malloc((n) * sizeof(char));
+       memset(mat[i], 0, sizeof(char) * (n));
+   }
+   for (int i = 0, x = 0, t = r * 2 - 2; i < n; ++i) //填充压缩矩阵
+   {
+\end{DSCode}

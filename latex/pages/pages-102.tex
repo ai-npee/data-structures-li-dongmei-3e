@@ -1,0 +1,36 @@
+\DSPage{102}
+\DSExercises
+\par\noindent\textbf{1．选择题}\par
+\begin{enumerate}[label={（\arabic*）},nosep,leftmargin=2em]
+\item 若让元素 1, 2, 3, 4, 5 依次进栈，则出栈次序不可能出现（\qquad）的情况。
+\par A.\quad 5, 4, 3, 2, 1\qquad B.\quad 2, 1, 5, 4, 3\qquad C.\quad 4, 3, 1, 2, 5\qquad D.\quad 2, 3, 5, 4, 1
+\item 若已知一个栈的入栈序列是 $1,2,3,\cdots,n$，其输出序列为 $p_1,p_2,p_3,\cdots,p_n$，若 $p_1=n$，则 $p_i$ 为（\qquad）。
+\par A.\quad $i$\qquad B.\quad $n-i$\qquad C.\quad $n-i+1$\qquad D.\quad 不确定
+\item 一个循环队列，f 为当前队列头元素的前一位置，r 为队尾元素的位置，假定队列中元素的个数小于 n，计算队列中元素个数的公式为（\qquad）。
+\par A.\quad r $-$ f\qquad B.\quad (n + f $-$ r)\%n\qquad C.\quad n + r $-$ f\qquad D.\quad (n + r $-$ f)\%n
+\item 链式栈结点为 (data, link)，top 指向栈顶，若想删除栈顶结点，并将删除结点的值保存到 x 中，则应执行操作（\qquad）。
+\par A.\quad \textrm{x=top\symbol{45}>data; top=top\symbol{45}>link;}\qquad B.\quad \textrm{top=top\symbol{45}>link; x=top\symbol{45}>link;}
+\par C.\quad \textrm{x=top; top=top\symbol{45}>link;}\qquad D.\quad \textrm{x=top\symbol{45}>link;}
+\item 设有一个递归算法如下：
+\begin{DSCode}
+int fact(int n)
+{//n大于等于0
+   if(n<=0) return 1;
+   else return n*fact(n-1);
+}
+\end{DSCode}
+则计算 fact(n) 需要调用该函数的次数为（\qquad）。
+\par A.\quad $n+1$\qquad B.\quad $n-1$\qquad C.\quad $n$\qquad D.\quad $n+2$
+\item 栈在（\qquad）中有所应用。
+\par A.\quad 递归调用\qquad B.\quad 函数调用\qquad C.\quad 表达式求值\qquad D.\quad 前三个选项都有
+\item 为解决计算机主机与打印机间速度不匹配问题，通常设一个打印数据缓冲区。主机将要输出的数据依次写入该缓冲区，而打印机则依次从该缓冲区中取出数据。该缓冲区的逻辑结构应该是（\qquad）。
+\par A.\quad 队列\qquad B.\quad 栈\qquad C.\quad 线性表\qquad D.\quad 有序表
+\item 设栈 S 和队列 Q 的初始状态为空，元素 e1, e2, e3, e4, e5, e6 依次进入栈 S，一个元素出栈后即进入 Q，若 6 个元素出队的序列是 e2, e4, e3, e6, e5, e1，则栈 S 的容量至少应该是（\qquad）。
+\par A.\quad 2\qquad B.\quad 3\qquad C.\quad 4\qquad D.\quad 6
+\item 若一个栈以向量 V[1..n] 存储，初始栈顶指针 top 设为 n+1，则元素 x 进栈的正确操作是（\qquad）。
+\par A.\; \textrm{top++; V[top]=x;}\enspace B.\; \textrm{V[top]=x; top++;}\enspace C.\; \textrm{top\symbol{45}\symbol{45}; V[top]=x;}\enspace D.\; \textrm{V[top]=x; top\symbol{45}\symbol{45};}
+\item 设计一个判别表达式中左、右括号是否配对出现的算法，采用（\qquad）数据结构最佳。
+\par A.\quad 线性表的顺序存储结构\qquad B.\quad 队列\par C.\quad 线性表的链式存储结构\qquad D.\quad 栈
+\item 用链接方式存储的队列，在进行删除运算时（\qquad）。
+\par A.\quad 仅修改头指针\qquad B.\quad 仅修改尾指针\par C.\quad 头、尾指针都要修改\qquad D.\quad 头、尾指针可能都要修改
+\end{enumerate}

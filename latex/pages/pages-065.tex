@@ -1,0 +1,47 @@
+\DSPage{65}
+\noindent 对于队列，在队尾插入元素的操作称作“入队”，在队头删除元素的操作称作“出队”。和线性表一样，栈和队列的存储结构也包括顺序和链式两种。
+
+本章后续章节将依次给出不同存储结构表示的栈和队列的基本操作，并介绍栈的一个非常重要的应用——在程序设计语言中实现递归，借助栈的基本操作，读者可以深刻理解递归的处理机制。本章最后将利用栈和队列给出上述4个案例的具体实现。
+\DSSection{3.3}{栈的表示和实现}
+\DSSubsection{3.3.1}{栈的类型定义}
+栈的基本操作除了入栈和出栈外，还有栈的初始化、栈空的判定，以及取栈顶元素等。下面给出栈的抽象数据类型定义：
+\begin{tcolorbox}[colback=DSBlue!19,colframe=DSBlue!19,boxrule=0pt,arc=0pt,boxsep=1pt,left=0pt,right=1pt,top=0pt,bottom=0pt]
+\fontsize{8.35bp}{10.7bp}\selectfont\ttfamily
+\textbf{ADT Stack}\{\par
+\hspace*{1em}\DSTerm{数据对象：}\(\mathrm{D}=\{a_i\mid a_i\in \mathrm{ElemSet},i=1,2,\cdots,n,n\geqslant0\}\)\par
+\hspace*{1em}\DSTerm{数据关系：}\(\mathrm{R}=\{\langle a_{i-1},a_i\rangle\mid a_{i-1},a_i\in\mathrm{D},i=2,\cdots,n\}\)\par
+\hspace*{5.5em}约定 \(a_n\) 端为栈顶，\(a_1\) 端为栈底。\par
+\hspace*{1em}\DSTerm{基本操作：}\par
+\def\op#1{\par\noindent\hspace*{2em}#1}
+\def\sub#1{\par\noindent\hspace*{3em}#1}
+\op{InitStack(\&S)}
+\sub{操作结果：构造一个空栈 S。}
+\op{DestroyStack(\&S)}
+\sub{初始条件：栈 S 已存在。}
+\sub{操作结果：栈 S 被销毁。}
+\op{ClearStack(\&S)}
+\sub{初始条件：栈 S 已存在。}
+\sub{操作结果：将 S 清为空栈。}
+\op{StackEmpty(S)}
+\sub{初始条件：栈 S 已存在。}
+\sub{操作结果：若栈 S 为空栈，则返回 true，否则返回 false。}
+\op{StackLength(S)}
+\sub{初始条件：栈 S 已存在。}
+\sub{操作结果：返回 S 的元素个数，即栈的长度。}
+\op{GetTop(S)}
+\sub{初始条件：栈 S 已存在且非空。}
+\sub{操作结果：返回 S 的栈顶元素，不修改栈顶指针。}
+\op{Push(\&S,e)}
+\sub{初始条件：栈 S 已存在。}
+\sub{操作结果：插入元素 e 为新的栈顶元素。}
+\op{Pop(\&S,\&e)}
+\sub{初始条件：栈 S 已存在且非空。}
+\sub{操作结果：删除 S 的栈顶元素，并用 e 返回其值。}
+\op{StackTraverse(S)}
+\sub{初始条件：栈 S 已存在且非空。}
+\sub{操作结果：从栈底到栈顶依次对 S 的每个数据元素进行访问。}\par
+\}\textbf{ADT Stack}
+\end{tcolorbox}
+本书在后文中引用的栈大多为如上定义的数据类型，栈的数据元素类型在应用程序内定义。
+
+和线性表类似，栈也有两种存储表示方法，分别称为顺序栈和链栈。

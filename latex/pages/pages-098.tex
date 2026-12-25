@@ -1,0 +1,46 @@
+\DSPage{98}
+\noindent【算法步骤】
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},nosep]
+\item 栈 stk 初始化，并存入一个值为 -1 的元素。
+\item 遍历字符串 s，循环执行以下操作：
+\begin{itemize}[nosep]\item 若字符为“(”，将其下标入栈；\item 若字符为“)”，弹出栈顶元素，如果弹出后栈为空，则将其下标入栈，否则，将其下标减去栈顶元素即为以该右括号结束的最长有效括号子串的长度。\end{itemize}
+\item 返回最长有效括号子串的长度 maxans。
+\end{enumerate}
+\noindent【算法描述】
+\begin{DSCode}
+int longestValidParentheses(char* s)
+{//最长有效括号子串长度
+    int maxans = 0, n = strlen(s);
+    int* stk = (int*) malloc((n + 1) * sizeof (int));
+    int top = 0;
+    stk[top++] = -1;
+    for (int i = 0; i < n; i++)
+    {
+        if (s[i] == '(')             //遇到“(”，下标入栈
+            stk[top++] = i;
+        else
+        {                            //遇到“)”，弹出栈顶元素与之匹配
+            --top;
+            if (top == 0)            //栈为空，下标入栈
+                stk[top++] = i;
+            else                     //栈不为空，返回最长有效括号子串长度
+                maxans = fmax(maxans, i - stk[top-1]);
+        }
+    }
+    return maxans;
+}
+\end{DSCode}
+\noindent【算法分析】
+\par 算法只需要遍历字符串一次，时间复杂度为 $O(n)$；在最坏情况下，栈的大小会达到 $n$，空间复杂度为 $O(n)$。
+\par\textbf{【算法练习题 3.5】}LeetCode 1106 解析布尔表达式$\bigstar\,\bigstar\,\bigstar$
+\par【问题描述】
+\par 给定一个以字符串形式表述的布尔表达式 expression，返回该式的运算结果。有效的表达式需遵守以下约定：
+\begin{enumerate}[label={（\arabic*）},nosep]
+\item “t”，运算结果为 true；
+\item “f”，运算结果为 false；
+\item “! (expr)”，运算过程为对内部表达式 expr 进行逻辑非运算，即 NOT；
+\item “\&(expr1, expr2,$\cdots$)”，运算过程为对 2 个或 2 个以上内部表达式 expr1, expr2, $\cdots$进行逻辑与运算，即 AND；
+\item “\textbar(expr1, expr2,$\cdots$)”，运算过程为对 2 个或 2 个以上内部表达式 expr1, expr2, $\cdots$进行逻辑或运算，即 OR。
+\end{enumerate}
+\noindent【输入输出示例】
+\par 输入：expression = \texttt{"!(f)"}

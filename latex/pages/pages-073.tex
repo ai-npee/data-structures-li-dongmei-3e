@@ -1,0 +1,50 @@
+\DSPage{73}
+\DSExample{3.1}{$n$ 阶 Hanoi 塔问题。}
+\par【问题描述】
+\par 假设有 3 个分别命名为 A、B 和 C 的塔座，在塔座 A 上插有 $n$ 个直径大小各不相同、依小到大编号为 $1,2,\cdots,n$ 的圆盘（见图 3.8）。现要求将塔座 A 上的 $n$ 个圆盘移至塔座 C 上，并仍按同样顺序叠排，圆盘移动时必须遵循下列规则：
+\begin{enumerate}[label={（\arabic*）},nosep]
+\item 每次只能移动一个圆盘；
+\item 圆盘可以插在 A、B 和 C 中的任一塔座上；
+\item 任何时刻都不能将一个较大的圆盘压在较小的圆盘之上。
+\end{enumerate}
+\noindent【问题分析】
+\par 如何实现移动圆盘的操作呢？可以用分治求解的递归方法来解决这个问题。设塔座 A 上最初的盘子总数为 $n$，则当 $n=1$ 时，只要将编号为 1 的圆盘从塔座 A 直接移至塔座 C 上即可；否则，执行以下三步：
+\begin{enumerate}[label={（\arabic*）},nosep]
+\item 用塔座 C 做过渡，将塔座 A 上的（$n-1$）个盘子移到塔座 B 上；
+\item 将塔座 A 上最后一个盘子直接移到塔座 C 上；
+\item 用塔座 A 做过渡，将塔座 B 上的（$n-1$）个盘子移到塔座 C 上。
+\end{enumerate}
+具体移动过程如图 3.8 所示，图中 $n=4$。
+
+根据这种解法，如何将 $n-1$ 个圆盘从一个塔座移至另一个塔座的问题，是一个和原问题具有相同特征属性的问题，只是问题的规模小 1，因此可以用同样的方法求解。
+
+为了便于描述算法，将搬动操作定义为 move(A, n, C)，指将编号为 $n$ 的圆盘从塔座 A 移到塔座 C，同时设一个初值为 0 的全局变量 m，对搬动进行计数：
+\begin{DSCode}
+int m=0;
+void move(char A,int n,char C)
+{   cout<<++m<<","<<n<<","<<A<<","<<C<<endl;}
+\end{DSCode}
+\DSAlgorithm{3.10}{Hanoi 塔问题的递归算法}
+\par【算法步骤】\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont Hanoi 塔问题的递归算法}
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},nosep]
+\item 如果 $n=1$，则直接将编号为 1 的圆盘从塔座 A 移到塔座 C，递归结束。
+\item 否则：
+\begin{itemize}[nosep]
+\item 递归，将塔座 A 上编号为 1 至 $n-1$ 的圆盘移到塔座 B，塔座 C 作为辅助塔座；
+\item 直接将编号为 $n$ 的圆盘从塔座 A 移到塔座 C；
+\item 递归，将塔座 B 上编号为 1 至 $n-1$ 的圆盘移到塔座 C，塔座 A 作为辅助塔座。
+\end{itemize}
+\end{enumerate}
+\noindent【算法描述】
+\begin{DSCode}
+void Hanoi(int n,char A,char B,char C)
+{//将塔座A上的n个圆盘按规则搬到塔座C上，塔座B作为辅助塔座
+   if(n==1) move(A,1,C);    //将编号为1的圆盘从塔座A移到塔座C
+   else
+   {
+      Hanoi(n-1,A,C,B);     //将A上编号为1至n-1的圆盘移到塔座B，塔座C作为辅助塔座
+      move(A,n,C);          //将编号为n的圆盘从塔座A移到塔座C
+      Hanoi(n-1,B,A,C);     //将B上编号为1至n-1的圆盘移到塔座C，塔座A作为辅助塔座
+   }
+}
+\end{DSCode}

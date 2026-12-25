@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1cm,y=1cm,n/.style={draw,minimum height=.56cm,inner xsep=2.5pt,fill=white,font=\small}]
+\node[n](root) at(5.5,5.15){数据的逻辑结构};
+\node[n](lin)at(2.52,4.05){线性结构}; \node[n](non)at(8.9,4.05){非线性结构};
+\node[n](list)at(2.52,3.06){线性表};\node[n](tree)at(7.72,3.06){树结构};\node[n](graph)at(10.12,3.06){图结构};\node[n](set)at(11.9,3.06){集合结构};
+\node[n](norm)at(1,1.9){一般线性表};\node[n](spec)at(2.84,1.9){特殊线性表};\node[n](ext)at(5.16,1.9){线性表的推广};
+\node[n](tr)at(7.05,1.9){树};\node[n](bt)at(8.08,1.9){二叉树};\node[n](dg)at(9.46,1.9){有向图};\node[n](ug)at(10.66,1.9){无向图};
+\node[n](ll)at(1,.43){线性表};\node[n](sq)at(2.16,.43){栈与队列};\node[n](str)at(3.4,.43){字符串};\node[n](arr)at(4.6,.43){数组};\node[n](gen)at(5.76,.43){广义表};
+\draw(root.south)--(root.south|-lin.center);\draw(lin.east)--(non.west);\draw(lin.south)--(list.north);
+\draw(non.south)--(8.9,3.55);
+\foreach\i in{tree,graph,set}{\draw(8.9,3.55)-|(\i.north);}
+\draw(list.south)--(2.52,2.49);\foreach\i in{norm,spec,ext}{\draw(2.52,2.49)-|(\i.north);}
+\foreach \p/\q in{tree/tr,tree/bt,graph/dg,graph/ug}{\draw(\p.south)--(\p.south |- 0,2.49)-|(\q.north);}
+\draw(norm.south)--(ll.north);
+\foreach \p/\q in{spec/sq,spec/str,ext/arr,ext/gen}{\draw(\p.south)--(\p.south |- 0,1.15)-|(\q.north);}
+\end{tikzpicture}

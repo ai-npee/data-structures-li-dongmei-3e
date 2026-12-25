@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=5mm,y=5mm,font=\tiny]
+\node at (.2,0){调用者};\node at (2,0){参数表};\node at (3.72,0){返回地址};
+\foreach \j/\f in {0/{Fact (1)},1/{Fact (2)},2/{Fact (3)},3/{Fact (4)},4/{main()}}{
+ \pgfmathsetmacro{\y}{-.68-.8*\j}
+ \node[anchor=west] at (-.27,\y){\f};\draw (1.6,\y-.22) rectangle (4.25,\y+.22);
+ \draw (2.5,\y-.22)--(2.5,\y+.22);\node[left] at (2.48,\y){\j};}
+\end{tikzpicture}

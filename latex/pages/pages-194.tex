@@ -1,0 +1,27 @@
+\DSPage{194}
+在弧结点中有5个域：其中尾域tailvex和头域headvex分别指示弧尾和弧头这两个顶点在图中的位置，链域hlink指向弧头相同的下一条弧，而链域tlink指向弧尾相同的下一条弧，info域指向该弧的相关信息。弧头相同的弧在同一链表上，弧尾相同的弧也在同一链表上。它们的头结点即顶点结点，由3个域组成：其中data域存储和顶点相关的信息，如顶点的名称等；firstin和firstout为两个链域，分别指向以该顶点为弧头和弧尾的第一个弧结点。例如，图6.14（a）中所示图的十字链表如图6.14（b）所示。若将有向图的邻接矩阵看成稀疏矩阵的话，则十字链表也可以看成邻接矩阵的链式存储结构。在图的十字链表中，弧结点所在的链表非循环链表，结点之间相对位置自然形成，不一定按顶点序号排列，表头结点即顶点结点，它们之间不是链接关系，而是顺序存储关系。
+\begin{center}\resizebox{\linewidth}{!}{\input{pages/figures/p206-orthogonal.tex}}\DSFigCaption{6.14}{有向图的十字链表}\end{center}
+有向图的十字链表存储表示的形式说明如下所示：
+\begin{DSCode}
+//-----有向图的十字链表存储表示-----
+#define MAX_VERTEX_NUM  20
+typedef struct ArcBox
+{
+  int tailvex,headvex;             //该弧的尾和头顶点的位置
+  struct ArcBox *hlink, *tlink;    //分别为弧头相同和弧尾相同的弧的链域
+  InfoType *info;                  //该弧相关信息的指针
+}ArcBox;
+typedef struct VexNode
+{
+  VertexType data;
+  ArcBox *firstin,*firstout;       //分别指向该顶点第一条入弧和出弧
+}VexNode;
+typedef struct
+{
+  VexNode xlist[MAX_VERTEX_NUM];   //表头向量
+  int vexnum, arcnum;              //有向图的当前顶点数和弧数
+}OLGraph;
+\end{DSCode}
+只要输入$n$个顶点的信息和$e$条弧的信息，便可建立该有向图的十字链表，读者可以模仿算法6.2写出采用十字链表表示法创建有向图的算法。建立十字链表的时间复杂度和建立邻接表是相同的。在十字链表中既容易找到以$v_i$为尾的弧，也容易找到以$v_i$为头的弧，因而容易求得顶点的出度和入度（若需要，可在建立十字链表的同时求出）。在某些有向图的应用中，十字链表是很有用的工具。
+\DSSubsection{6.4.4}{邻接多重表}
+\DSTerm{邻接多重表}（Adjacency Multilist）是无向图的另一种链式存储结构。虽然邻接表是无向图的一种很有效的存储结构，在邻接表中容易求得顶点和边的各种信息。但是，在邻接表中每一

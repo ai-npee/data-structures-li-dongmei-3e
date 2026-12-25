@@ -1,0 +1,25 @@
+\newcommand{\DSTocPage}[3]{\DSFrontStart
+\ifnum#1=1\hypertarget{front:contents}{}\pdfbookmark[0]{目录}{front:contents-bm}\fi
+\DSFrontBanner{目录}{C O N T E N T S}{#2}\DSFPictureStart
+\ifnum#2=1\def\DSmid{90}\def\DSstart{20.0}\def\DSto{160.0}\else\def\DSmid{95.3}\def\DSstart{25.0}\def\DSto{165.0}\fi
+\draw[DSRule!65,line width=.2bp] (\DSmid,#3) -- (\DSmid,\DSTocBottom);}
+\newcommand{\DSTocLine}[6]{% left/right, y from top, level (0 chapter,1 section,2 sub), number, title, printed target
+\ifnum#1=0\pgfmathsetmacro{\dsx}{\DSstart}\pgfmathsetmacro{\dsn}{\DSmid-4.1}\def\dsbandx{0}\def\dsbandr{\DSmid}
+\else\pgfmathsetmacro{\dsx}{\DSmid+4.05}\def\dsn{\DSto}\def\dsbandx{\DSmid}\def\dsbandr{185}\fi
+\ifcase#3
+ \fill[DSBlue](\dsbandx,#2-4.15) rectangle(\dsbandr,#2+4.15);
+ \node[anchor=west,text=white,font=\sffamily\bfseries\DSFtxt{11.8}{14}] at (\dsx,#2){\hyperlink{body-page:#6}{#4\if\relax\detokenize{#4}\relax\else　\fi#5}};
+ \node[anchor=east,text=white,font=\sffamily\DSFtxt{13.4}{14}] at (\dsn,#2){\hyperlink{body-page:#6}{#6}};
+\or
+ \node[anchor=west,text=DSBlue,font=\sffamily\bfseries\DSFtxt{9.8}{11.3},align=left] at (\dsx,#2){\hyperlink{body-page:#6}{#4\if\relax\detokenize{#4}\relax\else　\fi#5}};
+ \node[anchor=east,text=DSBlue,font=\sffamily\bfseries\DSFtxt{10.4}{11}] at (\dsn,#2){\hyperlink{body-page:#6}{#6}};
+\else
+ \node[anchor=west,font=\sffamily\DSFtxt{9.4}{10.4}] at (\dsx+7.0,#2){\hyperlink{body-page:#6}{#4　#5}};
+ \node[anchor=east,font=\sffamily\DSFtxt{9.4}{10.4}] at (\dsn,#2){\hyperlink{body-page:#6}{#6}};
+\fi}
+% Two-line entries align folio with the second baseline and keep both lines clickable.
+\newcommand{\DSTocWrap}[7]{\ifnum#1=0\pgfmathsetmacro{\dsx}{\DSstart}\pgfmathsetmacro{\dsn}{\DSmid-4.1}\else\pgfmathsetmacro{\dsx}{\DSmid+4.05}\def\dsn{\DSto}\fi
+ \ifnum#3=2\pgfmathsetmacro{\dsx}{\dsx+7}\def\dsfont{\sffamily\DSFtxt{9.4}{10.4}}\def\dsindent{12.0}\else\def\dsfont{\sffamily\bfseries\color{DSBlue}\DSFtxt{9.8}{11.3}}\def\dsindent{8.8}\fi
+ \node[anchor=west,font=\dsfont] at (\dsx,#2){\hyperlink{body-page:#7}{#4　#5}};
+ \node[anchor=west,font=\dsfont] at (\dsx+\dsindent,#2+6.85){\hyperlink{body-page:#7}{#6}};
+ \node[anchor=east,font=\dsfont] at (\dsn,#2+6.85){\hyperlink{body-page:#7}{#7}};}

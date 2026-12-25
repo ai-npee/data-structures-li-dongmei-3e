@@ -1,0 +1,44 @@
+\DSPage{282}
+③ 若 leftIdx 小于或等于 rightIdx，rightIdx 小于数组长度，且 leftIdx 和 rightIdx 对应的元素都等于目标值，则返回左右边界 leftIdx 和 rightIdx，否则，数组中不存在 target，返回 [-1, -1]。\par
+【算法描述】\par
+\begin{DSCode}
+int binarySearch(int* nums, int numsSize, int target, bool lower)
+{//二分查找，返回nums 数组中二分查找target的位置
+   int left=0, right=numsSize-1, ans=numsSize;
+   while (left<=right)
+   {
+      int mid=(left+right)/2;
+      if(nums[mid]>target||(lower && nums[mid]>=target))
+      {//返回nums数组中第一个等于target的位置或第一个大于target的位置
+         right=mid-1;
+         ans=mid;
+      }
+      else
+         left=mid+1;
+   }
+   return ans;
+}
+
+int* searchRange(int* nums, int numsSize, int target, int* returnSize)
+{//查找给定目标值在数组中的开始位置和结束位置
+   int leftIdx=binarySearch(nums, numsSize, target, true);
+   int rightIdx=binarySearch(nums, numsSize, target, false)-1;
+   int* ret=new int[sizeof(int)*2];
+   *returnSize=2;                        //返回数组ret的元素个数为2
+   if(leftIdx<=rightIdx && rightIdx<numsSize && nums[leftIdx]==target &&
+nums[rightIdx]==target)
+   {//存在目标值且num数组中leftIdx和rightIdx的位置所存元素均为target
+      ret[0]=leftIdx, ret[1]=rightIdx;
+      return ret;
+   }
+   ret[0]=-1, ret[1]=-1;                 //不存在目标值，返回[-1,-1]
+   return ret;
+}
+\end{DSCode}
+【算法分析】\par
+二分查找的时间复杂度为 $O(\log_2 n)$，一共会执行两次，所以算法总时间复杂度为 $O(\log_2 n)$；算法只需要常数个变量空间，所以空间复杂度为 $O(1)$。\par
+\noindent\textbf{【算法练习题7.3】}LeetCode 153 寻找旋转排序数组中的最小值 \ding{72}\ding{72}\par
+【问题描述】\par
+已知一个长度为 $n$ 的数组按照升序排列，经过1到 $n$ 次旋转后，得到输入数组。例如，原数组 nums = [0, 1, 2, 4, 5, 6, 7]，旋转4次，则可以得到 [4, 5, 6, 7, 0, 1, 2]，旋转7次，则可以得到 [0, 1, 2, 4, 5, 6, 7]。\par
+注意，数组 $[\mathrm a[0],\allowbreak\mathrm a[1],\allowbreak\mathrm a[2],\cdots,\mathrm a[n-1]]$ 旋转一次的结果为数组 $[\mathrm a[n-1],\mathrm a[0],\allowbreak\mathrm a[1],\allowbreak\mathrm a[2],\cdots,\mathrm a[n-2]]$。\par
+给定一个元素值互不相同的数组 nums，它原来是一个升序排列的数组，按上述情形进行了多次旋转，请编写时间复杂度为 $O(\log_2 n)$ 的算法，找出并返回数组中的最小元素。

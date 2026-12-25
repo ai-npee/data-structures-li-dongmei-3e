@@ -1,0 +1,32 @@
+\DSPage{197}
+（2）在访问了顶点$v_1$之后，选择第一个未被访问的邻接点$v_2$，访问$v_2$。以$v_2$为新顶点，重复此步骤，访问$v_4$、$v_8$、$v_5$。在访问了$v_5$之后，由于$v_5$的邻接点都已被访问，此步骤结束。
+\par（3）搜索从$v_5$回到$v_8$，由于同样的理由，搜索继续回到$v_4$、$v_2$直至$v_1$，此时由于$v_1$的另一个邻接点未被访问，则搜索又从$v_1$到$v_3$，再继续进行下去。由此，得到的顶点访问序列为：
+\[v_1\to v_2\to v_4\to v_8\to v_5\to v_3\to v_6\to v_7\]
+图6.17（b）中所示的所有顶点加上标有实箭头的边，构成一棵以$v_1$为根的树，称之为\DSTerm{深度优先生成树}，如图6.18（a）所示。
+\begin{center}\input{pages/figures/p209-spanning.tex}\DSFigCaption{6.18}{生成树}\end{center}
+\DSParaTitle{2. 深度优先搜索遍历的算法实现}
+显然，深度优先搜索遍历连通图是一个递归的过程。为了在遍历过程中便于区分顶点是否已被访问，需附设访问标志数组visited[$n$]，其初值为“false”，一旦某个顶点被访问，则其相应的分量置为“true”。
+\DSAlgorithm{6.3}{深度优先搜索遍历连通图}
+\par【算法步骤】
+\par ① 从图中某个顶点$v$出发，访问$v$，并置visited[$v$]的值为true。
+\par ② 依次检查$v$的所有邻接点$w$，如果visited[$w$]的值为false，再从$w$出发进行递归遍历，直到图中所有顶点都被访问过。
+\par{\footnotesize 深度优先搜索遍历连通图}
+\par【算法描述】
+\begin{DSCode}
+bool visited[MVNum];               //访问标志数组，其初值为“false”
+void DFS(Graph G,int v)
+{//从第v个顶点出发递归地深度优先遍历图G
+   cout<<v;visited[v]=true;        //访问第v个顶点，并置访问标志数组相应分量值为true
+   for(w=FirstAdjVex(G,v);w>=0;w=NextAdjVex(G,v,w))
+   //依次检查v的所有邻接点w，FirstAdjVex(G, v)表示v的第一个邻接点
+   //NextAdjVex(G,v,w)表示v相对于w的下一个邻接点，w≥0表示存在邻接点
+     if(!visited[w]) DFS(G,w);     //对v的尚未访问的邻接顶点w递归调用DFS()
+}
+\end{DSCode}
+若是非连通图，上述遍历过程执行之后，图中一定还有顶点未被访问，需要从图中另选一个未被访问的顶点作为起始点，重复上述深度优先搜索过程，直到图中所有顶点均被访问过为止。这样，要实现对非连通图的遍历，需要循环调用算法6.3，具体实现如算法6.4所示。
+\DSAlgorithm{6.4}{深度优先搜索遍历非连通图}
+\par{\footnotesize 深度优先搜索遍历非连通图}
+\par【算法描述】
+\begin{DSCode}
+void DFSTraverse(Graph G)
+\end{DSCode}

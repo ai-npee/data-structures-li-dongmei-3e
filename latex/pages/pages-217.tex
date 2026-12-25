@@ -1,0 +1,39 @@
+\DSPage{217}
+\begingroup\fontsize{9.68bp}{14.3bp}\selectfont
+\DSTabCaption{6.7}{图6.28所示网的关键路径求解的中间结果}
+\input{pages/figures/p229-table.tex}
+\input{pages/figures/p229-critical.tex}
+\DSFigCaption{6.29}{图6.28所示网的关键路径}
+
+\DSParaTitle{3．关键路径算法的实现}
+由于每个事件的最早发生时间 $\mathit{ve}(i)$ 和最迟发生时间 $\mathit{vl}(i)$ 要在拓扑序列的基础上进行计算，因此关键路径算法的实现要基于拓扑排序算法，我们仍采用邻接表作为有向图的存储结构。
+
+算法的实现要引入以下辅助的数据结构。
+
+（1）一维数组 $\mathrm{ve}[i]$：事件 $v_i$ 的最早发生时间。
+
+（2）一维数组 $\mathrm{vl}[i]$：事件 $v_i$ 的最迟发生时间。
+
+（3）一维数组 $\mathrm{topo}[i]$：记录拓扑序列的顶点序号。
+
+\DSAlgorithm{6.13}{关键路径算法}
+【算法步骤】
+
+① 调用拓扑排序算法，使拓扑序列保存在 topo 中。
+
+② 将每个事件的最早发生时间 $\mathrm{ve}[i]$ 初始化为0，即 $\mathrm{ve}[i]=0$。
+
+③ 根据 topo 中的值，按从前向后的拓扑次序，依次求每个事件的最早发生时间，循环几次，执行以下操作：
+
+$\bullet$\quad 取得拓扑序列中的顶点序号 $k$，$k=\mathrm{topo}[i]$；
+
+$\bullet$\quad 用指针 p 依次指向 $k$ 的每个邻接顶点，取得每个邻接顶点的序号 $j=\texttt{p->adjvex}$，依次更新顶点 $j$ 的最早发生时间 $\mathrm{ve}[j]$：
+\begin{center}\texttt{if(ve[j]<ve[k]+p->weight)\quad ve[j]=ve[k]+p->weight;}\end{center}
+
+④ 将每个事件的最迟发生时间 $\mathrm{vl}[i]$ 初始化为汇点的最早发生时间，即 $\mathrm{vl}[i]=\mathrm{ve}[n-1]$。
+
+⑤ 根据 topo 中的值，按从后向前的逆拓扑次序，依次求每个事件的最迟发生时间，循环 $n$ 次，执行以下操作：
+
+$\bullet$\quad 取得拓扑序列中的顶点序号 $k$，$k=\mathrm{topo}[i]$；
+
+$\bullet$\quad 用指针 p 依次指向 $k$ 的每个邻接顶点，取得每个邻接顶点的序号 $j=\texttt{p->adjvex}$，依次根\par\endgroup

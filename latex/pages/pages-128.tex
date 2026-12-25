@@ -1,0 +1,58 @@
+\DSPage{128}
+% Original bottom edge of the code tint: raster row 1396/1475 at 260 mm (=13.75 mm lower margin), not uniform 16 mm.
+\enlargethispage{2.25mm}\begingroup\fontsize{9.45bp}{15.25bp}\selectfont\xeCJKsetup{CJKecglue={\hskip .04em plus .04em}}\thinmuskip=1.5mu \medmuskip=2mu \thickmuskip=3mu
+\begin{DSCode}
+   }
+   return true;                      //left>=right，返回true
+}
+\end{DSCode}
+【算法分析】
+
+最坏情况下，算法需要遍历输入字符串 s 的每个字符，因此，时间复杂度为 $O(n)$；算法只需要两个指针的额外空间，因此空间复杂度为 $O(1)$。
+
+\textbf{【算法练习题4.2】}LeetCode 566 重塑矩阵$\bigstar$
+
+【问题描述】
+
+MATLAB中有一个非常有用的函数 reshape()，该函数可以将一个 $m\times n$ 的矩阵重塑为一个 $r\times c$ 的新矩阵，且仍保留原始数据。给定一个由二维数组 mat 表示的 $m\times n$ 矩阵，以及两个正整数 $r$ 和 $c$，分别表示重塑矩阵的行数和列数。重塑矩阵时需要将原矩阵的所有元素以相同的行遍历顺序填充。如果给定参数的 reshape 操作是可行且合理的，则输出新的重塑矩阵；否则输出原矩阵。
+
+\par\noindent\begin{minipage}[t]{.64\linewidth}【输入输出示例】
+
+输入：mat = [[1, 2], [3, 4]]，$r=1,c=4$
+
+输出：[[1, 2, 3, 4]]
+
+重塑矩阵如图4.24所示。\end{minipage}\hfill\begin{minipage}[t]{.34\linewidth}\vspace*{-3bp}\centering \scriptsize\begin{tabular}{|c|c|}\hline 1&2\\\hline 3&4\\\hline\end{tabular}
+$\Longrightarrow$ \begin{tabular}{|c|c|c|c|}\hline 1&2&3&4\\\hline\end{tabular}\DSFigCaption{4.24}{重塑矩阵}\end{minipage}\par
+
+【问题分析】
+
+\begingroup\xeCJKsetup{CJKglue={\hskip 0pt plus .04em minus .045em}}\tolerance=2500\looseness=-1 本题首先需要判断给定参数的 reshape 操作是否可行且合理，若不合理，说明无法进行重塑，直接返回原始矩阵 mat，若合理，则可以直接从二维矩阵 mat 得到 $r$ 行 $c$ 列的重塑矩阵。具体来说，若 reshape 操作可行，可以将二维数组 mat 映射为一个一维数组，那么对于一维数组中的第 $x\in[0,m\times n)$ 个元素，其在 mat 中对应的下标为 $(x/n,x\mathbin{\%}n)$，在重塑矩阵 ans 中对应的下标为 $(x/c,x\mathbin{\%}c)$，因此，可以直接将元素 $\mathrm{mat}[x/n,x\mathbin{\%}n]$ 直接赋值给重塑矩阵 $\mathrm{ans}[x/c,x\mathbin{\%}c]$，最后返回重塑矩阵 ans 即可。\par\endgroup
+
+【算法步骤】
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},nosep,leftmargin=0pt,itemindent=3.1em,labelsep=.25em]
+\item 初始化，得到原矩阵的行数和列数。
+\item 若 $m\times n$ 和 $r\times c$ 不相等，则直接返回原矩阵。
+\item 若 $m\times n$ 和 $r\times c$ 相等，首先对重塑矩阵进行初始化，然后对于任意的 $x\in[0,m\times n)$，循环执行以下操作：将元素 $\mathrm{mat}[x/n,x\mathbin{\%}n]$ 赋值给重塑矩阵 $\mathrm{ans}[x/c,x\mathbin{\%}c]$。
+\item 返回重塑矩阵 ans。
+\end{enumerate}
+【算法描述】
+\begin{DSCode}
+int** matrixReshape(int** mat, int matSize, int* matColSize, int r, int c,
+int* returnSize, int** returnColumnSizes)
+{//重塑矩阵
+   int m = matSize;
+   int n = matColSize[0];
+   if (m * n != r * c)             //给定参数的reshape操作不合理，返回原矩阵
+   {
+      *returnSize = matSize;
+      *returnColumnSizes = matColSize;
+      return mat;
+   }
+   *returnSize = r;
+   *returnColumnSizes =(int*)malloc(r*sizeof(int));
+   int** ans = (int**)malloc(r*sizeof(int*));
+   for (int i = 0; i < r; i++)           //对重塑的新矩阵进行初始化
+   {
+\end{DSCode}
+\endgroup

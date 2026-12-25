@@ -1,0 +1,41 @@
+\DSPage{285}
+② 二叉排序树在形态均匀时性能最好，而当其形态为单支树时其查找性能则退化为与顺序查找的性能相同，因此，二叉排序树最好是平衡二叉树。平衡二叉树的平衡调整方法就是确保二叉排序树在任何情况下的深度均为 $O(\log_2 n)$，平衡调整方法分为4种：LL型、RR型、LR型和RL型。\par
+③ 红黑树是指每个结点都带有颜色属性的二叉排序树，其颜色不是红色就是黑色，并且要在二叉排序树的基础上满足一些特殊的性质。红黑树是在平衡二叉树的基础上牺牲严格的平衡，降低对旋转的要求，通过少量的旋转操作达到平衡，从而提高性能。\par
+④ B-树是一种平衡的多叉查找树，是一种在外存文件系统中常用的动态索引技术。在B-树上进行查找的过程和在二叉排序树上进行查找的过程类似，是一个顺指针查找结点和查找结点内的关键字交叉进行的过程。为了确保B-树的定义，在B-树中插入一个关键字，可能产生结点的“分裂”；而删除一个关键字，可能产生结点的“合并”。\par
+⑤ B+树是一种B-树的变形，更适合做文件系统的索引。在B+树上进行随机查找、插入和删除的过程基本上与在B-树上进行类似，但具体实现细节又有所区别。\par
+（3）散列表的查找。散列表也属线性结构，但它的查找和线性表的查找有着本质的区别。它不是以关键字比较为基础进行查找的，而是通过散列函数把记录的关键字和它在表中的位置建立起对应关系，并在存储记录发生冲突时采用专门的处理冲突的方法。这种方式构造的散列表，不仅平均查找长度和记录总数无关，而且可以通过调节装填因子，把平均查找长度控制在所需的范围内。\par
+散列查找法主要研究两方面的问题：如何构造散列函数，以及如何处理冲突。\par
+① 构造散列函数的方法很多，除留余数法是最常用的构造散列函数的方法。它不仅可以对关键字直接取模，也可在折叠、平方取中等运算之后取模。\par
+② 处理冲突的方法通常分为两大类，即开放地址法和链地址法，二者之间的差别类似于顺序表和单链表的差别，二者的比较详见表7.7。\par
+\DSTabCaption{7.7}{开放地址法和链地址法的比较}
+\begingroup\par\noindent\begin{tikzpicture}[x={\dimexpr\linewidth-.6pt\relax},y=-1mm,inner sep=0pt,outer sep=0pt,font=\small]
+\fill[DSBlue] (0,0) rectangle (1,10);
+\node[font=\small\bfseries,text=white] at (0.113,5){比较项目};
+\node[font=\small\bfseries,text=white] at (0.613,2.5){处理方法};
+\node[font=\small\bfseries,text=white] at (0.42,7.5){开放地址法};
+\node[font=\small\bfseries,text=white] at (0.807,7.5){链地址法};
+\draw[white,line width=.24pt] (0.226,0)--(0.226,10);
+\draw[white,line width=.24pt] (0.614,5)--(0.614,10);
+\draw[white,line width=.24pt] (0.226,5)--(1,5);
+\draw[DSBlue,line width=.24pt] (0.226,10)--(0.226,44);
+\draw[DSBlue,line width=.24pt] (0.614,10)--(0.614,44);
+\draw[DSBlue,line width=.24pt] (0,17)--(1,17);
+\draw[DSBlue,line width=.24pt] (0.066,27)--(1,27);
+\draw[DSBlue,line width=.24pt] (0,34)--(1,34);
+\draw[DSBlue,line width=.45pt] (0,44)--(1,44);
+\draw[DSBlue,line width=.24pt] (0.066,17)--(0.066,34);
+\node[align=center] at (0.113,13.5){空间};
+\node[align=left,text width=\dimexpr 0.388\linewidth-2.5mm\relax] at (0.42,13.5){无指针域，存储效率较高};
+\node[align=left,text width=\dimexpr 0.386\linewidth-2.5mm\relax] at (0.807,13.5){附加指针域，存储效率较低};
+\node[align=center] at (0.033,25.5){时间};
+\node[align=center] at (0.146,22){查找};
+\node[align=left,text width=\dimexpr 0.388\linewidth-2.5mm\relax] at (0.42,22){有二次聚集现象，查找效率较低};
+\node[align=left,text width=\dimexpr 0.386\linewidth-2.5mm\relax] at (0.807,22){无二次聚集现象，查找效率较高};
+\node[align=center] at (0.146,30.5){插入、删除};
+\node[align=left,text width=\dimexpr 0.388\linewidth-2.5mm\relax] at (0.42,30.5){不易实现};
+\node[align=left,text width=\dimexpr 0.386\linewidth-2.5mm\relax] at (0.807,30.5){易于实现};
+\node[align=center] at (0.113,39){适用情况};
+\node[align=left,text width=\dimexpr 0.388\linewidth-2.5mm\relax] at (0.42,39){表的大小固定，适于表长无变化的情况};
+\node[align=left,text width=\dimexpr 0.386\linewidth-2.5mm\relax] at (0.807,39){结点动态生成，适于表长经常变化的情况};
+\end{tikzpicture}\par\endgroup
+学习完本章后，读者应掌握顺序查找、折半查找和分块查找的方法，掌握描述折半查找过程的判定树的构造方法；掌握二叉排序树的构造和查找方法，平衡二叉树的4种平衡调整方法；理解B-和B+树的特点、基本操作和二者的区别；熟练掌握散列表的构造方法；明确各种不同查找方法之间的区别和各自的适用情况，能够按定义计算各种查找方法在等概率情况下查找成功的平均查找长度。

@@ -1,0 +1,20 @@
+\DSPage{159}
+\begin{center}\begin{tabular}{|c|c|c|c|c|}\hline data&child1&child2&$\cdots$&childd\\\hline\end{tabular}\par\smallskip
+\begin{tabular}{|c|c|c|c|c|c|}\hline data&degree&child1&child2&$\cdots$&childd\\\hline\end{tabular}
+\DSFigCaption{5.20}{孩子表示法的两种结点}\end{center}
+若采用第一种结点形式，则多重链表中的结点是同构的，其中 $d$ 为树的度。由于树中很多结点的度小于 $d$，因此链表中有很多空链域，空间较浪费，不难推出，在一棵有 $n$ 个度为 $k$ 的结点的树中必有 $n(k-1)+1$ 个空链域。
+\par 若采用第二种结点形式，则多重链表中的结点是不同构的，其中 $d$ 为结点的度，degree 域的值同 $d$。此时，虽能节约存储空间，但操作不方便。
+\par 另一种办法是，把每个结点的孩子结点排列起来，看成一个线性表，且以单链表作为存储结构，则 $n$ 个结点有 $n$ 个孩子链表（叶子的孩子链表为空表）。而 $n$ 个头指针又组成一个线性表，为了便于查找，可采用顺序存储结构。
+\par 图 5.21（a）所示为图 5.19 中的树的孩子表示法。与双亲表示法相反，孩子表示法便于那些涉及孩子的操作的实现。可以把双亲表示法和孩子表示法结合起来，即将双亲表示和孩子链表合在一起。图 5.21（b）所示的就是这种存储结构的一个示例，它和图 5.21（a）表示的是同一棵树。
+\begin{center}\input{pages/figures/p171-child-lists.tex}\DSFigCaption{5.21}{图 5.19 的树的另外两种表示法}\end{center}
+\DSParaTitle{3．孩子兄弟表示法}
+孩子兄弟表示法又称二叉树表示法，或二叉链表表示法，即以二叉链表作为树的存储结构。链表中结点的两个链域分别指向该结点的第一个孩子结点和下一个兄弟结点，分别命名为 firstchild 域和 nextsibling 域，其结点形式如图 5.22 所示。
+\begin{center}\begin{tabular}{|c|c|c|}\hline firstchild&data&nextsibling\\\hline\end{tabular}\DSFigCaption{5.22}{孩子兄弟表示法的结点}\end{center}
+\begin{DSCode}
+//- - - - - -树的二叉链表(孩子-兄弟)存储表示- - - - -
+typedef struct CSNode{
+   ElemType data;
+   struct CSNode *firstchild,*nextsibling;
+}CSNode,*CSTree;
+\end{DSCode}
+图 5.23 所示为图 5.19 中树的二叉链表表示。利用这种存储结构便于实现各种树的操作。首先易于实现找结点孩子等操作。例如，若要访问结点 $x$ 的第 $i$ 个孩子，则只要先从 firstchild 域找到第 1 个孩子结点，然后沿着孩子结点的 nextsibling 域连续走 $i-1$ 步，便可找到 $x$ 的第 $i$ 个孩子。当然，如果为每个结点增设一个 parent 域，则同样能方便地实现查找双亲的操作。

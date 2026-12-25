@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=0.165mm,y=-0.165mm,>=stealth,font=\scriptsize,c/.style={draw,circle,inner sep=.6pt,minimum size=3mm}]
+\node[c] (H) at (925,895) {H};
+\node[c] (D) at (886,945) {D};
+\node[c] (G) at (960,945) {G};
+\node[c] (A) at (865,994) {A};
+\node[c] (C) at (903,994) {C};
+\node[c] (F) at (942,994) {F};
+\node[c] (B) at (921,1037) {B};
+\node[c] (E) at (959,1037) {E};
+\draw (H) -- (D);
+\draw (H) -- (G);
+\draw (D) -- (A);
+\draw (D) -- (C);
+\draw (C) -- (B);
+\draw (G) -- (F);
+\draw (F) -- (E);
+\draw[dashed,->] (A) to[out=-70,in=175] (B);
+\draw[dashed,->] (B.south) to[out=-60,in=-60,looseness=2.6] (C.south east);
+\draw[dashed,->] (E.south) to[out=-50,in=-56,looseness=2.6] (F.south east);
+\draw[dashed,->] (G.south) to[out=-55,in=-32,looseness=2.1] (H.east);
+\end{tikzpicture}

@@ -1,0 +1,73 @@
+\DSPage{284}
+\begin{DSCode}
+        if (nums[mid] < nums[high])
+            high = mid;
+        else
+            low = mid + 1;
+    }
+    return nums[low];
+}
+\end{DSCode}
+【算法分析】\par
+在二分查找的过程中，每一步会忽略一半的区间，因此时间复杂度为 $O(\log_2 n)$；算法不需要额外空间，因此空间复杂度为 $O(1)$。\par
+\DSSection{7.6}{小结}
+查找是数据处理中经常使用的一种操作。本章主要介绍了对查找表的查找，查找表实际上仅仅是一个集合，为了提高查找效率，将查找表组织成不同的数据结构，主要包括3种不同结构的查找表：线性表、树表和散列表。\par
+（1）线性表的查找。基于线性表的查找方法主要包括顺序查找、折半查找和分块查找，3者之间的比较详见表7.5。\par
+\DSTabCaption{7.5}{顺序查找、折半查找和分块查找的比较}
+\begingroup\par\noindent\begin{tikzpicture}[x={\dimexpr\linewidth-.6pt\relax},y=-1.09mm,inner sep=0pt,outer sep=0pt,font=\fontsize{8.7bp}{10.8bp}\selectfont]
+\fill[DSBlue] (0,0) rectangle (1,10);
+\node[font=\fontsize{9.35bp}{11bp}\selectfont\bfseries,text=white] at (0.125,5){比较项目};
+\node[font=\fontsize{9.35bp}{11bp}\selectfont\bfseries,text=white] at (0.625,2.5){查找方法};
+\node[font=\fontsize{9.35bp}{11bp}\selectfont\bfseries,text=white] at (0.375,7.5){顺序查找};
+\node[font=\fontsize{9.35bp}{11bp}\selectfont\bfseries,text=white] at (0.625,7.5){折半查找};
+\node[font=\fontsize{9.35bp}{11bp}\selectfont\bfseries,text=white] at (0.875,7.5){分块查找};
+\draw[white,line width=.24pt] (0.25,0)--(0.25,10);
+\draw[white,line width=.24pt] (0.5,5)--(0.5,10);
+\draw[white,line width=.24pt] (0.75,5)--(0.75,10);
+\draw[white,line width=.24pt] (0.25,5)--(1,5);
+\draw[DSBlue,line width=.24pt] (0.25,10)--(0.25,46);
+\draw[DSBlue,line width=.24pt] (0.5,10)--(0.5,46);
+\draw[DSBlue,line width=.24pt] (0.75,10)--(0.75,46);
+\draw[DSBlue,line width=.24pt] (0,20)--(1,20);
+\draw[DSBlue,line width=.24pt] (0,33)--(1,33);
+\draw[DSBlue,line width=.45pt] (0,46)--(1,46);
+\node[align=left,text width=\dimexpr 0.25\linewidth-2.5mm\relax] at (0.125,15){查找时间复杂度};
+\node[align=left,text width=\dimexpr 0.25\linewidth-2.5mm\relax] at (0.375,15){$O(n)$};
+\node[align=left,text width=\dimexpr 0.25\linewidth-2.5mm\relax] at (0.625,15){$O(\log_2 n)$};
+\node[align=left,text width=\dimexpr 0.25\linewidth-2.5mm\relax] at (0.875,15){与确定所在块的查找方法有关};
+\node[align=left,text width=\dimexpr 0.25\linewidth-2.5mm\relax] at (0.125,26.5){特点};
+\node[align=left,text width=\dimexpr 0.25\linewidth-2.5mm\relax] at (0.375,26.5){算法简单，对表结构无任何要求，但查找效率较低};
+\node[align=left,text width=\dimexpr 0.25\linewidth-2.5mm\relax] at (0.625,26.5){对表结构要求较高，查找效率较高};
+\node[align=left,text width=\dimexpr 0.25\linewidth-2.5mm\relax] at (0.875,26.5){对表结构有一定要求，查找效率介于折半查找和顺序查找之间};
+\node[align=left,text width=\dimexpr 0.25\linewidth-2.5mm\relax] at (0.125,39.5){适用情况};
+\node[align=left,text width=\dimexpr 0.25\linewidth-2.5mm\relax] at (0.375,39.5){任何结构的线性表，不经常进行插入和删除};
+\node[align=left,text width=\dimexpr 0.25\linewidth-2.5mm\relax] at (0.625,39.5){有序的顺序表，不经常进行插入和删除};
+\node[align=left,text width=\dimexpr 0.25\linewidth-2.5mm\relax] at (0.875,39.5){块间有序、块内无序的顺序表，经常进行插入和删除};
+\end{tikzpicture}\par\endgroup
+（2）树表的查找。树表的结构主要包括二叉排序树、平衡二叉树、红黑树、B-树和B+树。\par
+① 二叉排序树的查找过程与折半查找的过程类似，二者之间的比较详见表7.6。\par
+\DSTabCaption{7.6}{折半查找和二叉排序树查找的比较}
+\begingroup\par\noindent\begin{tikzpicture}[x={\dimexpr\linewidth-.6pt\relax},y=-1.09mm,inner sep=0pt,outer sep=0pt,font=\fontsize{8.7bp}{10.8bp}\selectfont]
+\fill[DSBlue] (0,0) rectangle (1,10);
+\node[font=\fontsize{9.35bp}{11bp}\selectfont\bfseries,text=white] at (0.125,5){比较项目};
+\node[font=\fontsize{9.35bp}{11bp}\selectfont\bfseries,text=white] at (0.625,2.5){查找方法};
+\node[font=\fontsize{9.35bp}{11bp}\selectfont\bfseries,text=white] at (0.4375,7.5){折半查找};
+\node[font=\fontsize{9.35bp}{11bp}\selectfont\bfseries,text=white] at (0.8125,7.5){二叉排序树的查找};
+\draw[white,line width=.24pt] (0.25,0)--(0.25,10);
+\draw[white,line width=.24pt] (0.625,5)--(0.625,10);
+\draw[white,line width=.24pt] (0.25,5)--(1,5);
+\draw[DSBlue,line width=.24pt] (0.25,10)--(0.25,38);
+\draw[DSBlue,line width=.24pt] (0.625,10)--(0.625,38);
+\draw[DSBlue,line width=.24pt] (0,16)--(1,16);
+\draw[DSBlue,line width=.24pt] (0,29)--(1,29);
+\draw[DSBlue,line width=.45pt] (0,38)--(1,38);
+\node[align=left,text width=\dimexpr 0.25\linewidth-2.5mm\relax] at (0.125,13){查找时间复杂度};
+\node[align=left,text width=\dimexpr 0.375\linewidth-2.5mm\relax] at (0.4375,13){$O(\log_2 n)$};
+\node[align=left,text width=\dimexpr 0.375\linewidth-2.5mm\relax] at (0.8125,13){$O(\log_2 n)$};
+\node[align=left,text width=\dimexpr 0.25\linewidth-2.5mm\relax] at (0.125,22.5){特点};
+\node[align=left,text width=\dimexpr 0.375\linewidth-2.5mm\relax] at (0.4375,22.5){数据结构采用有序的顺序表，进行插入和删除操作需移动大量元素};
+\node[align=left,text width=\dimexpr 0.375\linewidth-2.5mm\relax] at (0.8125,22.5){数据结构采用树的二叉链表表示，进行插入和删除操作无须移动元素，只需修改指针};
+\node[align=left,text width=\dimexpr 0.25\linewidth-2.5mm\relax] at (0.125,33.5){适用情况};
+\node[align=left,text width=\dimexpr 0.375\linewidth-2.5mm\relax] at (0.4375,33.5){不经常进行插入和删除的静态查找表};
+\node[align=left,text width=\dimexpr 0.375\linewidth-2.5mm\relax] at (0.8125,33.5){经常进行插入和删除的动态查找表};
+\end{tikzpicture}\par\endgroup

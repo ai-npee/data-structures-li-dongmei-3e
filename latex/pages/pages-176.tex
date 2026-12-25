@@ -1,0 +1,24 @@
+\DSPage{176}
+\DSSection{5.10}{LeetCode算法练习题}
+为使本节各算法练习题中的算法描述部分所使用的二叉树存储结构与LeetCode官方一致，将二叉树的二叉链表存储结构定义如下：
+\begin{DSCode}
+//-----二叉树的二叉链表存储结构-----
+typedef struct TreeNode
+{
+   int val;                     //结点指针域
+   struct TreeNode *left, *right;     //左右孩子指针
+}TreeNode, * BiTree;
+\end{DSCode}
+\textbf{【算法练习题5.1】} LeetCode 872 叶子相似的树★
+\par【问题描述】
+\par 给定两棵根结点分别为root1和root2的树，判断两棵树是否叶相似，如果是，则返回true，否则返回false。叶相似是指两棵二叉树的叶值序列相同，叶值序列为一棵二叉树上所有叶子从左向右顺序排列形成的序列。例如，图5.36所示二叉树的叶值序列为$(6,7,4,9,8)$。
+\begin{center}\input{pages/figures/p188-leaves.tex}\DSFigCaption{5.36}{叶值序列为$(6,7,4,9,8)$的二叉树}\end{center}
+【输入输出示例】
+\par 输入：
+\par root1 = [3, 5, 1, 6, 2, 9, 8, NULL, NULL, 7, 4]
+\par root2 = [3, 5, 1, 6, 7, 4, 2, NULL, NULL, NULL, NULL, NULL, NULL, 9, 8]
+\par 根结点分别root1和root2的二叉树如图5.37所示。
+\par 输出：true
+\begin{center}\input{pages/figures/p188-leaf-pair.tex}\DSFigCaption{5.37}{根结点分别为root1和root2的二叉树}\end{center}
+【问题分析】
+\par 本题首先需要判断两棵树是否为空，若为空，则返回true；否则利用先序遍历方法遍历二叉树，分别得到两棵二叉树的叶值序列，然后判断两棵树的叶值序列是否相同。具体而言，在

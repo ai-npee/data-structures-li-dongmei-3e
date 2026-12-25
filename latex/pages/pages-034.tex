@@ -1,0 +1,44 @@
+\DSPage{34}
+\textbf{【算法分析】}
+
+该算法的执行时间与待查找的值e相关，其平均时间复杂度分析类似于算法2.7，也为 \(O(n)\)。
+\DSParaTitle{4．插入}
+假设要在单链表的两个数据元素 \(a\) 和 \(b\) 之间插入一个数据元素 \(x\)，已知p为其单链表存储结构中指向结点 \(a\) 的指针，如图2.11（a）所示。
+\begin{center}\resizebox{.56\linewidth}{!}{\input{pages/figures/p046-insert.tex}}\DSFigCaption{2.11}{在单链表中插入结点时指针变化状况}\end{center}
+为插入数据元素 \(x\)，首先要生成一个数据域为 \(x\) 的结点，然后将之插入单链表中。根据插入操作的逻辑定义，还需要修改结点 \(a\) 中的指针域，令其指向结点 \(x\)，而结点 \(x\) 中的指针域应指向结点 \(b\)，从而实现3个元素 \(a\)、\(b\) 和 \(x\) 之间逻辑关系的变化。插入后的单链表如图2.11（b）所示。假设s为指向结点 \(x\) 的指针，则上述指针修改用语句描述即为：
+\begin{DSCode}
+s->next = p->next;  p->next = s;
+\end{DSCode}
+\DSAlgorithm{2.9}{单链表的插入}
+\textbf{【算法步骤】}\hfill{\scriptsize 单链表的插入}
+
+将值为 \(e\) 的新结点插入表的第 \(i\) 个结点的位置，即插入结点 \(a_{i-1}\) 与 \(a_i\) 之间，具体插入过程如图2.12所示，图中对应的5个步骤说明如下。
+
+① 查找结点 \(a_{i-1}\) 并由指针p指向该结点。
+
+② 生成一个新结点*s。
+
+③ 将新结点*s的数据域置为 \(e\)。
+
+④ 将新结点*s的指针域指向结点 \(a_i\)。
+
+⑤ 将结点*p的指针域指向新结点*s。
+
+\textbf{【算法描述】}
+\begin{DSCode}
+Status ListInsert(LinkList &L,int i,ElemType e)
+{//在带头结点的单链表L中第i个位置插入值为e的新结点
+   p=L;j=0;
+   while(p && (j<i-1))
+      {p=p->next;++j;}                     //查找第i-1个结点，p指向该结点
+   if(!p||j>i-1) return ERROR;             //i > n+1或者i < 1
+   s=new LNode;                            //生成新结点*s
+   s->data=e;                              //将结点*s的数据域置为e
+   s->next=p->next;                        //将结点*s的指针域指向结点aᵢ
+   p->next=s;                              //将结点*p的指针域指向结点*s
+   return OK;
+}
+\end{DSCode}
+\begin{DSNote}
+和顺序表一样，如果表中有 \(n\) 个结点，则插入操作中合法的插入位置有 \(n+1\) 个，即 \(1\leqslant i\leqslant n+1\)。当 \(i=n+1\) 时，新结点则插在链表尾部。
+\end{DSNote}

@@ -1,0 +1,31 @@
+\DSPage{189}
+\DSSubsection{6.4.1}{邻接矩阵}
+\DSParaTitle{1. 邻接矩阵表示法}
+\DSTerm{邻接矩阵}（Adjacency Matrix）是表示顶点之间相邻关系的矩阵。设$G(V,E)$是具有$n$个顶点的图，则$G$的邻接矩阵是具有如下性质的$n$阶方阵：
+\[ A[i][j]=\begin{cases}1&\langle v_i,v_j\rangle\text{或}(v_i,v_j)\in E\\0&\text{其他}\end{cases}\]
+例如，图6.1中所示的$G_1$和$G_2$的邻接矩阵如图6.9所示。
+\begin{center}\small
+$G_{1,\mathrm{arcs}}=\begin{bmatrix}0&1&1&0\\0&0&0&0\\0&0&0&1\\1&0&0&0\end{bmatrix},
+G_{2,\mathrm{arcs}}=\begin{bmatrix}0&1&0&1&0\\1&0&1&0&1\\0&1&0&1&1\\1&0&1&0&0\\0&1&1&0&0\end{bmatrix}$
+\DSFigCaption{6.9}{图的邻接矩阵}\end{center}
+若$G$是网，则邻接矩阵可以定义为：
+\[ A[i][j]=\begin{cases}w_{i,j}&\langle v_i,v_j\rangle\text{或}(v_i,v_j)\in E\\\infty&\text{其他}\end{cases}\]
+其中，$w_{i,j}$表示边上的权值；$\infty$表示计算机允许的、大于所有边上权值的数。例如，图6.10所示为一个有向网和它的邻接矩阵。
+\begin{center}\begin{minipage}{.46\linewidth}\centering\resizebox{.78\linewidth}{!}{\input{pages/figures/p201-network.tex}}\par（a）有向网$N$\end{minipage}
+\hfill\begin{minipage}{.48\linewidth}\centering\small
+$\begin{bmatrix}\infty&5&\infty&7&\infty&\infty\\\infty&\infty&4&\infty&\infty&\infty\\8&\infty&\infty&\infty&\infty&9\\\infty&\infty&5&\infty&\infty&6\\\infty&\infty&\infty&5&\infty&\infty\\3&\infty&\infty&\infty&1&\infty\end{bmatrix}$\par（b）邻接矩阵\end{minipage}
+\DSFigCaption{6.10}{有向网及其邻接矩阵}\end{center}
+用邻接矩阵表示法表示图，除了一个用于存储邻接矩阵的二维数组外，还需要用一个一维数组来存储顶点信息。其形式说明如下：
+\begin{DSCode}
+//-----图的邻接矩阵存储表示-----
+#define MaxInt 32767                 //表示极大值，即∞
+#define MVNum 100                    //最大顶点数
+typedef char VerTexType;             //假设顶点的数据类型为字符型
+typedef int ArcType;                 //假设边的权值类型为整型
+typedef struct
+{
+  VerTexType vexs[MVNum];            //顶点表
+  ArcType arcs[MVNum][MVNum];        //邻接矩阵
+  int vexnum,arcnum;                 //图的当前点数和边数
+}AMGraph;
+\end{DSCode}

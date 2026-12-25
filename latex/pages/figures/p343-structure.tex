@@ -1,0 +1,17 @@
+% Editable back-cover structure diagram. Page coordinate system inherited.
+\tikzset{dscoverline/.style={draw=DSCoverFrame,line width=.34pt},dcword/.style={inner sep=0pt,text=DSCoverWord,font=\small}}
+\fill[DSCoverFrame] (237,675) rectangle (257,874);
+\node[anchor=center,font=\fontsize{7.8}{8.05}\selectfont,align=center,text=white,inner sep=0pt] at (247,774){数\\据\\结\\构\\[-1pt]{\tiny （}\\[-1pt]C\\语\\言\\版\\[-1pt]{\tiny ）}\\[-1pt]{\tiny （}\\[-1pt]第\\3\\版\\[-1pt]{\tiny ）}};
+\draw[dscoverline,fill=white] (293,752) rectangle (312,801);
+\node[dcword,align=center] at (303,777){绪\\论};
+\foreach \aa/\bb in {265/285,320/340,541/561}{
+\draw[draw=DSCoverFrame,line width=.8pt,fill=white] (\aa,773)--({\bb-8},773)--({\bb-8},770)--(\bb,777)--({\bb-8},784)--({\bb-8},781)--(\aa,781)--cycle;}
+\foreach \yy/\tt in {723/线性表,777/栈和队列,830/{串、数组和广义表}}{
+\draw[dscoverline,fill=white] (365,{\yy-10}) rectangle (517,{\yy+10});
+\node[dcword] at (441,\yy) {\tt};
+\draw[dscoverline] (350,\yy)--(365,\yy) (517,\yy)--(533,\yy);}
+\draw[dscoverline] (350,723)--(350,830) (341,777)--(350,777) (533,723)--(533,830) (533,777)--(540,777);
+\foreach \yy/\tt in {723/树和二叉树,759/图,795/查找,830/排序}{
+\draw[dscoverline,fill=white] (584,{\yy-10}) rectangle (701,{\yy+10});
+\node[dcword] at (642.5,\yy){\tt};\draw[dscoverline](568,\yy)--(584,\yy);}
+\draw[dscoverline](561,777)--(568,777) (568,723)--(568,830);

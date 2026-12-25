@@ -1,0 +1,42 @@
+\DSPage{229}
+\DSTabCaption{6.10}{最短路径的求解}
+\begin{center}\arrayrulecolor{DSBlue}\setlength{\arrayrulewidth}{.25pt}\setlength{\tabcolsep}{0pt}\begin{tabular}{w{c}{.141\linewidth}|w{c}{.141\linewidth}|w{c}{.141\linewidth}|w{c}{.141\linewidth}|w{c}{.141\linewidth}|w{c}{.141\linewidth}|w{c}{.141\linewidth}}\hline
+\rowcolor{DSBlue}\DSTHead{终点}&\DSTHead{$i=1$}&\DSTHead{$i=2$}&\DSTHead{$i=3$}&\DSTHead{$i=4$}&\DSTHead{$i=5$}&\DSTHead{$i=6$}\\\hline
+$b$&\shortstack{15\\$(a,b)$}&&&&&\\\hline
+$c$&\shortstack{\underline{\textbf{2}}\\$\underline{\boldsymbol{(a,c)}}$}&&&&&\\\hline
+$d$&\shortstack{12\\$(a,d)$}&&&&&\\\hline
+$e$&$\infty$&&&&&\\\hline
+$f$&$\infty$&&&&&\\\hline
+$g$&$\infty$&&&&&\\\hline
+\shortstack{$S$\\终点集}&$\{a,c\}$&&&&&\\\hline
+\end{tabular}\end{center}
+
+（5）已知如图6.38所示的 AOE-网：
+
+\begin{center}\input{pages/figures/p241-aoe.tex}\end{center}
+\DSFigCaption{6.38}{AOE-网}
+
+① 求这个工程最早可能在什么时间结束；
+
+② 求每个活动的最早开始时间和最迟开始时间；
+
+③ 确定哪些活动是关键活动。
+
+\DSParaTitle{3．算法设计题}
+（1）分别以邻接矩阵和邻接表作为存储结构，实现以下图的基本操作：
+
+① 增加一个新顶点 $v$，函数为 $\mathrm{InsertVex}(G,v)$；
+
+② 删除顶点 $v$ 及其相关的边，函数为 $\mathrm{DeleteVex}(G,v)$；
+
+③ 增加一条边 $\langle v,w\rangle$，函数为 $\mathrm{InsertArc}(G,v,w)$；
+
+④ 删除一条边 $\langle v,w\rangle$，函数为 $\mathrm{DeleteArc}(G,v,w)$。
+
+（2）一个连通图采用邻接表作为存储结构，设计一个算法，实现从顶点 $v$ 出发的深度优先遍历的非递归过程。
+
+（3）设计一个算法，求图 $G$ 中距离顶点 $v$ 的最短路径长度最大的一个顶点，设 $v$ 可达其余各个顶点。
+
+（4）试基于图的深度优先搜索策略设计一算法，判别以邻接表方式存储的有向图中是否存在由顶点 $v_i$ 到顶点 $v_j$ 的路径（$i\ne j$）。
+
+（5）采用邻接表存储结构，设计一个算法，判别无向图中任意给定的两个顶点之间是否存在一条长度为 $k$ 的简单路径。

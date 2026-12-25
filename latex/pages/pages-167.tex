@@ -1,0 +1,35 @@
+\DSPage{167}
+● 从叶子结点向上回溯至根结点，求得字符i的编码，当f没有到达根结点时，循环执行以下操作：
+\par ➢ 回溯一次start向前指一个位置，即\texttt{--start}；
+\par ➢ 若结点c是f的左孩子，则生成代码0，否则生成代码1，生成的代码0或1保存在cd[start]中；
+\par ➢ 继续向上回溯，改变c和f的值。
+\par ● 根据数组cd的字符串长度为第i个字符编码分配空间HC[i]，然后将数组cd中的编码复制到HC[i]中。
+\par ③ 释放临时空间cd。
+\par{\footnotesize 根据哈夫曼树求哈夫曼编码}
+\par【算法描述】
+\begin{DSCode}
+void CreateHuffmanCode(HuffmanTree HT,HuffmanCode &HC,int n)
+{//从叶子到根逆向求每个字符的哈夫曼编码，存储在编码表HC中
+  HC=new char*[n+1];          //分配存储n个字符编码的编码表空间
+  cd=new char[n];             //分配临时存放每个字符编码的动态数组空间
+  cd[n-1]='\0';               //编码结束符
+  for(i=1;i<=n;++i)           //逐个字符求哈夫曼编码
+  {
+    start=n-1;                //start开始时指向最后，即编码结束符位置
+    c=i;f=HT[i].parent;       //f指向结点c的双亲结点
+    while(f!=0)               //从叶子结点开始向上回溯，直到根结点
+    {
+      --start;                //回溯一次start向前指一个位置
+      if(HT[f].lchild==c) cd[start]='0'; //结点c是f的左孩子，则生成代码0
+      else cd[start]='1';     //结点c是f的右孩子，则生成代码1
+      c=f;f=HT[f].parent;     //继续向上回溯
+    }                         //求出第i个字符的编码
+    HC[i]=new char[n-start];  //为第i个字符编码分配空间
+    strcpy(HC[i],&cd[start]); //将求得的编码从临时空间cd复制到HC的当前行中
+    }                         //for
+    delete cd;                //释放临时空间
+  }
+\end{DSCode}
+\DSExample{5.3}{已知某系统在通信联络中只可能出现8种字符，其概率分别为0.05、0.29、0.07、0.08、0.14、0.23、0.03、0.11，试设计哈夫曼编码。}
+根据其出现的概率可设8个字符的权值为：$w=(5,29,7,8,14,23,3,11)$，其对应的哈夫曼树如图5.28所示。将树的左分支标记为0，右分支标记为1，便得到其哈夫曼编码表如图5.29所示。
+\begin{center}\input{pages/figures/p179-code-table.tex}\DSFigCaption{5.29}{哈夫曼编码表}\end{center}

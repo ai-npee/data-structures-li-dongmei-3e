@@ -1,0 +1,40 @@
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,c/.style={draw,circle,minimum size=4.5mm,inner sep=0pt}]
+\begin{scope}[shift={(0,0)}]
+\node at (0,-.25){$\varnothing$};
+\node at (0,-1.24) {（a）空树};\end{scope}
+\begin{scope}[shift={(2.15,0)}]
+\node[c](v45) at (0,0) {45};
+\node at (0,-1.24) {（b）插入45};\end{scope}
+\begin{scope}[shift={(4.32,0)}]
+\node[c](v45) at (0,0) {45};
+\node[c](v24) at (-0.62,-0.62) {24};
+\draw(v45)--(v24);
+\node at (0,-1.24) {（c）插入24};\end{scope}
+\begin{scope}[shift={(6.65,0)}]
+\node[c](v45) at (0,0) {45};
+\node[c](v24) at (-0.62,-0.62) {24};
+\node[c](v53) at (0.62,-0.62) {53};
+\draw(v45)--(v24);
+\draw(v45)--(v53);
+\node at (0,-1.24) {（d）插入53};\end{scope}
+\begin{scope}[shift={(2.25,-2.28)}]
+\node[c](v45) at (0,0) {45};
+\node[c](v24) at (-0.62,-0.62) {24};
+\node[c](v53) at (0.62,-0.62) {53};
+\node[c](v12) at (-1.24,-1.24) {12};
+\draw(v45)--(v24);
+\draw(v45)--(v53);
+\draw(v24)--(v12);
+\node at (0,-1.78) {（e）插入12};\end{scope}
+\begin{scope}[shift={(6,-2.28)}]
+\node[c](v45) at (0,0) {45};
+\node[c](v24) at (-0.62,-0.62) {24};
+\node[c](v53) at (0.62,-0.62) {53};
+\node[c](v12) at (-1.24,-1.24) {12};
+\node[c](v90) at (1.24,-1.24) {90};
+\draw(v45)--(v24);
+\draw(v45)--(v53);
+\draw(v24)--(v12);
+\draw(v53)--(v90);
+\node at (0,-1.78) {（f）插入90};\end{scope}
+\end{tikzpicture}\end{center}

@@ -1,0 +1,47 @@
+\DSPage{10}
+\begin{DSCode}
+} ADT Complex
+\end{DSCode}
+在后文中，每定义一个新的数据结构，都先用这种定义方式给出其抽象数据类型的定义，对于数据结构的表示方法，则根据不同的存储结构相应给出，同时用类C语言给出主要操作的实现方法。下面为了让读者对抽象数据类型有一个完整、正确的理解，给出复数的存储表示和相应操作的具体实现过程。
+
+（2）表示部分：
+\begin{DSCode}
+typedef struct                //复数类型
+{
+   float Realpart;            //实部
+   float Imagepart;           //虚部
+}Complex;
+\end{DSCode}
+（3）实现部分：
+\begin{DSCode}
+void Create(&Complex C, float x, float y)
+{//构造一个复数
+  C.Realpart=x;
+  C.Imagepart=y;
+}
+float GetReal(Complex C)
+{//取复数C=x+yi的实部
+  return C.Realpart;
+}
+float GetImag(Complex C)
+{//取复数C=x+yi的虚部
+  return C.Imagepart;
+}
+Complex Add(Complex C1, Complex C2)
+{ //求两个复数C1和C2的和sum
+   Complex sum;
+   sum.Realpart=C1.Realpart+C2.Realpart;
+   sum.Imagepart=C1.Imagepart+C2.Imagepart;
+   return sum;
+}
+Complex Sub(Complex C1, Complex C2)
+{ //求两个复数C1和C2的差difference
+   Complex difference;
+   difference.Realpart=C1.Realpart-C2.Realpart;
+   difference.Imagepart=C1.Imagepart-C2.Imagepart;
+   return difference;
+}
+\end{DSCode}
+这样定义之后，就可以在主程序中通过调用Create函数构造一个复数，调用Add或Sub函数实现复数的加法或减法运算，从而使用户可以像使用整数类型那样使用复数类型了。通过上述实例，读者可以对抽象数据类型的概念有更加深刻的理解。
+\DSSection{1.4}{算法和算法分析}
+数据结构与算法之间存在着本质联系。在研究某一类型的数据结构时，总要涉及其上施加的运算。只有通过对所定义运算的研究，才能真正理解数据结构的定义和作用。而在研究具体的运算时，又需要联系到该算法处理的对象和输出结果所对应的数据。也就是说，在“数据结%

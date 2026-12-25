@@ -1,0 +1,50 @@
+\DSPage{310}
+\begin{DSCode}
+    else T[k++]=R[j++];
+  }                            //while
+  while(i<=mid) T[k++]=R[i++]; //将剩余的R[i..mid]复制到T中
+  while(j<=high) T[k++]=R[j++];//将剩余的R[j..high]复制到T中
+}
+\end{DSCode}
+假设每个子序列的长度为$h$，则一趟归并排序需调用$\lceil n/2h\rceil$次算法merge进行两两归并，得到前后相邻、长度为$2h$的有序段，整个归并排序需进行$\lceil\log_2 n\rceil$趟。
+
+与快速排序类似，2-路归并排序也可以利用划分为子序列的方法递归实现。首先把整个待排序序列划分为两个长度大致相等的子序列，对这两个子序列分别递归地进行排序，然后把它们归并。
+\DSAlgorithm{8.11}{归并排序}
+【算法步骤】
+
+2-路归并排序将R[low..high]中的记录归并排序后放入T[low..high]中。当序列长度等于1时，递归结束，否则：
+
+① 将当前序列一分为二，求出分裂点$\mathrm{mid}=\lfloor(\mathrm{low}+\mathrm{high})/2\rfloor$；
+
+② 对子序列R[low..mid]递归进行归并排序，结果放入S[low..mid]中；
+
+③ 递归，进行归并排序，结果放入S[mid+1..high]中；
+
+④ 调用算法Merge，将有序的两个子序列S[low..mid]和S[mid+1..high]归并为一个有序的序列T[low..high]。
+
+【算法描述】\hfill{\small 归并排序}
+\begin{DSCode}
+void MSort(RedType R[],RedType T[],int low,int high)
+{//R[low..high]归并排序后放入T[low..high]中
+  if(low==high) T[low]=R[low];
+  else
+  {
+    mid=(low+high)/2;           //将当前序列一分为二，求出分裂点mid
+    S=new RedType[MAXSIZE];
+    MSort(R,S,low,mid);         //对子序列R[low..mid]递归进行归并排序，结果放入S[low..mid]
+    MSort(R,S,mid+1,high);
+    //对子序列R[mid+1..high]递归进行归并排序，结果放入S[mid+1..high]
+    Merge(S,T,low,mid,high);    //将S[low..mid]和S[mid+1..high]归并到T[low..high]
+  }                             //else
+}
+
+void MergeSort(SqList &L)
+{//对顺序表L进行归并排序
+  MSort(L.r,L.r,1,L.length);
+}
+\end{DSCode}
+【算法分析】
+\DSParaTitle{（1）时间复杂度}
+当有$n$个记录时，需进行$\lceil\log_2 n\rceil$趟归并排序，每一趟归并的关键字比较次数不超过$n$，元素移动次数都是$n$，因此，归并排序的时间复杂度为$O(n\log_2n)$。
+\DSParaTitle{（2）空间复杂度}
+用顺序表实现归并排序时，需要和待排序记录个数相等的辅助存储空间，所以空间复杂度为$O(n)$。

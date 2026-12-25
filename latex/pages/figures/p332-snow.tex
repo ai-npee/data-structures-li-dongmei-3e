@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=.8cm,y=.8cm,font=\scriptsize,>=stealth]
+\draw (-1.55,0)--(5,0); \draw (0,-.58)--(0,2.10) (5,-.58)--(5,2.10); \draw[dashed] (0,1.28)--(5,1.28);
+\filldraw[fill=black!12] (0,0)--(0,1.28) \foreach \i in {1,...,50}{--({\i/10},{1.28*(1-\i/50)+.02*mod(\i,2)})} --cycle;
+\foreach \i in {.55,1.1,...,4.6}\draw[->] (\i,1.95)--(\i,1.30);
+\draw[<->](0,-.45)--(5,-.45) node[midway,above]{环行路总长$l$}; \node at (3.88,1.02){将落下的雪};\node at (1.1,.35){路上的积雪};
+\draw (-1.2,.33)--(-1.2,.93)--(-.80,.93)--(-.80,.65)--(-.45,.65)--(-.29,.33)--cycle; \draw(-.95,.16)circle(.15) (-.50,.16)circle(.15); \draw(-.29,.72) to[bend right=34] (0,0);
+\node[align=center] at (-.83,1.48){扫雪机前\\置的高度=$h$};\end{tikzpicture}

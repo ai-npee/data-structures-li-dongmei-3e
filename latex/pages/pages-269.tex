@@ -1,0 +1,32 @@
+\DSPage{269}
+\begingroup\fontsize{9.55bp}{14.4bp}\selectfont
+% PDF physical 281; printed 269. Last sentence continues.
+\noindent 无直接关系，其查找时间与表的长度有关，特别是当结点个数很多时，查找时要大量地与无效结点的关键字进行比较，致使查找速度很慢。如果能在元素的存储位置和其关键字之间建立某种直接关系，那么在进行查找时，就无须作比较或只需作很少的比较，按照这种关系直接由关键字找到相应的记录。这就是\DSTerm{散列查找法}（Hash Search）的思想，它通过对元素的关键字值进行某种运算，直接求出元素的地址，即使用关键字到地址的直接转换方法，而不需要反复比较。因此，\DSTerm{散列查找法}又叫\DSTerm{杂凑法}或\DSTerm{散列法}。\par
+下面给出散列法中常用的几个术语。\par
+（1）\DSTerm{散列函数和散列地址}：在记录的存储位置 $p$ 和其关键字 $key$ 之间建立一个确定的对应关系 $H$，使 $p=H(key)$，称这个对应关系 $H$ 为散列函数，$p$ 为散列地址。\par
+（2）\DSTerm{散列表}：一个有限连续的地址空间，用以存储按散列函数计算得到相应散列地址的数据记录。通常散列表的存储空间是一个一维数组，散列地址是数组的下标。\par
+（3）\DSTerm{冲突}和\DSTerm{同义词}：对不同的关键字可能得到同一散列地址，即 $key_1\ne key_2$，而 $H(key_1)=H(key_2)$，这种现象称为冲突。具有相同函数值的关键字对该散列函数来说称作同义词，$key_1$ 与 $key_2$ 互为同义词。\par
+例如，对C语言某些关键字集合建立一个散列表，关键字集合为：\par
+\[
+ S_1=\{\text{main, int, float, while, return, break, switch, case, do}\}
+\]
+设定一个长度为26的散列表应该足够，散列表可定义为：\par
+\centerline{char HT[26][8];}
+假设散列函数的值取为关键字 $key$ 中第一个字母在字母表 $\{\mathrm{a},\mathrm{b},\cdots,\mathrm{z}\}$ 中的序号（序号范围为 $0\sim25$），即：\[
+H(key)=key[0]-\text{'a'}
+\]
+其中，设 key 的类型是长度为8的字符数组，根据此散列函数构造的散列表如表7.1所示。\par
+\DSTabCaption{7.1}{关键字集合 S1 对应的散列表}
+{\centering\arrayrulecolor{DSBlue}\setlength{\arrayrulewidth}{.23pt}\resizebox{\linewidth}{!}{\begin{tabular}{*{16}{c|}c}\hline
+0&1&2&3&4&5&$\cdots$&8&$\cdots$&12&$\cdots$&17&18&$\cdots$&22&$\cdots$&25\\\hline
+&break&case&do&&float&&int&&main&&return&switch&&while&&\\\hline
+\end{tabular}}\par}
+假设关键字集合扩充为：\[
+ S_2=S_1+\{\text{short, default, double, static, for, struct}\}
+\]
+如果散列函数不变，新加入的7个关键字经过计算得到：$H(\text{short})=H(\text{static})=H(\text{struct})=18$，$H(\text{default})=H(\text{double})=3$，$H(\text{for})=5$，而18、3和5这几个位置均已存放相应的关键字，这就发生了冲突，其中，switch、short、static 和 struct 称为同义词；do、default 和 double 称为同义词；float 和 for 称为同义词。\par
+集合 $S_2$ 中的关键字仅有15个，仔细分析这15个关键字的特性，应该不难构造一个散列函数以避免冲突。但在实际应用中，理想化的、不产生冲突的散列函数极少存在，这是因为通常散列表中关键字的取值集合远远大于表空间的地址集。例如，高级语言的编译程序要对源程序中的标识符建立一张符号表进行管理，多数都采取散列表。在设定散列函数时，考虑的查找关键字集合应包含所有可能产生的关键字，不同的源程序中使用的标识符一般也不相同，如果此语言规定标识符为长度不超过8的、字母开头的由字母和数字组成的串，字母区分大小写，则标识符取值集合的大小为：\[
+ C_{52}^{1}\times C_{62}^{7}\times 7!=1.09\times10^{12}
+\]
+而一个源程序中出现的标识符是有限的，所以编译程序将散列表的长度设为1000足矣。于是，要将多达 $10^{12}$ 个可能的标识符映射到有限的地址上，难免产生冲突。通常，散列函数是一
+\par\endgroup

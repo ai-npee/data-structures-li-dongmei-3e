@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=.8cm,y=.8cm,font=\scriptsize,v/.style={draw,circle,minimum size=7mm,inner sep=.4pt}]
+\foreach \id/\x/\y/\lab in {P/0/2/{\lfloor i/2\rfloor},A/-1.1/1/i,B/1.1/1/{i+1},C/-1.8/-.35/2i,D/-.6/-.35/{2i+1},E/.6/-.35/{2i+2},F/1.8/-.35/{2i+3}}{\node[v](\id)at(\x,\y){$\lab$};}
+\foreach \p/\q in {P/A,P/B,A/C,A/D,B/E,B/F}\draw(\p)--(\q);
+\node at(-1.8,-1.1){LCHILD $(i)$};\node at(-.6,-1.55){RCHILD $(i)$};\node at(1,-1.1){LCHILD $(i+1)$};\node at(1.55,-1.55){RCHILD $(i+1)$};
+\node at(0,-2.1){（a）结点 $i$ 和 $i+1$ 在同一层上};
+\begin{scope}[xshift=6cm]\node[v](U) at(-.8,1.45){};\node at(.45,1.45){$\cdots$};\node[v] at(1.7,1.45){$i$};
+\node[v](V)at(-1.45,.25){$i+1$};\draw(U)--(V);\node at(-.25,.25){$\cdots$};\node[v]at(1.05,.25){$2i$};\node[v]at(2.4,.25){$2i+1$};
+\node[v](W)at(-2.1,-1.1){$2i+2$};\node[v](X)at(-.8,-1.1){$2i+3$};\draw(W)--(V)--(X);
+\node at(0,-2.1){（b）结点 $i$ 和 $i+1$ 不在同一层上};\end{scope}
+\end{tikzpicture}

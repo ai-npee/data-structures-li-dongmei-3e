@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=6.3mm,y=4.9mm,font=\scriptsize]
+\foreach \j/\captiontext in {0/{（a）插入前},1/{（b）线性探测法},2/{（c）二次探测法},3/{（d）伪随机探测法}}{
+\begin{scope}[shift={(0,-2.15*\j)}]
+\draw (0,0) rectangle (11,1);\foreach \i in {1,...,10}{\draw (\i,0)--(\i,1);}
+\foreach \i/\key in {5/60,6/17,7/29}{\node at (\i+.5,.5){\key};}
+\ifcase\j \foreach \i in {0,...,10}{\node at (\i+.5,1.34){\i};}\or\node at (8.5,.5){38};\or\node at (4.5,.5){38};\or\node at (3.5,.5){38};\fi
+\node at (5.5,-.67){\captiontext};
+\end{scope}}\end{tikzpicture}

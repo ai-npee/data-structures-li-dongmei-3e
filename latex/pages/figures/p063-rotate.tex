@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=.82cm,y=.8cm,>=Latex,font=\small]
+\foreach \list/\y/\lbl in {{1,2,3,4,5}/2/{},{5,1,2,3,4}/1/{旋转1次},{4,5,1,2,3}/0/{旋转2次}}{
+\node[anchor=east]at(-.17,\y){\lbl};
+\foreach \v[count=\i from 0] in \list{\node[draw,circle,minimum size=.42cm,inner sep=0pt]at(\i,\y){\v};\ifnum\i<4\draw[->](\i+.26,\y)--(\i+.72,\y);\fi}}
+\end{tikzpicture}

@@ -1,0 +1,53 @@
+\DSPage{202}
+\begingroup\fontsize{9.68bp}{14.5bp}\selectfont
+\begin{DSCode}
+  VerTexType  adjvex;       //最小边在U中的那个顶点
+  ArcType     lowcost;      //最小边上的权值
+}closedge[MVNum];
+\end{DSCode}
+\DSAlgorithm{6.8}{普里姆算法}
+【算法步骤】
+
+① 首先将初始顶点 $u$ 加入 $U$ 中，对其余的每一个顶点 $v_j$，将 $\mathrm{closedge}[j]$ 均初始化为到 $u$ 的边信息。
+
+② 循环 $n-1$ 次，做如下处理：
+
+$\bullet$\quad 从各组边 closedge 中选出最小边 $\mathrm{closedge}[k]$，输出此边；
+
+$\bullet$\quad 将 $k$ 加入 $U$ 中；
+
+$\bullet$\quad 更新剩余的每组最小边信息 $\mathrm{closedge}[j]$，对于 $V-U$ 中的边，新增加了一条从 $k$ 到 $j$ 的边，如果新边的权值比 $\mathrm{closedge}[j].\mathrm{lowcost}$ 小，则将 $\mathrm{closedge}[j].\mathrm{lowcost}$ 更新为新边的权值。
+
+% Original sidebar caption: 普里姆算法；配套资源二维码按约定省略。
+【算法描述】
+\begin{DSCode}
+void MiniSpanTree_Prim(AMGraph G,VerTexType u)
+{//无向网G以邻接矩阵形式存储，从顶点u出发构造G的最小生成树，输出树的各条边
+  k=LocateVex(G,u);                //k为顶点u的下标
+  for(j=0;j<G.vexnum;++j)          //对V-U的每一个顶点初始化closedge[j]
+    if(j!=k) closedge[j]={u,G.arcs[k][j]};   //{adjvex, lowcost}
+  closedge[k].lowcost=0;           //初始，U={u}
+  for(i=1;i<G.vexnum;++i)
+  {//选择其余n-1个顶点，生成n-1条边（n=G.vexnum）
+    k=Min(closedge);
+    //求出T的下一个结点：第k个顶点，closedge[k]中存有当前最小边
+    u0=closedge[k].adjvex;         //u0为最小边的一个顶点，u0∈U
+    v0=G.vexs[k];                  //v0为最小边的另一个顶点，v0∈V-U
+    cout<<u0<<v0;                  //输出当前的最小边(u0, v0)
+    closedge[k].lowcost=0;         //第k个顶点并入U集
+    for(j=0;j<G.vexnum;++j)
+      if(G.arcs[k][j]<closedge[j].lowcost)   //新顶点并入U后重新选择最小边
+        closedge[j]={G.vexs[k],G.arcs[k][j]};
+  }                                //for
+}
+\end{DSCode}
+【算法分析】
+
+分析算法6.8，假设网中有 $n$ 个顶点，则第一个进行初始化的循环语句的频度为 $n$，第二个循环语句的频度为 $n-1$。其中第二个有两个内循环：其一是在 $\mathrm{closedge}[v].\mathrm{lowcost}$ 中求最小值，其频度为 $n-1$；其二是重新选择具有最小权值的边，其频度为 $n$。由此，普里姆算法的时间复杂度为 $O(n^2)$，与网中的边数无关，因此适用于求稠密网的最小生成树。
+
+\DSExample{6.1}{利用算法6.8，对图6.19（a）所示的连通网 $G_5$ 从顶点 $v_1$ 开始构造最小生成树，给出算法中各参量的变化。}
+
+各参量的变化如表6.1所示。
+
+\DSTabCaption{6.1}{图6.19构造最小生成树过程中辅助数组中各参量的变化}
+\input{pages/figures/p214-table.tex}\par\endgroup

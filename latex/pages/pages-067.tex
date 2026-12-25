@@ -1,0 +1,59 @@
+\DSPage{67}
+% Physical 079; printed 67. Continuation of the steps of algorithm 3.1 from p078.
+\begin{enumerate}[nosep]\setcounter{enumi}{1}\renewcommand{\labelenumi}{\ding{\numexpr171+\value{enumi}\relax}}
+\item 栈顶指针 top 初始为 base，表示栈为空。
+\item stacksize 置为栈的最大容量 MAXSIZE。
+\end{enumerate}
+\noindent【算法描述】
+\begin{DSCode}
+Status InitStack(SqStack &S)
+{//构造一个空栈S
+   S.base=new SElemType[MAXSIZE];    //为顺序栈动态分配一个最大容量为MAXSIZE的数组空间
+   if(!S.base) exit(OVERFLOW);       //存储分配失败
+   S.top=S.base;                     //top初始为base，空栈
+   S.stacksize=MAXSIZE;              //stacksize置为栈的最大容量MAXSIZE
+   return OK;
+}
+\end{DSCode}
+\DSParaTitle{2．入栈}
+入栈操作是指在栈顶插入新的元素。
+\DSAlgorithm{3.2}{顺序栈的入栈}
+\par【算法步骤】\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont 顺序栈的入栈}
+\begin{enumerate}[nosep]\renewcommand{\labelenumi}{\ding{\numexpr171+\value{enumi}\relax}}
+\item 判断栈是否满，若满则返回 ERROR。
+\item 将新元素压入栈顶，栈顶指针加 1。
+\end{enumerate}
+\noindent【算法描述】
+\begin{DSCode}
+Status Push(SqStack &S,SElemType e)
+{//插入元素e为新的栈顶元素
+   if(S.top-S.base==S.stacksize) return ERROR;   //栈满
+   *S.top++=e;                                  //将元素e压入栈顶，栈顶指针加1
+   return OK;
+}
+\end{DSCode}
+\DSParaTitle{3．出栈}
+出栈操作是指将栈顶元素删除。
+\DSAlgorithm{3.3}{顺序栈的出栈}
+\par【算法步骤】\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont 顺序栈的出栈}
+\begin{enumerate}[nosep]\renewcommand{\labelenumi}{\ding{\numexpr171+\value{enumi}\relax}}
+\item 判断栈是否空，若空则返回 ERROR。
+\item 栈顶指针减 1，栈顶元素出栈。
+\end{enumerate}
+\noindent【算法描述】
+\begin{DSCode}
+Status Pop(SqStack &S,SElemType &e)
+{ 删除S的栈顶元素，用e返回其值
+   if(S.top==S.base) return ERROR;   //栈空
+   e=*--S.top;                       //栈顶指针减1，将栈顶元素赋给e
+   return OK;
+}
+\end{DSCode}
+\DSParaTitle{4．取栈顶元素}
+当栈非空时，此操作返回当前栈顶元素的值，栈顶指针保持不变。
+\DSAlgorithm{3.4}{取顺序栈的栈顶元素}
+\par【算法描述】
+\begin{DSCode}
+SElemType GetTop(SqStack S)
+\end{DSCode}
+% Same algorithm continues in p080.tex.

@@ -1,0 +1,24 @@
+\DSPage{50}
+\begin{center}\resizebox{.68\linewidth}{!}{\input{pages/figures/p062-dedup.tex}}\DSFigCaption{2.24}{LeetCode 26具体实现步骤}\end{center}
+【算法步骤】\par
+① 判断数组长度是否为0，如果是则返回0。\par
+② 定义 fast 和 slow 指针，初始时二者均指向数组下标为1的位置。\par
+③ fast 从1到 \(\mathrm{numsSize}-1\) 依次遍历数组，循环执行以下操作：如果 nums[fast] \(\ne\) nums[fast - 1]，则将 nums[fast] 的值复制到 nums[slow]，然后将 slow 的值加1。\par
+④ 返回数组的新长度 slow。\par
+【算法描述】
+\begin{DSCode}
+int removeDuplicates(int* nums, int numsSize)
+{//删除升序数组nums中的重复元素
+    if(numsSize==0)                     //数组长度为0
+       return 0;
+    int fast=1, slow=1;                 //初始化快、慢两个指针
+    while(fast<numsSize)                //fast依次遍历从1到numsSize-1的每个位置
+    {
+       if(nums[fast]!=nums[fast-1])     //fast找到非重复元素的位置
+       {
+          nums[slow]=nums[fast];        //将nums[fast]的值复制到nums[slow]
+          ++slow;                       //slow的值加1
+       }
+       ++fast;
+    }
+\end{DSCode}

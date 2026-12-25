@@ -1,0 +1,13 @@
+% Fig. 1.7: traced original illustrative paths and printed labels rather than rescaling inconsistent schematic.
+\begin{tikzpicture}[x=.018cm,y=.018cm,line cap=round,font=\scriptsize]
+\draw(0,0)--(0,278)node[left]{\(T(n)\)};
+\draw(0,0)--(332,0)node[below left]{\(n\)};
+\foreach\yy/\val in{0/0,66/1000,137/2000,208/3000}{\draw(0,\yy)--(7,\yy);\node[left]at(0,\yy){\val};}
+\foreach\xx/\val in{62/5,122/10,176/15,246/20}{\node[below]at(\xx,0){\val};}
+\draw[dashed](0,137)--(246,137)--(246,0);\draw[dashed](122,0)--(122,70)(176,0)--(176,103);
+\draw[thick](0,0)--(334,185)node[below]{\(100n\)};
+\draw[thick](14,0)..controls(50,43)and(120,55)..(175,59)..controls(231,64)and(291,65)..(354,65)node[below left]{\(2000\log_2 n\)};
+\draw[thick](14,0)..controls(126,-2)and(240,123)..(314,217)node[right]{\(5n^2\)};
+\draw[thick](16,0)..controls(106,-2)and(186,50)..(239,259)node[right]{\(\dfrac{n^3}{2}\)};
+\draw[thick](15,0)..controls(96,-1)and(135,0)..(147,275)node[right]{\(2^n\)};
+\end{tikzpicture}

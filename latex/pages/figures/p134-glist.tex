@@ -1,0 +1,7 @@
+\begin{center}\begin{tikzpicture}[x=4.88mm,y=5mm,font=\scriptsize,circ/.style={circle,draw,inner sep=1.8pt}]
+\node[circ,label=above:$D$](d) at (0,0){};
+\foreach \l/\x in {A/-2,B/0,C/2}{\node[circ,label=above:$\l$](\l) at (\x,-1.5){};\draw(d)--(\l);}
+\node[draw](e) at (0,-2.8){$e$};\draw(B)--(e);\node[draw](a) at (1.6,-2.8){$a$};\draw(C)--(a);
+\node[circ](c2) at (3,-2.8){};\draw(C)--(c2);
+\foreach \l/\x in {b/1.5,c/3,d/4.5}{\node[draw](n\l) at (\x,-4.2){$\l$};\draw(c2)--(n\l);}
+\end{tikzpicture}\DSFigCaption{4.18}{广义表}\end{center}

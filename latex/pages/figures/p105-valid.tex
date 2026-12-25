@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=5.1mm,y=5.1mm,>=latex,font=\tiny]
+\foreach \r/\c/\k/\sct/\dsc in {0/0/0/{（a）初始状态}/{空栈},0/1/2/{（b）遇到“(”，对应下标入栈}/{3和5依次入栈},1/0/0/{（c）遇到“)”且栈为空，弹出栈顶元素}/{3出栈},1/1/0/{（d）遇到“)”且栈为空，将其在原字符串中标记为$-1$}/{空栈}}{
+\begin{scope}[xshift=\c*69mm,yshift=-\r*43mm]
+\node[left] at (.04,3.58){s:};\node[left] at (.04,2.86){下标:};
+\foreach \v [count=\i from 0] in {l,e,e,(,t,(,c,),o,),d,e,)}{
+\ifnum\r=1 \ifnum\c=0 \ifnum\i=9 \else \ifnum\i>9 \node at (.48+.46*\i-.46,3.58){\v};\else \node at (.48+.46*\i,3.58){\v};\fi\fi
+\else\node at (.48+.46*\i,3.58){\v};\fi\else \node at (.48+.46*\i,3.58){\v};\fi
+\node at (.48+.46*\i,2.86){\i};}
+\draw (.41,-1.35) rectangle (1.41,1.94);\foreach \i in {1,...,5}{\draw (.41,-1.35+.548*\i)--++(1,0);}
+\draw[gray,->] (-.48,-1.08+.548*\k)--(.36,-1.08+.548*\k) node[pos=.38,above]{top};\node at (.90,-1.78){栈};
+\ifnum\r=0\ifnum\c=1
+\node at (.91,-1.08){3};\node at (.91,-.53){5};\draw[gray,->] (2.78,1.96)--(2.78,2.56);\fi
+\else\ifnum\c=0 \draw[gray,->] (4.62,1.96)--(4.62,2.56);
+\else\draw (5.9,3.58)--(6.17,3.58);\node[right] at (6.21,3.58){-1};\fi\fi
+\node[right] at (1.74,.33){\dsc};\node at (3.12,-2.48){\sct};
+\end{scope}}
+\node at (9.55,-11.71){l\quad e\quad e\quad (\quad t\quad (\quad c\quad )\quad o\quad )\quad d\quad e};
+\node at (9.55,-12.62){（e）返回有效括号字符串news};
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+\begin{center}\begin{tikzpicture}[font=\scriptsize,baseline=(current bounding box.center),c/.style={circle,draw,inner sep=1pt,minimum size=5mm},b/.style={rectangle,draw,fill=black!18,inner sep=0pt,minimum width=4.3mm,minimum height=2.8mm}]
+\node[c,fill=black!18] (n0) at (0.3975,0) {父};
+\node[c,fill=black!18] (n1) at (0,-0.8) {删};
+\node[c,fill=white] (n2) at (0.795,-0.8) {兄};
+\node[c,fill=black!18] (n3) at (0.53,-1.6) {左侄};
+\node[c,fill=black!18] (n4) at (1.06,-1.6) {右侄};
+\draw[semithick] (n0)--(n1);
+\draw[thin] (n0)--(n2);
+\draw[semithick] (n2)--(n3);
+\draw[semithick] (n2)--(n4);\end{tikzpicture}\quad \qquad\qquad\quad \begin{tikzpicture}[font=\scriptsize,baseline=(current bounding box.center),c/.style={circle,draw,inner sep=1pt,minimum size=5mm},b/.style={rectangle,draw,fill=black!18,inner sep=0pt,minimum width=4.3mm,minimum height=2.8mm}]
+\node[c,fill=black!18] (n0) at (0.6625000000000001,0) {父};
+\node[c,fill=white] (n1) at (0.265,-0.8) {兄};
+\node[c,fill=black!18] (n2) at (0,-1.6) {左侄};
+\node[c,fill=black!18] (n3) at (0.53,-1.6) {右侄};
+\node[c,fill=black!18] (n4) at (1.06,-0.8) {删};
+\draw[thin] (n0)--(n1);
+\draw[semithick] (n1)--(n2);
+\draw[semithick] (n1)--(n3);
+\draw[semithick] (n0)--(n4);\end{tikzpicture}\\{\scriptsize （a）待删除结点为双亲结点的左孩子\quad（b）待删除结点为双亲结点的右孩子}\end{center}

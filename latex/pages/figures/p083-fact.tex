@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=6.8mm,y=6.8mm,>=latex,font=\footnotesize]
+\foreach \k/\paramval/\calcval/\ret in {0/0/{0!=1}/1,1/1/{1$\times$fact(0)}/1,2/2/{2$\times$fact(1)}/2,3/3/{3$\times$fact(2)}/6,4/4/{4$\times$fact(3)}/24}{
+ \pgfmathsetmacro{\y}{-1.35*\k}
+ \draw (0,\y) rectangle (6.3,\y+1.12);
+ \foreach \x/\t in {.47/参数,3.15/计算,5.77/返回}{\node at (\x,\y+.83) {\t};}
+ \node at (.47,\y+.28) {\paramval};\node at (3.15,\y+.28) {\calcval};\node at (5.77,\y+.28) {\ret};
+ \draw[->] (0,\y-.78)--(-.98,\y-.78)--(-.98,\y+.30)--(-.40,\y+.30);
+ \node[left] at (-1.13,\y-.25) {\paramval};
+ \draw[->] (6.3,\y+.30)--(7.27,\y+.30)--(7.27,\y-.78)--(6.72,\y-.78);
+ \node[right] at (7.40,\y-.25) {\ret};
+}
+\draw (0,-6.70) rectangle (6.3,-5.58);
+\node at (3.15,-6.13) {主程序调用fact (4)};
+\node[align=center] at (-2.03,-2.55) {参\\数\\传\\递};\node[align=center] at (8.29,-2.55) {返\\回\\值};
+\end{tikzpicture}

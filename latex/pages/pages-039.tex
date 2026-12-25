@@ -1,0 +1,34 @@
+\DSPage{39}
+\begin{DSCode}
+//- - - - - 双向链表的存储结构- - - - -
+typedef struct DuLNode
+{
+   ElemType data;                   //数据域
+   struct DuLNode *prior;           //指向直接前驱
+   struct DuLNode *next;            //指向直接后继
+}DuLNode,*DuLinkList;
+\end{DSCode}
+和单循环链表类似，双向链表也可以有循环表，如图2.19（c）所示，链表中存有两个环，图2.19（b）所示为只有一个表头结点的空的双向循环链表。
+\begin{center}\resizebox{.76\linewidth}{!}{\input{pages/figures/p051-ring.tex}}\DSFigCaption{2.19}{双向循环链表示例}\end{center}
+在双向链表中，若d为指向表中某一结点的指针（d为DuLinkList型变量），则显然有：
+\[\texttt{d->next->prior = d->prior->next = d}\]
+\noindent 这个表示方式恰当地反映了这种结构的特性。
+
+在双向链表中，有些操作（如ListLength、GetElem和LocateElem等）仅需涉及一个方向的指针，则它们的算法描述和线性链表相同，但在插入、删除时有很大的不同，在双向链表中进行插入、删除时需同时修改两个方向上的指针，图2.20和图2.21分别显示了插入和删除结点时指针修改的情况。在插入结点时需要修改4个指针，在删除结点时需要修改两个指针。它们的实现分别如算法2.13和算法2.14所示，两者的时间复杂度均为 \(O(n)\)。
+\noindent\begin{minipage}{.47\linewidth}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p051-insert.tex}}\DSFigCaption{2.20}{在双向链表中插入结点时指针的变化状况}\end{minipage}\hfill\begin{minipage}{.47\linewidth}\centering\resizebox{\linewidth}{!}{\input{pages/figures/p051-delete.tex}}\DSFigCaption{2.21}{在双向链表中删除结点时指针的变化状况}\end{minipage}
+\DSAlgorithm{2.13}{双向链表的插入}
+\textbf{【算法描述】}\hfill{\scriptsize 双向链表的插入}
+\begin{DSCode}
+Status ListInsert_DuL(DuLinkList &L,int i,ElemType e)
+{//在带头结点的双向链表L中第i个位置之前插入元素e
+   if(!(p=GetElem_DuL(L,i)))    //在L中确定第i个元素的位置指针p
+      return ERROR;              //p为NULL时，第i个元素不存在
+   s=new DuLNode;                //生成新结点*s
+   s->data=e;                    //将结点*s数据域置为e
+   s->prior=p->prior;            //将结点*s插入L中，此步对应图2.20①
+   p->prior->next=s;             //对应图2.20②
+   s->next=p;                    //对应图2.20③
+   p->prior=s;                   //对应图2.20④
+   return OK;
+}
+\end{DSCode}

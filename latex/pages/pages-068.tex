@@ -1,0 +1,43 @@
+\DSPage{68}
+% Physical 080; printed 68. Continuation of algorithm 3.4.
+\begin{DSCode}
+{//返回S的栈顶元素，不修改栈顶指针
+   if(S.top!=S.base)       //栈非空
+      return *(S.top-1);   //返回栈顶元素的值，栈顶指针不变
+}
+\end{DSCode}
+\noindent\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont 取顺序栈的栈顶元素}\par
+由于顺序栈和顺序表一样，受到最大空间容量的限制，虽然可以在“满员”时重新分配空间扩大容量，但工作量较大，应该尽量避免。因此在应用程序无法预先估计栈可能达到的最大容量时，还是应该使用下面介绍的链栈。
+\DSSubsection{3.3.3}{链栈的表示和实现}
+\par\noindent\begin{minipage}[t]{.71\linewidth}\vspace{0pt}
+链栈是指采用链式存储结构实现的栈。通常链栈用单链表来表示，如图~3.4 所示。链栈的结点结构与单链表的结构相同，在此用 StackNode 表示，定义如下：
+\begin{DSCode}
+//- - - - - 链栈的存储结构 - - - - -
+typedef struct StackNode
+{
+   ElemType data;
+   struct StackNode *next;
+}StackNode,*LinkStack;
+\end{DSCode}
+\end{minipage}\hfill\begin{minipage}[t]{.25\linewidth}\vspace{0pt}
+\begin{center}\resizebox{\linewidth}{!}{\input{pages/figures/p080-stack}}\DSFigCaption{3.4}{链栈示意}\end{center}
+\end{minipage}\par
+
+
+由于对栈的主要操作是在栈顶插入和删除元素，显然以链表的头部作为栈顶是最方便的，而且没必要像单链表那样为了操作方便附加一个头结点。
+
+下面给出链栈部分操作的实现。
+\DSParaTitle{1．初始化}
+链栈的初始化操作就是构造一个空栈，因为没必要设头结点，所以直接将栈顶指针置空即可。
+\DSAlgorithm{3.5}{链栈的初始化}
+\par【算法描述】\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont 链栈的初始化}
+\begin{DSCode}
+Status InitStack(LinkStack &S)
+{//构造一个空栈S，栈顶指针置空
+   S=NULL;
+   return OK;
+}
+\end{DSCode}
+\DSParaTitle{2．入栈\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont 链栈的入栈}}
+和顺序栈的入栈操作不同的是，链栈在入栈前不需要判断栈是否满，只需要为入栈元素动态分配一个结点空间，如图~3.5 所示。
+\begin{center}\input{pages/figures/p080-push}\DSFigCaption{3.5}{链栈的入栈过程}\end{center}

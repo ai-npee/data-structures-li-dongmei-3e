@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=5mm,y=5mm,>=stealth,font=\scriptsize,c/.style={draw,circle,minimum size=4mm,inner sep=.5pt}]
+\node[c] (v1) at (0,2) {$v_{1}$};
+\node[c] (v2) at (2,2) {$v_{2}$};
+\node[c] (v3) at (0,0) {$v_{3}$};
+\node[c] (v4) at (2,0) {$v_{4}$};
+\draw[->] (v1) -- (v2);
+\draw[->] (v1) -- (v3);
+\draw[->] (v3) -- (v4);
+\draw[->] (v4) -- (v1);
+\node[c] (u1) at (3.4,2) {$v_{1}$};
+\node[c] (u2) at (5.9,2) {$v_{2}$};
+\node[c] (u3) at (4.65,1) {$v_{3}$};
+\node[c] (u4) at (3.4,0) {$v_{4}$};
+\node[c] (u5) at (5.9,0) {$v_{5}$};
+\draw[-] (u1) -- (u2);
+\draw[-] (u1) -- (u4);
+\draw[-] (u2) -- (u3);
+\draw[-] (u2) -- (u5);
+\draw[-] (u3) -- (u4);
+\draw[-] (u3) -- (u5);
+\node at (1,2.5){$G_1$};\node at (4.7,2.5){$G_2$};\node at (1,-.8){（a）有向图$G_1$};\node at (4.7,-.8){（b）无向图$G_2$};
+\end{tikzpicture}

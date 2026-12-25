@@ -1,0 +1,25 @@
+\DSPage{51}
+\begin{DSCode}
+    return slow;                    //返回数组的新长度
+}
+\end{DSCode}
+【算法分析】
+
+由于需要使用快、慢指针遍历整个输入数组，因此时间复杂度为 \(O(n)\)；由于双指针方法删除升序数组中的重复元素只需复写原数组空间，而不需要额外空间，因此空间复杂度为 \(O(1)\)。
+
+\textbf{【算法练习题2.2】}LeetCode 61 旋转链表\ding{72}\ding{72}\par
+【问题描述】
+
+给定一个链表，旋转链表，将链表每个结点向右移动 \(k\) 个位置，其中 \(k\) 为非负数。\par
+【输入输出示例】\par
+输入：head = [1, 2, 3, 4, 5]，\(k=2\)\par
+输出：[4, 5, 1, 2, 3]\par
+链表旋转过程如图2.25所示。
+\begin{center}\resizebox{.36\linewidth}{!}{\input{pages/figures/p063-rotate.tex}}\DSFigCaption{2.25}{链表旋转过程}\end{center}
+【问题分析】
+
+记给定链表的长度为 \(n\)，由于每移动 \(n\) 次链表会变为原状，因此当向右移动的次数 \(k\geqslant n\) 时，链表只需向右移动 \(k\%n\) 次，旋转后链表的尾结点为原链表的第 \(n-(k\%n)\) 个结点。根据以上描述，首先将链表尾结点指针域指向首元结点，使给定的链表闭合成环；然后计算旋转后链表的尾结点的位置，并将环形链表断开，返回旋转后的链表。具体实现步骤如图2.26所示。
+\begin{center}\resizebox{.65\linewidth}{!}{\input{pages/figures/p063-rotate-steps.tex}}\DSFigCaption{2.26}{LeetCode 61具体实现步骤}\end{center}
+【算法步骤】\par
+① 若链表长度不大于1，或 \(k=0\)，可直接返回原链表。\par
+② 统计链表结点个数 \(n\)，并将指针 tail 指向链表尾结点。

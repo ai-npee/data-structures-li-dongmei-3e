@@ -1,0 +1,22 @@
+\DSPage{283}
+【输入输出示例】\par 输入：nums = [3, 4, 5, 1, 2]\par 输出：1\par
+解释：原数组为 [1, 2, 3, 4, 5]，旋转3次得到输入数组。\par
+【问题分析】\par
+一个不包含重复元素的长度为 numsSize 的升序数组在经过旋转之后，可以得到如图7.60所示的折线图，其中横轴表示数组元素的下标，纵轴表示数组元素的值。图中标出的最小值就是本题需要查找的数组中的最小元素。对于数组中的最后一个元素 $x$，在最小值右侧的元素（不包括最后一个元素本身）的值一定都严格小于 $x$，而在最小值左侧的元素的值一定都严格大于 $x$。基于以上分析，本题可以通过二分查找的方法找出最小值。分别用 low 和 high 来表示当前查找区间的下界和上界，mid 为区间的中间位置。若 $\mathrm{nums}[\mathrm{mid}]<\mathrm{nums}[\mathrm{high}]$，说明 nums[mid] 是最小值右侧的元素，此时，可以忽略二分查找区间的右半部分，继续二分查找左半部分，若 $\mathrm{nums}[\mathrm{mid}]>\mathrm{nums}[\mathrm{high}]$，说明 nums[mid] 是最小值左侧的元素，此时，可以忽略二分查找区间的左半部分，继续二分查找右半部分，二分查找结束，返回最小值。\par
+\begin{center}\input{pages/figures/p295-rotation.tex}\DSFigCaption{7.60}{经过旋转后的数组折线图}\end{center}
+设 $x=\mathrm{nums}[\mathrm{mid}]$ 为当前二分取到的数，如果 $x>\mathrm{nums}[n-1]$，则可以推断数组 nums 被分为两个递增段，第一段的所有元素均大于第二段的所有元素，因此，$x$ 位于最小值的左侧；如果 $x\mathrel{\texttt{<=}}\mathrm{nums}[n-1]$，则可以推断 $x$ 一定位于第二个递增段，或者数组 nums 本身是递增数组（此时只有一个递增段），因此，$x$ 要么是最小值，要么位于最小值的右边。通过不断比较 $x$ 与 $\mathrm{nums}[n-1]$ 的大小关系，可以间接地确定 $x$ 和数组最小值的位置关系，从而在二分查找过程中不断缩小数组最小值所在的位置范围，最终找到数组的最小值。\par
+【算法步骤】\par
+① 置查找区间初值，low = 0、high = numsSize -1。\par
+② 遍历数组 nums，循环执行以下操作：\par
+● 设置 mid=(low+ high)/2；\par
+● 如果 $\mathrm{nums}[\mathrm{mid}]<\mathrm{nums}[\mathrm{high}]$，则 high = mid，否则 low = mid+1。\par
+③ 遍历结束，返回最小值 nums[low]。\par
+【算法描述】\par
+\begin{DSCode}
+int findMin(int* nums, int numsSize)
+{//查找经过旋转后的数组中的最小元素
+    int low = 0;
+    int high = numsSize - 1;
+    while (low < high) {
+        int mid = (low + high) / 2;
+\end{DSCode}

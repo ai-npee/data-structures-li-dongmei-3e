@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=5mm,y=5mm,>=stealth,font=\scriptsize,c/.style={draw,circle,minimum size=4mm,inner sep=.5pt}]
+\node[c] (L3) at (0,0) {3};
+\node[c] (L5) at (-1.5,-1.5) {5};
+\node[c] (L1) at (1.5,-1.5) {1};
+\node[c,fill=black!18] (L6) at (-2.5,-3) {6};
+\node[c] (L2) at (-0.6,-3) {2};
+\node[c,fill=black!18] (L9) at (0.6,-3) {9};
+\node[c,fill=black!18] (L8) at (2.5,-3) {8};
+\node[c,fill=black!18] (L7) at (-1.6,-4.5) {7};
+\node[c,fill=black!18] (L4) at (0.4,-4.5) {4};
+\draw (L3) -- (L5);
+\draw (L3) -- (L1);
+\draw (L5) -- (L6);
+\draw (L5) -- (L2);
+\draw (L1) -- (L9);
+\draw (L1) -- (L8);
+\draw (L2) -- (L7);
+\draw (L2) -- (L4);\node[c] (R3) at (7,0) {3};
+\node[c] (R5) at (5.5,-1.5) {5};
+\node[c] (R1) at (8.5,-1.5) {1};
+\node[c,fill=black!18] (R6) at (4.5,-3) {6};
+\node[c,fill=black!18] (R7) at (6.4,-3) {7};
+\node[c,fill=black!18] (R4) at (7.6,-3) {4};
+\node[c] (R2) at (9.5,-3) {2};
+\node[c,fill=black!18] (R9) at (8.5,-4.5) {9};
+\node[c,fill=black!18] (R8) at (10.5,-4.5) {8};
+\draw (R3) -- (R5);
+\draw (R3) -- (R1);
+\draw (R5) -- (R6);
+\draw (R5) -- (R7);
+\draw (R1) -- (R4);
+\draw (R1) -- (R2);
+\draw (R2) -- (R9);
+\draw (R2) -- (R8);
+\end{tikzpicture}

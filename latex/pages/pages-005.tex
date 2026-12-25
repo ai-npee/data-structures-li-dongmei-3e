@@ -1,0 +1,25 @@
+% physical 017, printed 5; first six characters continue printed 4.
+\DSPage{5}
+\noindent 性表）、广义表（也是线性表的推广，它的数据元素是一个线性表，但不同构，即或者是单元素，或者是线性表）。非线性结构包括树结构［分为树（具有多个分支的层次结构）和二叉树（具有两个分支的层次结构）］、图结构［分为有向图（一种图结构，边是顶点的有序对）和无向图（另一种图结构，边是顶点的无序对）］和集合结构。这几种逻辑结构可以用一个层次图描述，如图1.4所示。
+
+\begin{center}\resizebox{.88\linewidth}{!}{\input{pages/figures/p017-hierarchy.tex}}\DSFigCaption{1.4}{逻辑结构层次图}\end{center}
+\DSParaTitle{2．存储结构}
+数据对象在计算机中的存储表示称为数据的\DSTerm{存储结构}，也称为\DSTerm{物理结构}。用计算机求解问题的第一步（分析其逻辑结构）完成后，我们便可以借助计算机实现其存储结构，存储结构是逻辑结构的存储映像。
+
+\DSParaTitle{（1）顺序存储结构}
+顺序存储结构是借助元素在存储器中的相对位置来表示数据元素之间的逻辑关系的，通常借助程序设计语言的数组类型来描述。
+
+对于前面的“学生基本信息表”，假定每个结点（学生记录）占用50个存储单元，数据从0号单元开始由低地址向高地址方向存储，对应的顺序存储结构如表1.2所示。
+
+\DSTabCaption{1.2}{学生基本信息表的顺序存储结构}
+\begin{center}\fontsize{8.55bp}{11.6bp}\selectfont\setlength{\tabcolsep}{2pt}\arrayrulecolor{DSRule}\begin{tabularx}{\linewidth}{>{\hsize=0.92\hsize\linewidth=\hsize\centering\arraybackslash}X|>{\hsize=0.92\hsize\linewidth=\hsize\centering\arraybackslash}X|>{\hsize=0.92\hsize\linewidth=\hsize\centering\arraybackslash}X|>{\hsize=0.92\hsize\linewidth=\hsize\centering\arraybackslash}X|>{\hsize=0.92\hsize\linewidth=\hsize\centering\arraybackslash}X|>{\hsize=1.40\hsize\linewidth=\hsize\centering\arraybackslash}X}\hline
+\rowcolor{DSBlue} \DSTHead{地址} & \DSTHead{学号} & \DSTHead{姓名} & \DSTHead{性别} & \DSTHead{籍贯} & \DSTHead{专业}\\\hline
+0 & 060214201 & 杨阳 & 男 & 安徽 & 计算机科学与技术\\\hline
+50 & 060214202 & 薛林 & 男 & 福建 & 计算机科学与技术\\\hline
+100 & 060214215 & 王诗萌 & 女 & 吉林 & 计算机科学与技术\\\hline
+150 & 060214216 & 冯子晗 & 女 & 山东 & 计算机科学与技术\\\hline
+\end{tabularx}\end{center}
+\DSParaTitle{（2）链式存储结构}
+顺序存储结构要求所有的元素依次存放在一片连续的存储空间中，而链式存储结构，无须占用一整块存储空间。但为了表示结点之间的关系，需要给每个结点附加指针字段，用于存放后继元素的存储地址。所以链式存储结构通常借助于程序设计语言的指针类型来描述。
+
+假定给前面的“学生基本信息表”中的每个结点附加一个“下一个结点地址”，即后继指针字段，用于存放后继结点的首地址，则可得到如表1.3所示的链式存储结构。从表中可以看出，每个结点占用两个连续的存储单元，一个存放结点的信息，另一个存放后继结点的首地址。

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](n1) at (0,0) {$1$};
+\node[v](n2) at (2.35,1.15) {$2$};
+\node[v](n3) at (2.35,-1.15) {$3$};
+\node[v](n4) at (5.4,1.15) {$4$};
+\node[v](n5) at (5.4,-1.15) {$5$};
+\node[v](n6) at (7.7,0) {$6$};
+\draw[->](n1) -- node[midway,above,inner sep=.7pt]{2}(n2);
+\draw[->](n1) -- node[midway,below,inner sep=.7pt]{15}(n3);
+\draw[->](n3) -- node[midway,left,inner sep=.7pt]{4}(n2);
+\draw[->](n2) -- node[midway,above,inner sep=.7pt]{10}(n4);
+\draw[->](n2) -- node[midway,above,inner sep=.7pt]{19}(n5);
+\draw[->](n3) -- node[midway,above,inner sep=.7pt]{11}(n5);
+\draw[->](n4) -- node[midway,above,inner sep=.7pt]{6}(n6);
+\draw[->](n5) -- node[midway,below,inner sep=.7pt]{5}(n6);
+\end{tikzpicture}

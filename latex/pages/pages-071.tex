@@ -1,0 +1,29 @@
+\DSPage{71}
+\begin{center}\input{pages/figures/p083-fact}\DSFigCaption{3.7}{主程序调用 fact(4) 的执行过程}\end{center}
+采取“分治法”进行递归求解的问题需要满足以下 3 个条件。
+\begin{enumerate}[label={（\arabic*）},nosep]
+\item 能将一个问题转变成一个新问题，而新问题与原问题的解法相同或类似，不同的仅是处理的对象，并且其处理对象更小且变化有规律。
+\item 可以通过上述转化而使问题简化。
+\item 必须有一个明确的递归出口，或称递归的边界。
+\end{enumerate}
+“分治法”求解递归问题算法的一般形式为：
+\begin{DSCode}
+void p(参数表)
+{
+   if(递归结束条件成立)可直接求解;   //递归终止的条件
+   else p(较小的参数);               //递归步骤
+}
+\end{DSCode}
+可见，上述阶乘函数和斐波那契数列的递归过程均与此一般形式相对应。
+\DSParaTitle{2．数据结构是递归的}
+某些数据结构本身具有递归的特性，则它们的操作可递归地描述。
+
+例如，对于链表，其结点 LNode 的定义由数据域 data 和指针域 next 组成，而指针域 next 是一种指向 LNode 类型的指针，即 LNode 的定义中又用到了其自身，所以链表是一种递归的数据结构。
+
+对于递归的数据结构，相应算法采用递归的方法来实现特别方便。链表的创建和链表结点的遍历输出都可以采用递归的方法。算法 3.9 是从前向后遍历输出链表中各个结点的递归算法。调用此递归函数前，参数 p 指向单链表的首元结点，在递归过程中，p 不断指向后继结点，直到 p 为 NULL 时递归结束。显然，这个问题满足上述给出的采用“分治法”进行递归求解的问题需要满足的 3 个条件。
+\DSAlgorithm{3.9}{遍历输出链表中各个结点的递归算法}
+\par【算法步骤】\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont 递归输出链表}
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},nosep]
+\item 如果 p 为 NULL，递归终止。
+\item 否则输出 \texttt{p->data}，p 指向后继结点继续递归。
+\end{enumerate}

@@ -1,0 +1,45 @@
+\DSPage{325}
+【算法步骤】
+
+① 利用递归方法将$k$个链表两两一组进行合并，当下界low等于上界high时，返回lists[low]；当low大于high时，返回NULL。
+
+② 取mid = (low + high)/2，mid将链表分为两部分，分别递归调用链表的左子表和右子表，然后将这两部分合并。
+
+【算法描述】
+\begin{DSCode}
+struct ListNode* MergeTwoLists(struct ListNode* list1,struct ListNode* list2)
+{//归并两个有序链表
+  struct ListNode* node = (struct ListNode*) malloc(sizeof(struct ListNode));
+  struct ListNode* list3=node;
+  while(list1&&list2)
+  {
+    if(list1->val>list2->val)
+    { //链表1的当前结点值大于链表2的当前结点值
+      node->next=list2;               //将链表2的结点接到新结点的后面(后插法)
+      list2=list2->next;              //链表2的工作指针后移
+    }
+    else
+    {//链表1的当前结点值小于或等于链表2的当前结点值
+      node->next=list1;
+      list1=list1->next;
+    }
+    node=node->next;
+  }                                   //while
+  node->next=list1!=NULL?list1:list2; //将两个链表中多余的部分接到新链表的尾部
+  return list3->next;                 //返回新链表
+}
+struct ListNode* Merge(struct ListNode** lists, int low, int high)
+{//递归实现链表的合并
+  if (low == high) return lists[low];
+  if (low > high) return NULL;
+  int mid = (low + high)/2;
+  return MergeTwoLists(Merge(lists, low, mid), Merge(lists, mid + 1, high));
+}
+struct ListNode* mergeKLists(struct ListNode** lists, int listsSize)
+{//将k个链表合并到一个升序链表中
+  return Merge(lists, 0, listsSize-1);
+}
+\end{DSCode}
+【算法分析】
+
+算法在递归向上回升的过程中，第一轮合并$\dfrac k2$组链表，每一组的时间代价是$O(2n)$；第二轮合并$\dfrac k4$组链表，每一组的时间代价是$O(4n)\cdots\cdots$所以总的时间代价是$\sum_{i=1}^{\infty}\frac{k}{2^i}\times2^i n=kn\times\log_2k$，故算法整体时间复杂度为$O(kn\times\log_2k)$；由于递归时需要$\log_2n$大小的栈空间，因此空间复杂度为$O(\log_2n)$。

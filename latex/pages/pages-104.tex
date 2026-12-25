@@ -1,0 +1,17 @@
+\DSPage{104}
+\noindent 否则返回 false（假定被判定的操作序列已存入一维数组中）。
+\begin{enumerate}[label={（\arabic*）},start=6,nosep,leftmargin=2em]
+\item 假设以带头结点的循环链表表示队列，并且只设一个指针指向队尾元素结点（注意：不设头指针），试编写相应的置空队列、判断队列是否为空、入队和出队等算法。
+\item 假设以数组 Q[m] 存放循环队列中的元素，同时设置一个标志 tag，以 tag == 0 和 tag == 1 来区别在队头指针（front）和队尾指针（rear）相等时，队列状态是“空”还是“满”。试编写与此结构相应的插入（enqueue）和删除（dequeue）算法。
+\item 如果允许在循环队列的两端进行插入和删除操作。要求：
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumii}\relax},nosep]\item 写出循环队列的类型定义；\item 写出“从队尾删除”和“从队头插入”的算法。\end{enumerate}
+\item 已知 Ackermann 函数定义如下：
+\[\mathit{Ack}(m,n)=\begin{cases}
+n+1 & m=0\\
+\mathit{Ack}(m-1,1) & m\ne0,n=0\\
+\mathit{Ack}(m-1,\mathit{Ack}(m,n-1)) &m\ne0,n\ne0
+\end{cases}\]
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumii}\relax},nosep]\item 写出计算 $\mathit{Ack}(m,n)$ 的递归算法，并根据此算法给出 $\mathit{Ack}(2,1)$ 的计算过程；\item 写出计算 $\mathit{Ack}(m,n)$ 的非递归算法。\end{enumerate}
+\item 已知 f 为单链表的表头指针，链表中存储的都是整型数据，试写出实现下列运算的递归算法：
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumii}\relax},nosep]\item 求链表中的最大整数；\item 求链表的结点个数；\item 求所有整数的平均值。\end{enumerate}
+\end{enumerate}

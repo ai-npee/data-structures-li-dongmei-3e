@@ -1,0 +1,10 @@
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=.92cm,y=.92cm,>=stealth,font=\small]
+\def\pack#1#2#3{\begin{scope}[shift={(#1,#2)}]\draw[fill=white](0,0)rectangle(.58,.82);\draw[fill=white](0,.82)--(.12,.94)--(.70,.94)--(.58,.82)--cycle;\draw[fill=white](.58,0)--(.70,.12)--(.70,.94)--(.58,.82)--cycle;\node[font=\scriptsize,inner sep=0pt,anchor=east] at (.52,.56){#3};\end{scope}}
+\pack{.8}{6.3}{} \foreach \x/\s in {0/A,1.30/K,4.5/2}{\draw (\x,4.60) rectangle ++(.57,.90);\node at (\x+.29,4.44){\s};\draw[->](1.10,6.29)--(\x+.30,5.50);}
+\node at (2.25,5.76){$\cdots$};\node at (3.15,4.86){$\cdots$};
+\foreach \x/\y/\v in {3.6/3.3/2,2.68/2.93/Q,2.23/2.76/K,1.80/2.62/A}{\pack{\x}{\y}{\v}}
+\draw[->](.42,4.6)--(1.88,3.54);\draw[->](1.64,4.6)--(2.20,3.71);\draw[->](4.75,4.6)--(4.26,3.67);
+\foreach \x/\s in {0.08/\clubsuit,1.15/\diamondsuit,2.21/\heartsuit,3.30/\spadesuit}{\draw (\x,1.08) rectangle ++(.62,.92);\node at (\x+.30,.78){$\s$};\draw[->] (2.10,2.62)--(\x+.31,2.00);}
+\foreach \x/\y/\s in {3.34/-0.45/\spadesuit,2.78/-0.64/\heartsuit,2.22/-0.80/\diamondsuit,1.66/-0.97/\clubsuit}{\pack{\x}{\y}{$\s$}\node[font=\scriptsize,inner sep=0pt,anchor=east] at (\x+.52,\y+.22){2};}
+\foreach \x/\z in {.45/1.95,1.55/2.30,2.65/2.75,3.85/3.30}{\draw[->](\x,1.08)--(\z,.05);}
+\end{tikzpicture}}

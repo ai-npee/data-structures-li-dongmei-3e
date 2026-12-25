@@ -1,0 +1,47 @@
+\DSPage{28}
+② 判断顺序表的存储空间是否已满，若满则返回ERROR。\hfill{\scriptsize 顺序表的插入}
+
+③ 将第 \(n\) 个至第 \(i\) 个位置的元素依次向后移动一个位置，空出第 \(i\) 个位置（\(i=n+1\) 时无须移动）。
+
+④ 将要插入的新元素e放入第 \(i\) 个位置。
+
+⑤ 表长加1。
+
+\textbf{【算法描述】}
+\begin{DSCode}
+Status ListInsert(SqList &L,int i ,ElemType e)
+{//在顺序表L中第i个位置插入新的元素e，i值的合法范围是1≤i≤L.length+1
+   if((i<1)||(i>L.length+1)) return ERROR;      //i值不合法
+   if(L.length==MAXSIZE) return ERROR;           //当前存储空间已满
+   for(j=L.length-1;j>=i-1;j--)
+      L.elem[j+1]=L.elem[j];                    //插入位置及之后的元素后移
+   L.elem[i-1]=e;                               //将新元素e放入第i个位置
+   ++L.length;                                  //表长加1
+   return OK;
+}
+\end{DSCode}
+上述算法没有处理表的动态扩充，因此当表长已经达到预设的最大空间时，则不能再插入元素。
+
+\textbf{【算法分析】}
+
+当在顺序表中某个位置上插入一个数据元素时，其时间主要耗费在移动元素上，而移动元素的个数取决于插入元素的位置。
+
+假设 \(p_i\) 是在第 \(i\) 个元素之前插入一个元素的概率，\(E_{\mathrm{ins}}\) 为在长度为 \(n\) 的线性表中插入一个元素时所需移动元素次数的期望值（平均次数），则有：
+\begin{equation*}E_{\mathrm{ins}}=\sum_{i=1}^{n+1}p_i(n-i+1)\tag{2-5}\end{equation*}
+\noindent 不失一般性，可以假定在线性表的任何位置上插入元素都是等概率的，即：
+\[p_i=\dfrac{1}{n+1}\]
+\noindent 则式（2-5）可简化为：
+\begin{equation*}E_{\mathrm{ins}}=\dfrac{1}{n+1}\sum_{i=1}^{n+1}(n-i+1)=\dfrac n2\tag{2-6}\end{equation*}
+\noindent\begin{minipage}[t]{.61\linewidth}\parindent=2em
+\hspace*{2em}由此可见，顺序表插入算法的平均时间复杂度为 \(O(n)\)。
+\DSParaTitle{5．删除}
+线性表的删除操作是指将表的第 \(i\) 个元素删去，将长度为 \(n\) 的线性表：
+\[(a_1,\cdots,a_{i-1},a_i,a_{i+1},\cdots,a_n)\]
+变成长度为 \(n-1\) 的线性表：
+\[(a_1,\cdots,a_{i-1},a_{i+1},\cdots,a_n)\]
+数据元素 \(a_{i-1}\)、\(a_i\) 和 \(a_{i+1}\) 之间的逻辑关系发生了变化，为了在存储结构上反映这个变化，同样需要移动元素。如图2.6所示，为了删除第4个数据元素，必须将第5个至第8个元素都依次向前移动一个位置。
+
+一般情况下，删除第 \(i\)（\(1\leqslant i\leqslant n\)）个元素时需将第%
+\end{minipage}\hfill\begin{minipage}[t]{.36\linewidth}\centering\vspace{0pt}
+\resizebox{\linewidth}{!}{\input{pages/figures/p040-delete.tex}}\DSFigCaption{2.6}{线性表删除前后的状况}
+\end{minipage}

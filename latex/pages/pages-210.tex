@@ -1,0 +1,38 @@
+\DSPage{210}
+\begingroup\fontsize{9.68bp}{14.8bp}\selectfont
+【算法描述】
+\begin{DSCode}
+void ShortestPath_Floyd(AMGraph G)
+{//用弗洛伊德算法求有向网G中各对顶点i和j之间的最短路径
+  for(i=0;i<G.vexnum;++i)                  //各对顶点之间初始已知路径及距离
+    for(j=0;j<G.vexnum;++j)
+    {
+      D[i][j]=G.arcs[i][j];
+      if(D[i][j]<MaxInt && i!=j) Path[i][j]=i;//如果i和j之间有弧，则将j的前驱置为i
+      else Path[i][j]=-1;                  //如果i和j之间无弧，则将j的前驱置为-1
+    }                                      //for
+  for(k=0;k<G.vexnum;++k)
+    for(i=0;i<G.vexnum;++i)
+      for(j=0;j<G.vexnum;++j)
+        if(D[i][k]+D[k][j]<D[i][j])        //从i经k到j的一条路径更短
+        {
+          D[i][j]=D[i][k]+D[k][j];         //更新D[i][j]
+          Path[i][j]=Path[k][j];           //更改j的前驱为k
+        }                                  //if
+}
+\end{DSCode}
+\DSExample{6.3}{利用算法6.11，对图6.24所示有向网 $G_7$ 求解最短路径，给出每一对顶点之间的最短路径及其路径长度在求解过程中的变化。}
+
+$G_7$ 的邻接矩阵如图6.25所示。
+
+\noindent\begin{minipage}{.48\linewidth}\centering \input{pages/figures/p222-digraph.tex}
+\DSFigCaption{6.24}{带权有向图 $G_7$}
+\end{minipage}\hfill\begin{minipage}{.48\linewidth}\centering
+$\begin{array}{@{}c@{}c@{}}\begin{array}{cccc}0&1&2&3\end{array}&\\[-2pt]\left(\begin{array}{cccc}\infty&1&\infty&4\\\infty&\infty&9&2\\3&5&\infty&8\\\infty&\infty&6&\infty\end{array}\right)&\begin{array}{c}0\\1\\2\\3\end{array}\end{array}$
+\DSFigCaption{6.25}{$G_7$ 的邻接矩阵}
+\end{minipage}
+
+每一对顶点 $i$ 和 $j$ 之间的最短路径 $\mathit{Path}[i][j]$ 以及其路径长度 $D[i][j]$ 在求解过程中的变化如表6.5所示。
+
+\DSTabCaption{6.5}{弗洛伊德算法求解过程中最短路径及其路径长度的变化}
+\input{pages/figures/p222-table.tex}\par\endgroup

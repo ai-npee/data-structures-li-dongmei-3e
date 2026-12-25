@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+\node[draw,circle,minimum size=.75cm,inner sep=0pt](D)at(0,0){data};
+\node(P)at(0,.88){parent};\draw[dashed](P)--(D);
+\node(L)at(-.55,-.95){lchild};\node(R)at(.55,-.95){rchild};\draw(L)--(D)--(R);
+\node at(0,-1.43){（a）二叉树的结点};
+\node at(4.1,-.82){\setlength{\tabcolsep}{3.8pt}\begin{tabular}{|c|c|c|}\hline lchild & data & rchild\\\hline\end{tabular}};
+\node at(4.1,-1.43){（b）含有两个指针域的结点结构};
+\node at(9.05,-.82){\setlength{\tabcolsep}{3.8pt}\begin{tabular}{|c|c|c|c|}\hline lchild & data & parent & rchild\\\hline\end{tabular}};
+\node at(9.05,-1.43){（c）含有3个指针域的结点结构};
+\end{tikzpicture}

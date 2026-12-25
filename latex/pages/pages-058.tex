@@ -1,0 +1,41 @@
+\DSPage{58}
+\begin{DSCode}
+    struct ListNode* fast=NULL;
+    struct ListNode* prev=NULL;
+    while(slow)                            //统计链表结点
+    {
+        n++;
+        slow=slow->next;
+    }
+    slow=head;
+    n/=k;                                  //需进行翻转的组数
+    for(int i=0;i<n;i++)
+    {
+        while(x)
+        {                                  //k个一组进行翻转
+            fast=slow->next;
+            slow->next=prev;
+            prev=slow;
+            slow=fast;
+            x--;
+        }
+        cur->next=prev;
+        while(cur->next)                   //cur向前移动，为下一组翻转做准备
+            cur=cur->next;
+        prev=NULL;                         //prev置空，保证下一次cur向前走不会死循环
+        x=k;
+    }
+    cur->next=slow;                        //链接没有被翻转的部分
+    struct ListNode* newhead = s->next;
+    return newhead;
+}
+\end{DSCode}
+【算法分析】
+
+cur 指针会在 \(O\bigl(\bigl\lfloor\dfrac{n}{k}\bigr\rfloor\bigr)\) 个结点上停留，每次停留需要进行一次时间复杂度为 \(O(k)\) 的翻转操作，因此时间复杂度为 \(O(n)\)；算法不需要额外空间，因此空间复杂度为 \(O(1)\)。
+\DSSection{2.10}{小结}
+线性表是整个数据结构课程的重要基础，本章主要内容如下。
+
+（1）线性表的逻辑结构特性是指数据元素之间存在着线性关系，在计算机中表示这种关系的两类不同的存储结构是顺序存储结构（顺序表）和链式存储结构（链表）。
+
+（2）对于顺序表，元素存储的相邻位置反映出其逻辑上的线性关系，可借助数组来表示。给定数组的下标，便可以存取相应的元素，可称为随机存取结构。而对于链表，其是依靠指针来反映其线性逻辑关系的，链表结点的存取都要从头指针开始，顺链而行，所以不属于随机存取结构，可称之为顺序存取结构。不同的特点使得顺序表和链表有不同的适用情况，表2.2分别从空间、时间和适用情况3个方面对二者进行了比较。

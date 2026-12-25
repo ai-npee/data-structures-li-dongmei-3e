@@ -1,0 +1,35 @@
+\begin{center}\begin{tikzpicture}[font=\scriptsize,baseline=(current bounding box.center),c/.style={circle,draw,inner sep=1pt,minimum size=5mm},b/.style={rectangle,draw,fill=black!18,inner sep=0pt,minimum width=4.3mm,minimum height=2.8mm}]
+\node[c,fill=black!18] (n0) at (1.25875,0) {祖};
+\node[c,fill=white] (n1) at (0.6625000000000001,-0.8) {父};
+\node[c,fill=white] (n2) at (0.265,-1.6) {新};
+\node[b] (n3) at (0,-2.4000000000000004) {};
+\node[b] (n4) at (0.53,-2.4000000000000004) {};
+\node[b] (n5) at (1.06,-1.6) {};
+\node[c,fill=white] (n6) at (1.855,-0.8) {叔};
+\node[b] (n7) at (1.59,-1.6) {};
+\node[b] (n8) at (2.12,-1.6) {};
+\draw[thin] (n0)--(n1);
+\draw[thin] (n1)--(n2);
+\draw[semithick] (n2)--(n3);
+\draw[semithick] (n2)--(n4);
+\draw[semithick] (n1)--(n5);
+\draw[thin] (n0)--(n6);
+\draw[semithick] (n6)--(n7);
+\draw[semithick] (n6)--(n8);\end{tikzpicture}\hspace{2mm}$\longrightarrow$\hspace{2mm}\begin{tikzpicture}[font=\scriptsize,baseline=(current bounding box.center),c/.style={circle,draw,inner sep=1pt,minimum size=5mm},b/.style={rectangle,draw,fill=black!18,inner sep=0pt,minimum width=4.3mm,minimum height=2.8mm}]
+\node[c,fill=white] (n0) at (1.25875,0) {祖};
+\node[c,fill=black!18] (n1) at (0.6625000000000001,-0.8) {父};
+\node[c,fill=white] (n2) at (0.265,-1.6) {新};
+\node[b] (n3) at (0,-2.4000000000000004) {};
+\node[b] (n4) at (0.53,-2.4000000000000004) {};
+\node[b] (n5) at (1.06,-1.6) {};
+\node[c,fill=black!18] (n6) at (1.855,-0.8) {叔};
+\node[b] (n7) at (1.59,-1.6) {};
+\node[b] (n8) at (2.12,-1.6) {};
+\draw[semithick] (n0)--(n1);
+\draw[thin] (n1)--(n2);
+\draw[semithick] (n2)--(n3);
+\draw[semithick] (n2)--(n4);
+\draw[semithick] (n1)--(n5);
+\draw[semithick] (n0)--(n6);
+\draw[semithick] (n6)--(n7);
+\draw[semithick] (n6)--(n8);\end{tikzpicture}\end{center}

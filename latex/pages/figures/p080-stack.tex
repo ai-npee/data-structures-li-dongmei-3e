@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=7mm,y=7mm,>=latex,font=\small]
+\foreach \y in {0,-1,-2.9} {\draw (0,\y) rectangle (2.4,\y+.5); \draw (1.2,\y)--++(0,.5);}
+\node at (.6,.74) {data};\node at (1.8,.74) {next};
+\draw[->] (-.65,.25) node[above left]{S}--(0,.25);
+\draw[->] (1.8,.22)--(1.8,-.48);
+\draw[->] (1.8,-.78)--(1.8,-1.42);
+\node at (1.8,-1.74) {$\vdots$};\draw[->] (1.8,-1.95)--(1.8,-2.38);
+\node at (1.8,-2.65) {$\wedge$};\node[right] at (2.45,.25) {栈顶};\node[right] at (2.45,-2.65) {栈底};
+\end{tikzpicture}

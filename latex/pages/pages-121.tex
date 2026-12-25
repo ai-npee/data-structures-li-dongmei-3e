@@ -1,0 +1,23 @@
+\DSPage{121}
+\DSParaTitle{1．对称矩阵}
+若 $n$ 阶矩阵 $A$ 中的元满足下述性质：
+\[a_{ij}=a_{ji}\qquad 1\leqslant i,j\leqslant n\]
+则称为 $n$ 阶对称矩阵。
+
+对于对称矩阵，可以为每一对对称元分配一个存储空间，则可将 $n^2$ 个元压缩存储到 $n(n+1)/2$ 个元的空间中，不失一般性，可以行序为主序存储其下三角（包括对角线）中的元。
+
+假设以一维数组 $sa[n(n+1)/2]$ 作为 $n$ 阶对称矩阵 $A$ 的存储结构，则 $sa[k]$ 和矩阵元 $a_{ij}$ 之间存在着一一对应的关系：
+\begin{equation*}k=\begin{cases}\dfrac{i(i-1)}{2}+j-1&i\geqslant j\\[4pt]\dfrac{j(j-1)}2+i-1&i<j\end{cases}\tag{4-15}\end{equation*}
+对于任意给定的一组下标 $(i,j)$，均可在 $sa$ 中找到矩阵元 $a_{ij}$；反之，对所有的 $k=0,1,2,\allowbreak\cdots,\allowbreak\dfrac{n(n+1)}2-1$，都能确定 $sa[k]$ 中的元在矩阵中的位置 $(i,j)$。由此，称 $sa[n(n+1)/2]$ 为 $n$ 阶对称矩阵 $A$ 的压缩存储（见图4.16）。
+\input{pages/figures/p133-sym}
+\DSParaTitle{2．三角矩阵}
+以对角线划分，三角矩阵有上三角矩阵和下三角矩阵两种。上三角矩阵是指矩阵下三角（不包括对角线）中的元均为常数 $c$ 或0的 $n$ 阶矩阵，下三角矩阵与之相反。对三角矩阵进行压缩存储时，除了和对称矩阵一样，只存储其上（下）三角中的元素之外，再加一个存储常数 $c$ 的存储空间即可。
+
+\DSParaTitle{（1）上三角矩阵}
+$sa[k]$ 和矩阵元 $a_{ij}$ 之间的对应关系为：
+\begin{equation*}k=\begin{cases}\dfrac{(i-1)(2n-i+2)}{2}+(j-i)&i\leqslant j\\[4pt]\dfrac{n(n+1)}2&i>j\end{cases}\tag{4-16}\end{equation*}
+\DSParaTitle{（2）下三角矩阵}
+$sa[k]$ 和矩阵元 $a_{ij}$ 之间的对应关系为：
+\begin{equation*}k=\begin{cases}\dfrac{i(i-1)}{2}+j-1&i\geqslant j\\[4pt]\dfrac{n(n+1)}2&i<j\end{cases}\tag{4-17}\end{equation*}
+\DSParaTitle{3．多对角线矩阵}
+多对角线矩阵所有的非零元都集中在以对角线为中心的带状区域中，即除了对角线上和直接在对角线上、下方若干条与对角线平行的线上的元之外，所有其他的元皆为零，如图4.17所示。

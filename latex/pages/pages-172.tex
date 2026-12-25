@@ -1,0 +1,22 @@
+\DSPage{172}
+接到另一个根结点Root1下。
+\par【算法描述】
+\begin{DSCode}
+void Union_UFSet(int UFSet[],int Root1, int Root2)
+{//将两个子集合并
+     Root1 = Find(UFSet,Root1);
+     Root2 = Find(UFSet,Root2);
+     if (Root1 == Root2) return;
+     else
+   {
+     UFSet[Root1] += UFSet[Root2];
+     UFSet[Root2] = Root1;           //将根Root2链接到另一根Root1下面
+   }
+}
+\end{DSCode}
+\DSParaTitle{2. 并查集的优化}
+并查集的查找与合并操作实现起来比较简单，但性能较差。查找与合并的时间复杂度主要取决于树的深度。就平均情况而言，树的深度为$\log_2 n$的数量级，因此查找操作的平均时间复杂度为$O(\log_2 n)$。但是，在最坏情况下，假设最初$n$个元素自成一个单元素的集合（$S_i=\{i\},0\le i\le n-1$），相应的树结构为由$n$棵树组成的森林。对该$n$棵树做$n-1$次合并操作，并假设每次都是含结点多的树的根结点指向含结点少的树的根结点，具体过程如图5.33所示。
+\begin{center}\input{pages/figures/p184-extreme.tex}\DSFigCaption{5.33}{“并”操作的一种极端情况}\end{center}
+合并后，$n$个结点的树退化成一条链，深度为$n$。该情况下若再执行查找操作，则需要从待查元素出发，沿双亲指针链走到根。若待查元素为$i$，完成查找操作的时间复杂度为$O(i)$，则完成$n$次查找的总时间复杂度将达到式（5-6），即$O(n^2)$。
+\begin{equation}O\left(\sum_{i=1}^{n} i\right)=O(n^2)\tag{5-6}\end{equation}
+在查找一个结点所在树的根结点的过程中，需经过一条从待查元素到根结点的路径。如果能够将路径上的这些结点直接指向根结点，作为根结点的子结点，如图5.34所示，则查找这些结点的时间复杂度会大大降低。例如，对图5.35（a）所示的树采用折叠规则，在查找6所属集

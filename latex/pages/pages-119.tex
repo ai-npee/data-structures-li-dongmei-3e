@@ -1,0 +1,41 @@
+\DSPage{119}
+\begin{center}\begin{tabular}{lll}typedef&ElemType&Array2[m][n];\end{tabular}\end{center}
+等价于
+\begin{center}\begin{tabular}{lll}typedef&ElemType&Array1[n];\\typedef&Array1&Array2[m];\end{tabular}\end{center}
+同理，一个 $n$ 维数组类型可以定义为其数据元素为 $n-1$ 维数组类型的一维数组类型。
+
+数组一旦被定义，它的维数和维界就不再改变。因此，除了结构的初始化和销毁之外，数组只有存取元素和修改元素值的操作。
+
+抽象数据类型数组可定义为：
+\begin{tcolorbox}[enhanced,breakable,boxrule=0pt,frame hidden,colback=DSCodeBg,sharp corners,boxsep=0pt,left=0pt,right=0pt,top=1bp,bottom=1bp,before skip=1bp,after skip=1bp]\fontsize{8.4bp}{11.6bp}\selectfont\raggedright
+\texttt{ADT Array}\{\\
+\DSTerm{数据对象：}$j_i=0,\cdots,b_i-1,\ i=1,2,\cdots,n,$\\
+\hspace*{2em}$\mathrm D=\{a_{j_1j_2\cdots j_n}\mid n\,(>0)$ 称为数组的维数，$b_i$ 是数组第 $i$ 维的长度，\\
+\hspace*{2em}$j_i$ 是数组元素的第 $i$ 维下标，$a_{j_1j_2\cdots j_n}\in \mathrm{ElemSet}\}$\\
+\DSTerm{数据关系：}$\mathrm R=\{\mathrm R1,\mathrm R2\cdots,\mathrm Rn\}$\\
+\hspace*{2em}$\mathrm{Ri}=\{\langle a_{j_1\cdots j_i\cdots j_n},a_{j_1\cdots j_i+1\cdots j_n}\rangle\mid$\\
+\hspace*{2em}$0\leqslant j_k\leqslant b_k-1,\ 1\leqslant k\leqslant n$ 且 $k\ne i,$\\
+\hspace*{2em}$0\leqslant j_i\leqslant b_i-2,$\\
+\hspace*{2em}$a_{j_1\cdots j_i\cdots j_n},a_{j_1\cdots j_i+1\cdots j_n}\in \mathrm D\quad \mathrm{i=2\ L\ n}\}$\\
+\DSTerm{基本操作：}\\
+\hspace*{1em}\texttt{InitArray(\&A,n,bound1,\ldots,boundn)}\\
+\hspace*{2em}操作结果：若维数 n 和各维长度合法，则构造相应的数组 A，并返回 OK。\\
+\hspace*{1em}\texttt{DestroyArray(\&A)}\\
+\hspace*{2em}操作结果：销毁数组 A。\\
+\hspace*{1em}\texttt{Value(A,\&e,index1,\ldots,indexn)}\\
+\hspace*{2em}初始条件：A 是 n 维数组，e 为元素变量，随后是 n 个下标值。\\
+\hspace*{2em}操作结果：若各下标不越界，则e赋值为所指定的A的元素值，并返回OK。\\
+\hspace*{1em}\texttt{Assign(\&A,e,index1,\ldots,indexn)}\\
+\hspace*{2em}初始条件：A 是 n 维数组，e 为元素变量，随后是 n 个下标值。\\
+\hspace*{2em}操作结果：若下标不越界，则将 e 的值赋给所指定的 A 的元素，并返回 OK。\\
+\}\ \texttt{ADT Array}
+\end{tcolorbox}
+\DSSubsection{4.4.2}{数组的顺序存储}
+由于对数组一般不进行插入或删除操作，也就是说，一旦建立了数组，则结构中的数据元素个数和元素之间的关系一般就不再发生变动，因此，采用顺序存储结构表示数组比较合适。
+
+由于存储单元是一维的结构，而数组可能是多维的结构，则用一组连续存储单元存放数组的数据元素就有次序约定问题。例如图4.14（a）所示的二维数组可以看成如图4.14（b）所示的一维数组，也可看成如图4.14（c）所示的一维数组。对应地，对二维数组可有两种存储方式：一种是以列序为主序的存储方式，如图4.15（a）所示；一种是以行序为主序的存储方式，如图4.15（b）所示。在扩展 Basic、Pascal、Java 和 C 语言中，用的都是以行序为主序的存储结构；而在 FORTRAN 语言中，用的是以列序为主序的存储结构。
+
+由此，对于数组，一旦规定了其维数和各维的长度，便可为它分配存储空间。反之，只要给出一组下标便可求得相应数组元素的存储位置。下面仅用以行序为主序的存储结构为例予以说明。
+
+假设每个数据元素占 $L$ 个存储单元，则二维数组 $A[0..m-1,0..n-1]$（下标从0开始，共有 $m$ 行 $n$ 列）中任一元素 $a_{ij}$ 的存储位置可由下式确定：
+\begin{equation*}\mathrm{LOC}(i,j)=\mathrm{LOC}(0,0)+(n\times i+j)L\tag{4-13}\end{equation*}

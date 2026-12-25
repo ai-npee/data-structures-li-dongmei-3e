@@ -1,0 +1,39 @@
+\DSPage{212}
+\begingroup\fontsize{9.68bp}{14.2bp}\selectfont
+这种用顶点表示活动，用弧表示活动间的优先关系的有向图称为以顶点表示活动的网（Activity On Vertex Network），简称 \textbf{AOV-网}。在网中，若从顶点 $v_i$ 到顶点 $v_j$ 有一条有向路径，则 $v_i$ 是 $v_j$ 的前驱；$v_j$ 是 $v_i$ 的后继。若 $\langle v_i,v_j\rangle$ 是网中一条弧，则 $v_i$ 是 $v_j$ 的直接前驱，$v_j$ 是 $v_i$ 的直接后继。
+
+在 AOV-网中，不应该出现有向环，因为存在环意味着某项活动应以自己为先决条件。显然，这是荒谬的。若设计出这样的流程图，工程便无法进行。而对程序的数据流图来说，则表明存在一个死循环。因此，对给定的 AOV-网应首先判定网中是否存在环。检测的办法是对有向图的顶点进行拓扑排序，若网中所有顶点都在它的拓扑有序序列中，则该 AOV-网中必定不存在环。
+
+所谓\textbf{拓扑排序}就是将 AOV-网中所有顶点排成一个线性序列，该序列满足：若在 AOV-网中从顶点 $v_i$ 到顶点 $v_j$ 有一条路径，则该线性序列中的顶点 $v_i$ 必定在顶点 $v_j$ 之前。
+
+\noindent\begin{minipage}{.59\linewidth}\setlength{\parindent}{2em}
+例如，图6.26所示的有向图有如下两个拓扑有序序列（当然，对此图也可构造出其他的拓扑有序序列）：
+
+$c_1,\allowbreak c_2,\allowbreak c_3,\allowbreak c_4,\allowbreak c_5,\allowbreak c_7,\allowbreak c_9,\allowbreak c_{10},\allowbreak c_{11},\allowbreak c_6,\allowbreak c_{12},\allowbreak c_8$
+
+和
+
+$c_9,\allowbreak c_{10},\allowbreak c_{11},\allowbreak c_6,\allowbreak c_1,\allowbreak c_{12},\allowbreak c_4,\allowbreak c_2,\allowbreak c_3,\allowbreak c_5,\allowbreak c_7,\allowbreak c_8$
+
+学生必须按照拓扑有序的顺序来安排学习计划，这样才能保证学习任一门课程时其先修课程已经学过。那么如何进行拓扑排序呢？
+\end{minipage}\hfill\begin{minipage}{.40\linewidth}
+\input{pages/figures/p224-course.tex}
+\DSFigCaption{6.26}{表示课程之间优先关系的有向图}
+\end{minipage}\par
+\DSParaTitle{2．拓扑排序的过程}
+（1）在有向图中选一个无前驱的顶点且输出它。
+
+（2）从图中删除该顶点和所有以它为尾的弧。
+
+（3）重复（1）和（2），直至不存在无前驱的顶点。
+
+（4）若此时输出的顶点数小于有向图中的顶点数，则说明有向图中存在环，否则输出的顶点序列即一个拓扑序列。
+
+以图6.27（a）中所示的有向图为例，$v_1$ 和 $v_6$ 没有前驱，则可任选一个。假设先输出 $v_6$，在删除 $v_6$ 及弧 $\langle v_6,v_4\rangle$、$\langle v_6,v_5\rangle$ 之后，只有顶点 $v_1$ 没有前驱，则输出 $v_1$ 且删去 $v_1$ 及弧 $\langle v_1,v_2\rangle$、$\langle v_1,v_3\rangle$ 和 $\langle v_1,v_4\rangle$，之后 $v_3$ 和 $v_4$ 都没有前驱。依次类推，可从中任选一个继续进行。整个拓扑排序的过程如图6.27所示，最后可得到该有向图的拓扑有序序列为 $v_6,v_1,v_4,v_3,v_2,v_5$。
+
+\input{pages/figures/p224-topo.tex}
+\DSFigCaption{6.27}{AOV-网及其拓扑有序序列产生的过程}
+\DSParaTitle{3．拓扑排序的实现}
+针对上述拓扑排序的过程，可采用邻接表作为有向图的存储结构。
+
+算法的实现要引入以下辅助的数据结构。\par\endgroup

@@ -1,0 +1,62 @@
+\begin{center}\resizebox*{!}{83mm}{\begin{tabular}{cccc}
+$\varnothing$&\begin{tikzpicture}[x=0.79cm,y=0.79cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](n13) at (0,0) {$\vcenter{\hbox{\shortstack{0\\13}}}$};
+\end{tikzpicture}
+&\begin{tikzpicture}[x=0.79cm,y=0.79cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](n13) at (0,0) {$\vcenter{\hbox{\shortstack{-1\\13}}}$};
+\node[v](n24) at (0.7,-0.7) {$\vcenter{\hbox{\shortstack{0\\24}}}$};
+\draw(n13) -- (n24);
+\end{tikzpicture}
+&\begin{tikzpicture}[x=0.79cm,y=0.79cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](n13) at (0,0) {$\vcenter{\hbox{\shortstack{-2\\13}}}$};
+\node[v](n24) at (0.7,-0.7) {$\vcenter{\hbox{\shortstack{-1\\24}}}$};
+\node[v](n37) at (1.4,-1.4) {$\vcenter{\hbox{\shortstack{0\\37}}}$};
+\draw(n13) -- (n24);
+\draw(n24) -- (n37);
+\end{tikzpicture}
+\\（a）空树&（b）插入13&（c）插入24&（d）插入37\\[1mm]
+\multicolumn{2}{c}{\begin{tikzpicture}[x=0.79cm,y=0.79cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](n24) at (0,0) {$\vcenter{\hbox{\shortstack{0\\24}}}$};
+\node[v](n13) at (-0.7,-0.7) {$\vcenter{\hbox{\shortstack{0\\13}}}$};
+\node[v](n37) at (0.7,-0.7) {$\vcenter{\hbox{\shortstack{0\\37}}}$};
+\draw(n24) -- (n13);
+\draw(n24) -- (n37);
+\end{tikzpicture}
+}&\multicolumn{2}{c}{\begin{tikzpicture}[x=0.79cm,y=0.79cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](n24) at (0,0) {$\vcenter{\hbox{\shortstack{-2\\24}}}$};
+\node[v](n13) at (-0.7,-0.7) {$\vcenter{\hbox{\shortstack{0\\13}}}$};
+\node[v](n37) at (0.7,-0.7) {$\vcenter{\hbox{\shortstack{-2\\37}}}$};
+\node[v](n90) at (1.4,-1.4) {$\vcenter{\hbox{\shortstack{1\\90}}}$};
+\node[v](n53) at (0.7,-2.1) {$\vcenter{\hbox{\shortstack{0\\53}}}$};
+\draw(n24) -- (n13);
+\draw(n24) -- (n37);
+\draw(n37) -- (n90);
+\draw(n90) -- (n53);
+\end{tikzpicture}
+}\\
+\multicolumn{2}{c}{（e）向左逆时针旋转平衡}&\multicolumn{2}{c}{（f）相继插入90和53}\\
+\multicolumn{2}{c}{\begin{tikzpicture}[x=0.79cm,y=0.79cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](n24) at (0,0) {$24$};
+\node[v](n13) at (-0.7,-0.7) {$13$};
+\node[v](n37) at (0.7,-0.7) {$37$};
+\node[v](n53) at (1.4,-1.4) {$53$};
+\node[v](n90) at (2.1,-2.1) {$90$};
+\draw(n24) -- (n13);
+\draw(n24) -- (n37);
+\draw(n37) -- (n53);
+\draw(n53) -- (n90);
+\end{tikzpicture}
+}&\multicolumn{2}{c}{\begin{tikzpicture}[x=0.79cm,y=0.79cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](n24) at (0,0) {$\vcenter{\hbox{\shortstack{-1\\24}}}$};
+\node[v](n13) at (-0.7,-0.7) {$\vcenter{\hbox{\shortstack{0\\13}}}$};
+\node[v](n53) at (0.7,-0.7) {$\vcenter{\hbox{\shortstack{0\\53}}}$};
+\node[v](n37) at (0,-1.4) {$\vcenter{\hbox{\shortstack{0\\37}}}$};
+\node[v](n90) at (1.4,-1.4) {$\vcenter{\hbox{\shortstack{0\\90}}}$};
+\draw(n24) -- (n13);
+\draw(n24) -- (n53);
+\draw(n53) -- (n37);
+\draw(n53) -- (n90);
+\end{tikzpicture}
+}\\
+\multicolumn{2}{c}{（g）第一次向右顺时针旋转}&\multicolumn{2}{c}{（h）第二次向左逆时针旋转平衡}
+\end{tabular}}\end{center}

@@ -1,0 +1,59 @@
+\DSPage{204}
+可以看出，克鲁斯卡尔算法逐步增加生成树的边，与普里姆算法相比，其可称为“{\color{DSBlue}\bfseries 加边法}”。与普里姆算法一样，每次选择最小边时，可能有多条同样权值的边可选，可以任选其一。
+
+\DSParaTitle{（2）克鲁斯卡尔算法的实现}
+算法的实现要引入以下辅助的数据结构。
+
+① 结构体数组 Edge：存储边的信息，包括边的两个顶点信息和权值。
+\begin{DSCode}
+//辅助数组Edges的定义
+struct
+{
+  VerTexType Head;       //边的始点
+  VerTexType Tail;       //边的终点
+  ArcType lowcost;       //边上的权值
+}Edge[arcnum];
+\end{DSCode}
+② $\mathrm{Vexset}[i]$：标识各个顶点所属的连通分量。对每个顶点 $v_i\in V$，在辅助数组中存在一个相应元素 $\mathrm{Vexset}[i]$ 表示该顶点所在的连通分量。初始时 $\mathrm{Vexset}[i]=i$，表示各顶点自成一个连通分量。
+\begin{DSCode}
+//辅助数组Vexset的定义
+int Vexset[MVNum];
+\end{DSCode}
+\DSAlgorithm{6.9}{克鲁斯卡尔算法}
+【算法步骤】
+
+① 将数组 Edge 中的元素按权值从小到大排序。
+
+② 依次查看数组 Edge 中的边，循环执行以下操作：
+
+$\bullet$\quad 依次从排好序的数组 Edge 中选出一条边 $(v_1,v_2)$；
+
+$\bullet$\quad 在 Vexset 中分别查找 $v_1$ 和 $v_2$ 所在的连通分量 $\mathit{vs}_1$ 和 $\mathit{vs}_2$ 进行判断：
+
+\hspace*{1em}\ding{226}\quad 如果 $\mathit{vs}_1$ 和 $\mathit{vs}_2$ 不等，表明所选的两个顶点分属不同的连通分量，输出此边，并合并 $\mathit{vs}_1$ 和 $\mathit{vs}_2$ 两个连通分量；
+
+\hspace*{1em}\ding{226}\quad 如果 $\mathit{vs}_1$ 和 $\mathit{vs}_2$ 相等，表明所选的两个顶点属于同一个连通分量，舍去此边而选择下一条权值最小的边。
+
+% 配套资源标签：克鲁斯卡尔算法。
+【算法描述】
+\begin{DSCode}
+void MiniSpanTree_ Kruskal(AMGraph G)
+{//无向网G以邻接矩阵形式存储，构造G的最小生成树，输出树的各条边
+  Sort(Edge);                   //将数组Edge中的元素按权值从小到大排序
+  for(i=0;i<G.vexnum;++i)       //辅助数组，表示各顶点自成一个连通分量
+    Vexset[i]=i;
+  for(i=0;i<G.arcnum;++i)       //依次查看数组Edge中的边
+  {
+    v1=LocateVex(G,Edge[i].Head); //v1为边的始点Head的下标
+    v2=LocateVex(G,Edge[i].Tail); //v2为边的终点Tail的下标
+    vs1=Vexset[v1];             //获取边Edge[i]的始点所在的连通分量vs1
+    vs2=Vexset[v2];             //获取边Edge[i]的终点所在的连通分量vs2
+    if(vs1!=vs2)                //边的两个顶点分属不同的连通分量
+    {
+      cout<< Edge[i].Head << Edge[i].Tail;//输出此边
+      for(j=0;j<G.vexnum;++j)   //合并vs1和vs2两个分量，即两个集合统一编号
+      if(Vexset[j]==vs2) Vexset[j]=vs1; //集合编号为vs2的都改为vs1
+    }                           //if
+  }                             //for
+}
+\end{DSCode}

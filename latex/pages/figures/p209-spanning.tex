@@ -1,0 +1,33 @@
+\begin{tikzpicture}[x=5mm,y=5mm,>=stealth,font=\scriptsize,c/.style={draw,circle,minimum size=4mm,inner sep=.5pt}]
+\node[c] (a1) at (2,0) {$v_{1}$};
+\node[c] (a2) at (0.7,-1) {$v_{2}$};
+\node[c] (a3) at (3.3,-1) {$v_{3}$};
+\node[c] (a4) at (0.7,-2.3) {$v_{4}$};
+\node[c] (a6) at (3.3,-2.3) {$v_{6}$};
+\node[c] (a8) at (0.7,-3.6) {$v_{8}$};
+\node[c] (a7) at (3.3,-3.6) {$v_{7}$};
+\node[c] (a5) at (0.7,-4.9) {$v_{5}$};
+\draw[-] (a1) -- (a2);
+\draw[-] (a1) -- (a3);
+\draw[-] (a2) -- (a4);
+\draw[-] (a4) -- (a8);
+\draw[-] (a8) -- (a5);
+\draw[-] (a3) -- (a6);
+\draw[-] (a6) -- (a7);
+\node[c] (b1) at (8,0) {$v_{1}$};
+\node[c] (b2) at (6.5,-1) {$v_{2}$};
+\node[c] (b3) at (9.5,-1) {$v_{3}$};
+\node[c] (b4) at (5.8,-2.3) {$v_{4}$};
+\node[c] (b5) at (7.2,-2.3) {$v_{5}$};
+\node[c] (b6) at (8.8,-2.3) {$v_{6}$};
+\node[c] (b7) at (10.3,-2.3) {$v_{7}$};
+\node[c] (b8) at (5.8,-3.6) {$v_{8}$};
+\draw[-] (b1) -- (b2);
+\draw[-] (b1) -- (b3);
+\draw[-] (b2) -- (b4);
+\draw[-] (b2) -- (b5);
+\draw[-] (b3) -- (b6);
+\draw[-] (b3) -- (b7);
+\draw[-] (b4) -- (b8);
+\draw[dashed] (a2) -- (-.3,-1.7) -- (-.3,-4.2) -- (a5);\draw[dashed] (a3)--(2.3,-1.7)--(2.3,-3)--(a7);
+\draw[dashed] (b5)--(b8);\draw[dashed] (b6)--(b7);\node at (1.0,-5.8){（a）$G_4$的深度优先生成树};\node at (9.1,-5.8){（b）$G_4$的广度优先生成树};\end{tikzpicture}

@@ -1,0 +1,8 @@
+\begin{center}\begin{tikzpicture}[x=7mm,y=7mm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.5mm}]
+\node[v] (v0) at (0,0) {$v_0$};\node[v] (v1) at (0,-1.4) {$v_1$};\node[v] (v2) at (1.5,-2.25) {$v_2$};
+\node[v] (v3) at (3,-1.4) {$v_3$};\node[v] (v4) at (3,0) {$v_4$};\node[v] (v5) at (1.5,.85) {$v_5$};
+\draw[->] (v0) -- node[sloped,above]{100}(v5);\draw[->] (v0) -- node[above]{30}(v4);
+\draw[->] (v4) -- node[above right]{60}(v5);\draw[->] (v4) -- node[right]{20}(v3);
+\draw[->] (v3) -- node[left]{10}(v5);\draw[->] (v2) -- node[above]{50}(v3);
+\draw[->] (v0) -- node[right]{10}(v2);\draw[->] (v1) -- node[below]{5}(v2);
+\end{tikzpicture}\end{center}

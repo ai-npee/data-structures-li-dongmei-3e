@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=3.0mm,y=3.6mm,font=\scriptsize]
+\foreach \pass/\off/\pat/\idx/\name/\yy in {1/0/2/2/一/0,2/1/1/2/二/5,3/2/6/3/三/10,4/5/8/8/四/15}{
+\begin{scope}[shift={(0,-\yy)}]
+\node at (-6.8,-.5){第\name 趟};\node at (-3.4,0){主串};\node at (-3.4,-1){模式};
+\foreach \v [count=\n] in {a,c,a,b,a,a,b,a,a,b,c,a,c,a,a,b,c}{
+ \def\bld{}\ifcase\pass\or\ifnum\n=1 \def\bld{\bfseries}\fi\or\or\ifnum\n>2 \ifnum\n<8 \def\bld{\bfseries}\fi\fi\or\ifnum\n>5 \ifnum\n<14 \def\bld{\bfseries}\fi\fi\fi
+ \node at (\n,0){\bld\v};}
+\foreach \v [count=\n] in {a,b,a,a,b,c,a,c}{\ifnum\n>\pat\else
+ \def\bld{}\ifcase\pass\or\ifnum\n=1 \def\bld{\bfseries}\fi\or\or\ifnum\n<6 \def\bld{\bfseries}\fi\or\def\bld{\bfseries}\fi
+ \node at (\off+\n,-1){\bld\v};\fi}
+\ifnum\pass=4\node at (5.52,-1){(};\node at (7.46,-1){)};\fi
+\node[anchor=west] at (\idx-.42,1){$\downarrow i=\idx$\ifnum\pass=3 $\to \downarrow i=8$\fi\ifnum\pass=4 $\longrightarrow \downarrow i=14$\fi};
+\node[anchor=west] at (\idx-.42,-2){\ifcase\pass\or $\uparrow j=2$\quad next[2]=1\or $\uparrow j=1$\quad next[1]=0\or $\uparrow j=1\longrightarrow j=6$\quad next[6]=3\or $\uparrow j=3\longrightarrow \uparrow j=9$\fi};
+\end{scope}}\end{tikzpicture}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=0.8cm,y=0.8cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](na) at (0,0) {$a$};
+\node[v](nb) at (1.14,1.55) {$b$};
+\node[v](nc) at (1.9,-0.2) {$c$};
+\node[v](nd) at (1.14,-2.15) {$d$};
+\node[v](ne) at (2.53,1.03) {$e$};
+\node[v](nf) at (2.65,-1.35) {$f$};
+\node[v](ng) at (3.5,-0.17) {$g$};
+\draw[->](na) -- node[midway,left,inner sep=.7pt]{15}(nb);
+\draw[->](na) -- node[midway,above,inner sep=.7pt]{2}(nc);
+\draw[->](na) -- node[midway,left,inner sep=.7pt]{12}(nd);
+\draw[->](nb) -- node[midway,above,inner sep=.7pt]{6}(ne);
+\draw[->](nc) -- node[midway,left,inner sep=.7pt]{8}(ne);
+\draw[->](ne) -- node[midway,right,inner sep=.7pt]{9}(ng);
+\draw[->](nc) -- node[midway,right,inner sep=.7pt]{4}(nf);
+\draw[->](nf) -- node[midway,right,inner sep=.7pt]{10}(ng);
+\draw[->](nf) -- node[midway,above,inner sep=.7pt]{5}(nd);
+\draw[->](ng) to[bend right=65] node[midway,above,inner sep=.7pt]{4}(nb);
+\draw[->](nd) to[bend right=57] node[midway,below,inner sep=.7pt]{3}(ng);
+\end{tikzpicture}

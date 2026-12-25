@@ -1,0 +1,82 @@
+\begin{center}\resizebox{.97\linewidth}{!}{\begin{tikzpicture}[font=\scriptsize,baseline=(current bounding box.center),c/.style={circle,draw,inner sep=1pt,minimum size=5mm},b/.style={rectangle,draw,fill=black!18,inner sep=0pt,minimum width=4.3mm,minimum height=2.8mm}]
+\node[c,fill=black!18] (n0) at (0.99375,0) {祖};
+\node[c,fill=white] (n1) at (0.3975,-0.8) {父};
+\node[b] (n2) at (0,-1.6) {};
+\node[c,fill=white] (n3) at (0.795,-1.6) {新};
+\node[b] (n4) at (0.53,-2.4000000000000004) {};
+\node[b] (n5) at (1.06,-2.4000000000000004) {};
+\node[b] (n6) at (1.59,-0.8) {叔};
+\draw[thin] (n0)--(n1);
+\draw[semithick] (n1)--(n2);
+\draw[thin] (n1)--(n3);
+\draw[semithick] (n3)--(n4);
+\draw[semithick] (n3)--(n5);
+\draw[semithick] (n0)--(n6);\end{tikzpicture}\hspace{1mm}$\xrightarrow{\text{左旋}}$\hspace{1mm}\begin{tikzpicture}[font=\scriptsize,baseline=(current bounding box.center),c/.style={circle,draw,inner sep=1pt,minimum size=5mm},b/.style={rectangle,draw,fill=black!18,inner sep=0pt,minimum width=4.3mm,minimum height=2.8mm}]
+\node[c,fill=black!18] (n0) at (1.1262500000000002,0) {祖};
+\node[c,fill=white] (n1) at (0.6625000000000001,-0.8) {新};
+\node[c,fill=white] (n2) at (0.265,-1.6) {父};
+\node[b] (n3) at (0,-2.4000000000000004) {};
+\node[b] (n4) at (0.53,-2.4000000000000004) {};
+\node[b] (n5) at (1.06,-1.6) {};
+\node[b] (n6) at (1.59,-0.8) {叔};
+\draw[thin] (n0)--(n1);
+\draw[thin] (n1)--(n2);
+\draw[semithick] (n2)--(n3);
+\draw[semithick] (n2)--(n4);
+\draw[semithick] (n1)--(n5);
+\draw[semithick] (n0)--(n6);\end{tikzpicture}\hspace{1mm}$\xrightarrow{\text{右旋并变色}}$\hspace{1mm}\begin{tikzpicture}[font=\scriptsize,baseline=(current bounding box.center),c/.style={circle,draw,inner sep=1pt,minimum size=5mm},b/.style={rectangle,draw,fill=black!18,inner sep=0pt,minimum width=4.3mm,minimum height=2.8mm}]
+\node[c,fill=black!18] (n0) at (0.7950000000000002,0) {新};
+\node[c,fill=white] (n1) at (0.265,-0.8) {父};
+\node[b] (n2) at (0,-1.6) {};
+\node[b] (n3) at (0.53,-1.6) {};
+\node[c,fill=white] (n4) at (1.3250000000000002,-0.8) {祖};
+\node[b] (n5) at (1.06,-1.6) {};
+\node[b] (n6) at (1.59,-1.6) {叔};
+\draw[thin] (n0)--(n1);
+\draw[semithick] (n1)--(n2);
+\draw[semithick] (n1)--(n3);
+\draw[thin] (n0)--(n4);
+\draw[semithick] (n4)--(n5);
+\draw[semithick] (n4)--(n6);\end{tikzpicture}}\\[1mm]
+{\scriptsize（a）双亲结点为左孩子，新结点为右孩子}\\[1mm]
+\resizebox{.97\linewidth}{!}{\begin{tikzpicture}[font=\scriptsize,baseline=(current bounding box.center),c/.style={circle,draw,inner sep=1pt,minimum size=5mm},b/.style={rectangle,draw,fill=black!18,inner sep=0pt,minimum width=4.3mm,minimum height=2.8mm}]
+\node[c,fill=black!18] (n0) at (0.5962500000000001,0) {祖};
+\node[b] (n1) at (0,-0.8) {叔};
+\node[c,fill=white] (n2) at (1.1925000000000001,-0.8) {父};
+\node[c,fill=white] (n3) at (0.795,-1.6) {新};
+\node[b] (n4) at (0.53,-2.4000000000000004) {};
+\node[b] (n5) at (1.06,-2.4000000000000004) {};
+\node[b] (n6) at (1.59,-1.6) {};
+\draw[semithick] (n0)--(n1);
+\draw[thin] (n0)--(n2);
+\draw[thin] (n2)--(n3);
+\draw[semithick] (n3)--(n4);
+\draw[semithick] (n3)--(n5);
+\draw[semithick] (n2)--(n6);\end{tikzpicture}\hspace{1mm}$\xrightarrow{\text{右旋}}$\hspace{1mm}\begin{tikzpicture}[font=\scriptsize,baseline=(current bounding box.center),c/.style={circle,draw,inner sep=1pt,minimum size=5mm},b/.style={rectangle,draw,fill=black!18,inner sep=0pt,minimum width=4.3mm,minimum height=2.8mm}]
+\node[c,fill=black!18] (n0) at (0.46375000000000005,0) {祖};
+\node[b] (n1) at (0,-0.8) {叔};
+\node[c,fill=white] (n2) at (0.9275000000000001,-0.8) {新};
+\node[b] (n3) at (0.53,-1.6) {};
+\node[c,fill=white] (n4) at (1.3250000000000002,-1.6) {父};
+\node[b] (n5) at (1.06,-2.4000000000000004) {};
+\node[b] (n6) at (1.59,-2.4000000000000004) {};
+\draw[semithick] (n0)--(n1);
+\draw[thin] (n0)--(n2);
+\draw[semithick] (n2)--(n3);
+\draw[thin] (n2)--(n4);
+\draw[semithick] (n4)--(n5);
+\draw[semithick] (n4)--(n6);\end{tikzpicture}\hspace{1mm}$\xrightarrow{\text{左旋并变色}}$\hspace{1mm}\begin{tikzpicture}[font=\scriptsize,baseline=(current bounding box.center),c/.style={circle,draw,inner sep=1pt,minimum size=5mm},b/.style={rectangle,draw,fill=black!18,inner sep=0pt,minimum width=4.3mm,minimum height=2.8mm}]
+\node[c,fill=black!18] (n0) at (0.7950000000000002,0) {新};
+\node[c,fill=white] (n1) at (0.265,-0.8) {祖};
+\node[b] (n2) at (0,-1.6) {叔};
+\node[b] (n3) at (0.53,-1.6) {};
+\node[c,fill=white] (n4) at (1.3250000000000002,-0.8) {父};
+\node[b] (n5) at (1.06,-1.6) {};
+\node[b] (n6) at (1.59,-1.6) {};
+\draw[thin] (n0)--(n1);
+\draw[semithick] (n1)--(n2);
+\draw[semithick] (n1)--(n3);
+\draw[thin] (n0)--(n4);
+\draw[semithick] (n4)--(n5);
+\draw[semithick] (n4)--(n6);\end{tikzpicture}}\\[1mm]
+{\scriptsize（b）双亲结点为右孩子，新结点为左孩子}\end{center}

@@ -1,0 +1,39 @@
+\DSPage{152}
+\begingroup\fontsize{9.68bp}{14.4bp}\selectfont
+\DSParaTitle{（1）创建二叉树的存储结构——二叉链表}
+为简化问题，设二叉树中结点的元素均为单字符。假设按先序遍历的顺序建立二叉链表，T 为指向根结点的指针，对于给定的一个字符序列，依次读入字符，从根结点开始，递归创建二叉树。
+\par\noindent\begin{minipage}{.75\linewidth}\DSAlgorithm{5.3}{按照先序遍历的顺序建立二叉链表}
+\par【算法步骤】
+\par ① 读取字符序列，读入字符 ch。
+\par ② 如果 ch 是一个“\#”字符，则表明该二叉树为空树，即 T 为 NULL；否则执行以下操作：
+\begin{itemize}[nosep,leftmargin=2.25em,label={\textcolor{DSBlue}{\textbullet}}]\item 申请一个结点空间 T；\item 将 ch 赋给 \texttt{T->data}；\item 递归创建 T 的左子树；\item 递归创建 T 的右子树。\end{itemize}\end{minipage}\hfill\begin{minipage}{.22\linewidth}\centering\scriptsize 先序遍历的顺序建立二叉链表\end{minipage}
+\par【算法描述】
+\begin{DSCode}
+void CreateBiTree(BiTree &T)
+{//按先序次序输入二叉树中结点的值(单字符)，创建二叉链表表示的二叉树T
+   cin>>ch;
+   if(ch=='#') T=NULL;                  //递归结束，建空树
+   else                                //递归创建二叉树
+   {
+      T=new BiTNode;                    //生成根结点
+      T->data=ch;                       //根结点数据域置为ch
+      CreateBiTree(T->lchild);          //递归创建左子树
+      CreateBiTree(T->rchild);          //递归创建右子树
+   }                                    //else
+}
+\end{DSCode}
+例如，对图 5.10（b）所示的二叉树，读入字符的顺序为 \texttt{ABC\#\#DE\#G\#\#F\#\#\#}（其中 \# 表示空树），可建立相应的二叉链表。
+\DSParaTitle{（2）复制二叉树}
+复制二叉树就是利用已有的一棵二叉树复制得到另外一棵与其完全相同的二叉树。根据二叉树的特点，复制步骤如下：若二叉树不空，则首先复制根结点，这相当于二叉树先序遍历算法中访问根结点的语句；然后分别复制二叉树根结点的左子树和右子树，这相当于先序遍历中递归遍历左子树和右子树的语句。因此，复制函数的实现与二叉树先序遍历的实现非常类似。
+\par\noindent\begin{minipage}{.75\linewidth}\DSAlgorithm{5.4}{复制二叉树}
+\par【算法步骤】
+\par 如果是空树，递归结束，否则执行以下操作：
+\begin{itemize}[nosep,leftmargin=2.25em,label={\textcolor{DSBlue}{\textbullet}}]\item 申请一个新结点空间，复制根结点；\item 递归复制左子树；\item 递归复制右子树。\end{itemize}\end{minipage}\hfill\begin{minipage}{.22\linewidth}\centering\scriptsize 复制二叉树\end{minipage}
+\par【算法描述】
+\begin{DSCode}
+void Copy(BiTree T,BiTree &NewT)
+{//复制一棵和T完全相同的二叉树
+   if(T==NULL)                           //如果是空树，递归结束
+   {
+\end{DSCode}
+\par\endgroup

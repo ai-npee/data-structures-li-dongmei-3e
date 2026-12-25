@@ -1,0 +1,47 @@
+\DSPage{215}
+\begingroup\fontsize{9.68bp}{14.0bp}\selectfont
+\[\mathit{ve}(0)=0\]
+\[\mathit{ve}(i)=\max\{\mathit{ve}(k)+w_{k,i}\}\quad\langle v_k,v_i\rangle\in T,\quad1\le i\le n-1\]
+其中，$T$ 是所有以 $v_i$ 为头的弧的集合，$w_{k,i}$ 是弧 $\langle v_k,v_i\rangle$ 的权值，即对应活动 $\langle v_k,v_i\rangle$ 的持续时间。
+
+\DSParaTitle{（2）事件 $v_i$ 的最迟发生时间 $\mathit{vl}(i)$}
+事件 $v_i$ 的发生不得延误 $v_i$ 的每一后继事件的最迟发生时间。为了不拖延工期，$v_i$ 的最迟发生时间不得迟于其后继事件 $v_k$ 的最迟发生时间减去活动 $\langle v_i,v_k\rangle$ 的持续时间。
+
+求出 $\mathit{ve}(i)$ 后，可根据逆拓扑顺序从汇点开始向源点递推，求出 $\mathit{vl}(i)$。
+\[\mathit{vl}(n-1)=\mathit{ve}(n-1)\]
+\[\mathit{vl}(i)=\min\{\mathit{vl}(k)-w_{i,k}\}\quad\langle v_i,v_k\rangle\in S,\quad0\le i\le n-2\]
+其中，$S$ 是所有以 $v_i$ 为尾的弧的集合，$w_{i,k}$ 是弧 $\langle v_i,v_k\rangle$ 的权值。
+
+\DSParaTitle{（3）活动 $a_i=\langle v_j,v_k\rangle$ 的最早开始时间 $e(i)$}
+只有事件 $v_j$ 发生了，活动 $a_i$ 才能开始。所以，活动 $a_i$ 的最早开始时间等于事件 $v_j$ 的最早发生时间 $\mathit{ve}(j)$，即：
+\[e(i)=\mathit{ve}(j)\]
+
+\DSParaTitle{（4）活动 $a_i=\langle v_j,v_k\rangle$ 的最晚开始时间 $l(i)$}
+活动 $a_i$ 的开始时间需保证不延误事件 $v_k$ 的最迟发生时间。所以活动 $a_i$ 的最晚开始时间 $l(i)$ 等于事件 $v_k$ 的最迟发生时间 $\mathit{vl}(k)$ 减去活动 $a_i$ 的持续时间 $w_{j,k}$，即：
+\[l(i)=\mathit{vl}(k)-w_{j,k}\]
+显然，对于关键活动而言，$e(i)=l(i)$。对于非关键活动，$l(i)-e(i)$ 的值是该工程的时间余量，在此范围内的适度延误不会影响整个工程的工期。
+
+一个活动 $a_i$ 的最迟开始时间 $l(i)$ 和其最早开始时间 $e(i)$ 的差值 $l(i)-e(i)$ 是该活动完成的时间余量。它是在不增加完成整个工程所需的总时间的情况下，活动 $a_i$ 可以拖延的时间。当一活动的时间余量为0时，说明该活动必须如期完成，否则就会拖延整个工期。所以称 $l(i)-e(i)=0$，即 $l(i)=e(i)$ 时的活动 $a_i$ 是关键活动。
+
+\DSParaTitle{2．关键路径求解的过程}
+（1）对图中顶点进行排序，在排序过程中按拓扑序列求出每个事件的最早发生时间 $\mathit{ve}(i)$。
+
+（2）按逆拓扑序列求出每个事件的最迟发生时间 $\mathit{vl}(i)$。
+
+（3）求出每个活动 $a_i$ 的最早开始时间 $e(i)$。
+
+（4）求出每个活动 $a_i$ 的最晚开始时间 $l(i)$。
+
+（5）找出 $e(i)=l(i)$ 的活动 $a_i$，即关键活动。由关键活动形成的由源点到汇点的每一条路径就是关键路径，关键路径有可能不止一条。
+
+\DSExample{6.4}{对图6.28所示的 AOE-网，计算关键路径。}
+
+计算过程如下。
+
+（1）计算各顶点事件 $v_i$ 的最早发生时间 $\mathit{ve}(i)$。
+\noindent\hspace*{2em}$\mathrm{ve}(0)=0$\par
+\noindent\hspace*{2em}$\mathrm{ve}(1)=\max\{\mathrm{ve}(0)+w_{0,1}\}=6$\par
+\noindent\hspace*{2em}$\mathrm{ve}(2)=\max\{\mathrm{ve}(0)+w_{0,2}\}=4$\par
+\noindent\hspace*{2em}$\mathrm{ve}(3)=\max\{\mathrm{ve}(0)+w_{0,3}\}=5$\par
+\noindent\hspace*{2em}$\mathrm{ve}(4)=\max\{\mathrm{ve}(1)+w_{1,4},\mathrm{ve}(2)+w_{2,4}\}=7$\par
+\noindent\hspace*{2em}$\mathrm{ve}(5)=\max\{\mathrm{ve}(3)+w_{3,5}\}=7$\par\par\endgroup

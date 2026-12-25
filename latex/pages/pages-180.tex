@@ -1,0 +1,41 @@
+\DSPage{180}
+● 当前结点不是curHeight层第一个结点时，判断是否更新该层结点的最大值；
+\par ● 递归遍历当前结点的左子树；
+\par ● 递归遍历当前结点的右子树。
+\par ③ 返回每层的最大值集合res。
+\par【算法描述】
+\begin{DSCode}
+#define MAX_NODE_SIZE 10001
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+void PreOrderTraverse(int *res, int *pos, struct TreeNode* root, int curHeight)
+{//先序遍历进行深度优先搜索
+    if (curHeight == *pos)                //curHeight层第一个结点直接写入res
+        res[(*pos)++] = root->val;
+    else                                  //判断是否更新curHeight层结点的最大值
+        res[curHeight] = MAX(res[curHeight], root->val);
+    if (root->left)
+        PreOrderTraverse(res, pos, root->left, curHeight + 1);
+    if (root->right)
+        PreOrderTraverse(res, pos, root->right, curHeight + 1);
+}
+
+int* largestValues(struct TreeNode* root, int* returnSize)
+{//寻找每层的最大值
+    if (!root)                             //若树为空，返回NULL
+    {
+        *returnSize = 0;
+        return NULL;
+    }
+    int* res = (int*) malloc(MAX_NODE_SIZE * sizeof (int));
+    *returnSize = 0;
+    PreOrderTraverse(res, returnSize, root, 0);  //先序遍历方法递归遍历二叉树
+    return res;                                  //返回每层最大值集合res
+}
+\end{DSCode}
+【算法分析】
+\par 二叉树的每个结点会被访问一次且只会被访问一次，时间复杂度为$O(n)$；空间复杂度主要取决于递归时栈空间的开销，栈中元素个数不会超过树的结点数，因此空间复杂度为$O(n)$。
+\DSSection{5.11}{小结}
+树和二叉树是一类具有层次关系的非线性数据结构，本章主要内容如下。
+\par（1）二叉树是一种常用的树结构，二叉树具有一些特殊的性质，而满二叉树和完全二叉树又是两种特殊形态的二叉树。
+\par（2）二叉树有两种存储表示：顺序存储和链式存储。顺序存储就是把二叉树的所有结点按照层次顺序存储到连续的存储单元中，这种存储更适用于完全二叉树。链式存储又称二叉链表，每个结点包括两个指针，分别指向其左孩子和右孩子。链式存储是二叉树常用的存储结构。
+\par（3）树的存储结构有3种：双亲表示法、孩子表示法和孩子兄弟表示法。孩子兄弟表示法是常用的表示法，任意一棵树都能通过孩子兄弟表示法转换为二叉树进行存储。森林与二叉树

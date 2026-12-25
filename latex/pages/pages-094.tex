@@ -1,0 +1,46 @@
+\DSPage{94}
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},start=4,nosep]\item 返回有效括号字符串 news。\end{enumerate}
+\noindent【算法描述】
+\begin{DSCode}
+char* minRemoveToMakeValid(char* s)
+{//返回有效括号字符串
+    int n = strlen(s);
+    int* stk = (int*)malloc(n * sizeof(int));
+    int top = 0;
+    for(int i = 0; i < n; i++)        //遍历s
+    {
+        if(s[i] != '(' && s[i] != ')')
+            continue;
+        else if(s[i] == '(')          //遇到“(”，将其下标入栈
+            stk[top++] = i;
+        else                          //遇到“)”
+        {
+            if(top == 0)              //栈为空，将其在原字符串中标记为-1
+                s[i] = -1;
+            else                      //栈不为空，弹出栈顶元素
+                stk[top--];
+        }
+    }
+    for(int i = 0; i < top; i++)      //处理栈中剩余的不合理括号
+        s[stk[i]] = -1;
+    int i = 0, j = 0;
+    char* news = (char*)calloc(n+1, sizeof(char));
+    while (j < n)                     //遍历字符串，生成有效括号字符串
+    {
+        if (s[j] != -1)
+            news[i++] = s[j++];
+        else
+            j++;
+    }
+    return news;
+}
+\end{DSCode}
+\noindent【算法分析】
+\par 算法首先需要遍历字符串一次，统计需要删除的括号，这一步的时间复杂度是 $O(n)$，之后需要遍历修改后的字符串，返回有效括号字符串，这一步的时间复杂度也是 $O(n)$，因此算法的整体时间复杂度为 $O(n)$；算法使用栈来统计需要删除的括号，在最坏情况下，栈将存储 $n$ 个元素，另外字符串 news 用于存储最终的有效括号字符串，在最坏情况下，news 的长度与原字符串相同，均为 $n$，因此算法空间复杂度为 $O(n)$。
+\par\textbf{【算法练习题 3.3】}LeetCode 1823 找出游戏的获胜者$\bigstar\,\bigstar$
+\par【问题描述】
+\par 假设共有 $n$ 名小伙伴一起做游戏，小伙伴们围成一圈，顺时针从 1 到 $n$ 编号，即从小伙伴 $i$ 的位置顺时针移动一位会到达小伙伴 $i+1$ 的位置，其中，$1\leqslant i<n$，从小伙伴 $n$ 的位置顺时针移动一位会回到小伙伴 1 的位置。游戏遵循如下规则。
+\begin{enumerate}[label={（\arabic*）},nosep]
+\item 从小伙伴 1 所在位置开始。
+\item 朝顺时针方向数 $k$ 名小伙伴，计数时需要包含起始时的那位小伙伴。绕圈进行计数，
+\end{enumerate}

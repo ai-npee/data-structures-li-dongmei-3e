@@ -1,0 +1,28 @@
+\DSPage{57}
+【问题分析】
+
+记给定链表的长度为 \(n\)，首先设置一个带头结点的链表 s 和指针 cur，并将 cur 指向 s 的头结点；然后将链表结点按照 \(k\) 个一组进行分组，可以得到有 \(\lfloor n/k\rfloor\) 个分组需要进行翻转；对每个分组进行翻转，并使用后插法将翻转后的各个分组插入 s；然后将 cur 指向翻转部分链表的尾结点位置，为下一组翻转做准备；将不需要进行翻转的部分直接插入翻转部分链表尾部；最后返回翻转后的链表。具体实现步骤如图2.33所示。
+\begin{center}\resizebox{.56\linewidth}{!}{\input{pages/figures/p069-reverse-steps.tex}}\DSFigCaption{2.33}{LeetCode 25具体实现步骤}\end{center}
+【算法步骤】\par
+① 定义 s 指针，指向新生成的链表的头结点。\par
+② 定义 cur 指针，将 cur 指向 s。\par
+③ 定义 slow、fast 和 prev 指针，并将 slow 指向原链表首元结点，fast 和 prev 置空。\par
+④ 统计链表结点个数 \(n\)，并计算需要进行翻转的组数\(\lfloor n/k\rfloor\)。\par
+⑤ 针对需要翻转的各组结点循环执行以下操作：
+\begin{itemize}[nosep,label=\textcolor{DSBlue}{\(\bullet\)}]
+\item slow 指向当前结点，fast 指向 slow 的后继结点，然后将 slow 的指针域指向前驱结点 prev，实现组内结点的翻转；
+\item 使用后插法将翻转后的各组结点插入 s；
+\item cur 指向翻转部分链表尾部。
+\end{itemize}
+⑥ 将不需要进行翻转的部分直接插入到链表尾部，即 cur 的指针域指向此部分的第一个结点。\par
+⑦ 将 newhead 指向链表 s 的首元结点，并返回翻转后的链表 newhead。\par
+【算法描述】
+\begin{DSCode}
+struct ListNode* reverseKGroup(struct ListNode* head, int k)
+{//k个一组对链表进行翻转
+    int x=k;
+    int n=0;
+    struct ListNode* s = (struct ListNode*)malloc(sizeof(struct ListNode));
+    struct ListNode* cur=s;                 //定义cur，指向s
+    struct ListNode* slow=head;
+\end{DSCode}

@@ -1,0 +1,48 @@
+\DSPage{238}
+其他数据项）。
+\begin{DSCode}
+//-----二叉排序树的二叉链表存储表示-----
+typedef struct
+{
+  KeyType key;                     //关键字项
+  InfoType otherinfo;              //其他数据项
+}ElemType;                         //每个结点的数据域的类型
+typedef struct BSTNode
+{
+  ElemType data;                   //每个结点的数据域包括关键字项和其他数据项
+  struct BSTNode *lchild,*rchild;  //左右孩子指针
+}BSTNode,*BSTree;
+\end{DSCode}
+\DSParaTitle{2．二叉排序树的查找}
+因为二叉排序树可以看成一个有序表，所以在二叉排序树上进行查找和折半查找类似，也是一个逐步缩小查找范围的过程。
+
+\DSAlgorithm{7.4}{二叉排序树的递归查找}
+【算法步骤】
+
+① 若二叉排序树为空，则查找失败，返回空指针。
+
+② 若二叉排序树非空，将给定值 key 与根结点的关键字 \texttt{T->data.key} 进行比较：
+
+$\bullet$\quad 若 key 等于 \texttt{T->data.key}，则查找成功，返回根结点地址；
+
+$\bullet$\quad 若 key 小于 \texttt{T->data.key}，则递归查找左子树；
+
+$\bullet$\quad 若 key 大于 \texttt{T->data.key}，则递归查找右子树。
+
+模仿折半查找算法7.3，读者可以很容易写出二叉排序树查找的非递归算法。下面以递归形式给出此查找算法。
+
+【算法描述】
+\begin{DSCode}
+BSTree SearchBST(BSTree T,KeyType key)
+{//在根指针T所指二叉排序树中递归地查找某关键字等于key的数据元素
+ //若查找成功，则返回指向该数据元素结点的指针，否则返回空指针
+  if((!T)||key==T->data.key) return T;       //查找结束
+  else if(key<T->data.key) return SearchBST(T->lchild,key); //在左子树中继续查找
+  else return SearchBST(T->rchild,key);      //在右子树中继续查找
+}
+\end{DSCode}
+例如，在图7.5（a）所示的二叉排序树中查找关键字等于100的记录（树中结点内的数均为记录的关键字）。首先以 $\mathrm{key}=100$ 和根结点的关键字进行比较，因为 $\mathrm{key}>45$，则查找以45为根的右子树，此时右子树不空，且 $\mathrm{key}>53$，则继续查找以结点100为根的右子树，由于 key 和53的右子树根的关键字100相等，因此查找成功，返回指向结点100的指针值。又如在图7.5（a）中查找关键字等于40的记录，和上述过程类似，在给定值 key 与关键字45、12及37相继比较之后，继续查找以结点37为根的右子树，此时右子树为空，则说明该树中没有待查记录，故查找不成功，返回指针值为 NULL。
+
+【算法分析】
+
+从上述的两个查找例子（$\mathrm{key}=100$ 和 $\mathrm{key}=40$）可见，在二叉排序树上查找其关键字等于给定值的结点的过程，恰是走了一条从根结点到该结点的路径的过程，和给定值比较的关键字个数等于路径长度加1（或结点所在层次数）。因此，和折半查找类似，与给定值比较的关键字个数不超过树的深度。然而，折半查找长度为 $n$ 的顺序表的判定树是唯一的，而含有 $n$ 个结点%

@@ -1,0 +1,14 @@
+\begin{center}\begin{tikzpicture}[font=\scriptsize,>=stealth,c/.style={draw,circle,minimum size=5.5mm,inner sep=0pt},b/.style={draw,minimum width=4mm,minimum height=8mm,inner sep=.6pt}]
+\node[c](A) at (0,1.8){\shortstack{2\\A}};\node[c](B) at (-.8,1.2){\shortstack{1\\B}};
+\node[b](AR) at (.8,.66){$\mathrm{A_R}$};\node[b](BL) at (-1.38,.13){$\mathrm{B_L}$};\node[b](BR) at (-.32,.13){$\mathrm{B_R}$};
+\draw(A)--(B)(A)--(AR)(B)--(BL)(B)--(BR);
+\draw[<->](-1.89,-.53)--node[left]{$h$}(-1.89,.52);
+\draw[<->](-.87,-.27)--node[right]{$h{-}1$}(-.87,.55);
+\draw[<->](1.38,.24)--node[right]{$h{-}1$}(1.38,1.07);
+\draw[dashed](-1.6,-.27)--(1.2,-.27) (-.1,.25)--(1.2,.25);
+\draw(-1.60,-.53) rectangle (-1.16,-.27) (-1.60,-.53)--(-1.16,-.27) (-1.60,-.27)--(-1.16,-.53);
+\node[below] at (-1.33,-.56){插入结点};\node at (2.25,.8){LL};\node at (2.25,.49){$\Longrightarrow$};
+\node[c](BB) at (4.2,1.8){\shortstack{0\\B}};\node[c](AA) at (5,1.2){\shortstack{0\\A}};
+\node[b](L) at (3.4,-.06){$\mathrm{B_L}$};\node[b](M) at (4.5,-.06){$\mathrm{B_R}$};\node[b](R) at (5.51,-.06){$\mathrm{A_R}$};
+\draw(BB)--(AA)(BB)--(L)(AA)--(M)(AA)--(R);
+\end{tikzpicture}\end{center}

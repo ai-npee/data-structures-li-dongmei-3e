@@ -1,0 +1,36 @@
+\DSPage{103}
+\begin{enumerate}[label={（\arabic*）},start=12,nosep,leftmargin=2em]
+\item 循环队列存储在数组 A[0..m] 中，则入队时的操作为（\qquad）。
+\par A.\quad rear=rear+1\qquad B.\quad rear=(rear+1)\%(m-1)
+\par C.\quad rear=(rear+1)\%m\qquad D.\quad rear=(rear+1)\%(m+1)
+\item 最大容量为 n 的循环队列，队尾指针是 rear，队头指针是 front，则队空的条件是（\qquad）。
+\par A.\quad (rear+1)\%n==front\qquad B.\quad rear==front
+\par C.\quad rear+1==front\qquad D.\quad (rear-1)\%n==front
+\item 栈和队列的共同点是（\qquad）。
+\par A.\quad 都是先进先出\qquad B.\quad 都是先进后出
+\par C.\quad 只允许在端点处插入和删除元素\qquad D.\quad 没有共同点
+\item 一个递归算法必须包括（\qquad）。
+\par A.\quad 递归部分\qquad B.\quad 终止条件和递归部分
+\par C.\quad 迭代部分\qquad D.\quad 终止条件和迭代部分
+\end{enumerate}
+\DSParaTitle{2．算法设计题}
+\begin{enumerate}[label={（\arabic*）},nosep,leftmargin=2em]
+\item 将编号为 0 和 1 的两个栈存放于一个数组空间 V[m] 中，栈底分别处于数组的两端。当第 0 号栈的栈顶指针 top[0] 等于 $-1$ 时该栈为空；当第 1 号栈的栈顶指针 top[1] 等于 m 时，该栈为空。两个栈均从两端向中间填充（见图 3.23）。试编写双栈初始化，判断栈空、栈满、进栈和出栈等算法的函数。双栈数据结构的定义如下：
+\begin{DSCode}
+typedef struct
+{
+   int top[2], bot[2];     //栈顶和栈底指针
+   SElemType *V;           //栈数组
+   int m;                  //栈最大可容纳的元素个数
+}DblStack;
+\end{DSCode}
+\begin{center}\input{pages/figures/p115-dualstack}\DSFigCaption{3.23}{双栈结构的表示}\end{center}
+\item 回文是指正读、反读均相同的字符序列，如“abba”和“abdba”均是回文，但“good”不是回文。试设计算法判定给定的字符序列是否为回文。（提示：将一半字符入栈。）
+\item 设从键盘输入一整数的序列 $a_1,a_2,a_3,\cdots,a_n$，试设计算法实现：用栈结构存储输入的整数，当 $a_i\ne-1$ 时，将 $a_i$ 进栈；当 $a_i=-1$ 时，输出栈顶整数并出栈。算法应对异常情况（栈满等）给出相应的信息。
+\item 从键盘上输入一个后缀表达式，试设计算法计算表达式的值。规定：逆波兰表达式的长度不超过一行，输入以“\$”作为结束，操作数之间用空格分隔，操作符只可能有“+”“$-$”“*”“/”4 种。例如：234 34 + 2*\$。
+\item 假设以 I 和 O 分别表示入栈和出栈操作。栈的初态和终态均为空，入栈和出栈的操作序列可表示为仅由 I 和 O 组成的序列，称可以操作的序列为合法序列，否则称为非法序列。
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumii}\relax},nosep]
+\item 下面所示的序列中哪些是合法的？
+\par A.\quad IOIIOIOO\qquad B.\quad IOOIOIIO\qquad C.\quad IIIOIOIO\qquad D.\quad IIIOOIOO
+\item 通过对\ding{172}的分析，写出一个算法，判定所给的操作序列是否合法。若合法，返回 true，
+\end{enumerate}\end{enumerate}

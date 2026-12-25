@@ -1,0 +1,52 @@
+\DSPage{322}
+\DSSection{8.8}{LeetCode算法题}
+\textbf{【算法练习题8.1】}LeetCode 769 最多能完成排序的块\ding{72}\ding{72}
+
+【问题描述】
+
+给定一个长度为$n$的整数数组arr，其中的元素在$[0,n-1]$范围内，且互不相同。将arr分割成若干块（即分区），并对每个块单独排序。将它们连接起来后，连接的结果和按升序排序后的原数组相同。返回数组能分成的最多块数。
+
+【输入输出示例】
+
+输入：arr = [1, 0, 2, 3, 4]
+
+输出：4
+
+解释：可以把它分成两块，如[1, 0]，[2, 3, 4]；但分成[1, 0]，[2]，[3]，[4]可以得到最多的块数，对每个块单独排序后，结果为[0, 1]，[2]，[3]，[4]。
+
+【问题分析】
+
+本题给定数组长度为$n$，元素在$[0,n-1]$范围内，且互不相同，因此将整个数组升序排序后，元素与数组下标之间存在对应关系，即$\mathrm{arr}[i]==i$。由此可知，分块的最小依据为当前块中最大值max等于其在数组中的对应下标。
+
+\noindent\begin{minipage}{.49\linewidth}按照分块的最小依据遍历数组，每次保存遍历到的最大值max。当max与当前位置下标相同时，说明到了最小的分块位置，分组数chunknum加1。具体实现步骤如图8.24所示。
+\end{minipage}\hfill\begin{minipage}{.49\linewidth}\centering\input{pages/figures/p334-chunks}\DSFigCaption{8.24}{LeetCode 769具体实现步骤}\end{minipage}
+
+【算法步骤】
+
+① 定义变量chunknum和max，分别表示当前块数和当前块中的最大值，初始时，chunknum=0，max=0。
+
+② 遍历数组arr，循环执行以下操作：
+
+\hspace*{2em}●　将当前元素arr[i]和max中的较大值赋值给max；
+
+\hspace*{2em}●　若max等于i，块数chunknum加1。
+
+③ 返回最多可分块数chunknum。
+
+【算法描述】
+\begin{DSCode}
+int maxChunksToSorted(int* arr, int arrSize)
+{//计算数组能分成的最多块数
+  int chunknum = 0, max = 0;
+  for (int i = 0; i < arrSize; ++i)
+  {
+    max = fmax(max, arr[i]);      //将当前元素arr[i]和max中的较大值赋值给max
+    if (max == i)                 //如果max等于i，将可分块数加1
+      chunknum++;
+  }
+  return chunknum;
+}
+\end{DSCode}
+【算法分析】
+
+算法需要遍历整个数组一次，因此时间复杂度为$O(n)$；算法只需要申请几个额外的常量空间，因此空间复杂度为$O(1)$。

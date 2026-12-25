@@ -1,0 +1,27 @@
+\DSPage{279}
+\begin{center}\input{pages/figures/p291-lca.tex}\DSFigCaption{7.58}{LeetCode 235具体实现步骤（续）}\end{center}
+【算法步骤】\par
+① 定义指针 ancestor，初始时指向二叉排序树的根结点。\par
+② 遍历二叉排序树，循环执行以下操作：\par
+● 若 ancestor 所指结点的值大于 $p$ 和 $q$ 的值，将 ancestor 指向左孩子；\par
+● 若 ancestor 所指结点的值小于 $p$ 和 $q$ 的值，将 ancestor 指向右孩子；\par
+● 若不符合以上两种情况，跳出循环。\par
+③ 返回 $p$ 和 $q$ 的最近公共祖先，即结点 ancestor。\par
+【算法描述】\par
+\begin{DSCode}
+typedef struct TreeNode
+{//二叉树的二叉链表存储结构
+   int val;                                 //结点指针域
+   struct TreeNode *left, *right; ;         //左右孩子指针
+}TreeNode, * BiTree;
+struct TreeNode* lowestCommonAncestor(struct TreeNode* root, struct TreeNode*
+p, struct TreeNode* q)
+{//查找二叉排序树的最近公共祖先
+    struct TreeNode* ancestor = root;
+    while (true)                           //从根结点开始遍历
+    {
+       if (ancestor->val > p->val && ancestor->val > q->val)
+          ancestor = ancestor->left;   //ancestor的值大于结点p和q的值，遍历左子树
+       else if (ancestor->val < p->val && ancestor->val < q->val)
+          ancestor = ancestor->right;  //ancestor的值小于结点p和q的值，遍历右子树
+\end{DSCode}

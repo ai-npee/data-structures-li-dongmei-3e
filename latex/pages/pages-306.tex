@@ -1,0 +1,42 @@
+\DSPage{306}
+\DSAlgorithm{8.7}{筛选法调整堆}
+【算法步骤】\hfill{\small 筛选法调整堆}
+
+从$\mathrm r[2s]$和$\mathrm r[2s+1]$中选出关键字较大者，假设$\mathrm r[2s]$的关键字较大，比较$\mathrm r[s]$和$\mathrm r[2s]$的关键字。
+
+① 若$\mathrm r[s].\mathrm{key}\mathrel{>=}\mathrm r[2s].\mathrm{key}$，说明以$\mathrm r[s]$为根的子树已经是堆，不必进行任何调整。
+
+② 若$\mathrm r[s].\mathrm{key}<\mathrm r[2s].\mathrm{key}$，交换$\mathrm r[s]$和$\mathrm r[2s]$。交换后，以$\mathrm r[2s+1]$为根的子树仍是堆，如果以$\mathrm r[2s]$为根的子树不是堆，则重复上述过程，将以$\mathrm r[2s]$为根的子树调整为堆，直至进行到叶子结点为止。
+
+【算法描述】
+\begin{DSCode}
+void HeapAdjust(SqList &L,int s,int m)
+{//假设r[s+1..m]已经是堆，将r[s..m]调整为以r[s]为根的大根堆
+  rc=L.r[s];
+  for(j=2*s;j<=m;j*=2)             //沿key较大的孩子结点向下筛选
+  {
+    if(j<m&&L.r[j].key<L.r[j+1].key) ++j; //j为key较大的记录的下标
+    if(rc.key>=L.r[j].key) break;   //rc应插入在位置s上
+    L.r[s]=L.r[j];s=j;
+  }                                 //for
+  L.r[s]=rc;                        //插入
+}
+\end{DSCode}
+\DSParaTitle{2. 建初堆}
+要将一个无序序列调整为堆，就必须将其所对应的完全二叉树中以每一结点为根的子树都调整为堆。显然，只有一个结点的树必是堆，而在完全二叉树中，所有序号大于$\lfloor n/2\rfloor$的结点都是叶子，因此以这些结点为根的子树均已是堆。这样，只需利用筛选法，从最后一个分支结点$\lfloor n/2\rfloor$开始，依次将序号为$\lfloor n/2\rfloor$、$\lfloor n/2\rfloor-1$、$\cdots$、1的结点作为根的子树都调整为堆即可。
+\DSAlgorithm{8.8}{建初堆}
+【算法步骤】\hfill{\small 建初堆}
+
+对于无序序列$\mathrm r[1\cdots n]$，从$i=n/2$开始，反复调用筛选法HeapAdjust (L,i,n)，依次将以$\mathrm r[i]$，$\mathrm r[i-1],\cdots,\mathrm r[1]$为根的子树调整为堆。
+
+【算法描述】
+\begin{DSCode}
+void CreatHeap(SqList &L)
+{//把无序序列L.r[1..n]建成大根堆
+  n=L.length;
+  for(i=n/2;i>0; --i)          //反复调用HeapAdjust
+    HeapAdjust(L,i,n);
+}
+\end{DSCode}
+\DSExample{8.6}{已知无序序列为$\{49,38,65,97,76,13,27,\overline{49}\}$，用筛选法将其调整为一个大根堆，给出建堆的过程。}
+从图8.11（a）所示的无序序列的最后一个非终端结点开始筛选，即从第4个元素97开始，由于$97>\overline{49}$，因此无须交换。同理，第3个元素65不小于其左、右子树根的值，仍无须交换。而第2个元素$38<97$，被筛选之后序列的状态如图8.11（b）所示，然后对根元素49进行筛选之后得到图8.11（c）所示的大根堆。

@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=4.7mm,y=4.7mm,>=latex,font=\tiny]
+\foreach \r/\c/\k/\pos/\ttl/\descr in {0/0/0/-1/{（a）初始状态}/{空栈},0/1/3/3/{（b）遇到逗号，跳过不处理}/{“\textbar”“(”“f”依次入栈},1/0/5/6/{（c）遇到的字符不是右括号，将其入栈}/{“t”“f”依次入栈},1/1/1/7/{（d）遇到的字符是右括号，统计“t”和“f”的数量\\分别存入num\_t和num\_f}/{“f”“t”“f”“(”依次出栈\\num\_t=1\\num\_f=2},2/0/0/7/{（e）操作符出栈，运算结果入栈}/{“\textbar”出栈},2/1/1/7/{（f）返回布尔表达式的值}/{num\_t大于0，运算结果为“t”，“t”入栈}}{
+\begin{scope}[xshift=\c*64mm,yshift=-\r*47mm]
+\node[right] at (-.15,4.0){布尔表达式:};
+\foreach \v [count=\i from 0] in {\textbar,(,f,{,},t,{,},f,)}{\node at (.23+.74*\i,3.17){\v};}
+\ifnum\pos>-1 \draw[gray,->] (.23+.74*\pos,2.25)--(.23+.74*\pos,2.89);\fi
+\draw (.46,-.70) rectangle (1.48,2.63);\foreach \i in {1,...,5}{\draw (.46,-.70+.555*\i)--++(1.02,0);}
+\draw[gray,->] (-.51,-.423+.555*\k)--(.37,-.423+.555*\k) node[pos=.38,above]{top};
+\node at (.97,-1.16){栈};\node[align=left,right] at (1.84,1.12){\descr};
+\ifnum\k>0 \ifnum\r=2 \node at (.97,-.423){t};\else\node at (.97,-.423){\textbar};\fi\fi
+\ifnum\k>1 \node at (.97,.132){(};\node at (.97,.687){f};\fi
+\ifnum\k>3 \node at (.97,1.242){t};\node at (.97,1.797){f};\fi
+\node[align=center] at (2.72,-2.06){\ttl};
+\end{scope}}
+\end{tikzpicture}

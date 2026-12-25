@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=5mm,y=5mm,>=stealth,font=\scriptsize,c/.style={draw,circle,minimum size=4mm,inner sep=.5pt}]
+\node[c] (v1) at (0,4) {$v_{1}$};
+\node[c] (v2) at (4.2,4) {$v_{2}$};
+\node[c] (v3) at (0.9,3) {$v_{3}$};
+\node[c] (v6) at (0.9,2) {$v_{6}$};
+\node[c] (v10) at (2.1,1) {$v_{10}$};
+\node[c] (v12) at (0,0) {$v_{12}$};
+\node[c] (v13) at (4.2,0) {$v_{13}$};
+\draw[-] (v1) -- (v12);
+\draw[-] (v1) -- (v3);
+\draw[-] (v1) -- (v6);
+\draw[-] (v12) -- (v13);
+\draw[-] (v2) -- (v13);
+\draw[-] (v10) -- (v13);
+
+\end{tikzpicture}

@@ -1,0 +1,34 @@
+% 各页文字和所有坐标均独立编辑。风景与原印标志以可编辑矢量近似；前言中真实操作界面保留独立图片。
+\newcommand{\DSFPictureStart}{\noindent\begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,every node/.style={inner sep=0pt,outer sep=0pt}]}
+\newcommand{\DSFPictureEnd}{\end{scope}\end{tikzpicture}\par}
+\newcommand{\DSFvector}[5]{\node[anchor=north west] at (#2,#3) {\includegraphics[width=#4mm,height=#5mm]{front/art/#1.pdf}};}
+\newcommand{\DSFart}[5]{\node[anchor=north west] at (#2,#3) {\includegraphics[width=#4mm,height=#5mm]{front/art/#1.png}};}
+\newcommand{\DSFnode}[4]{\node[anchor=north west,text width=#3mm,align=left] at (#1,#2) {#4};}
+\newcommand{\DSFtxt}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\definecolor{DSLeather}{RGB}{177,149,124}
+\newcommand{\DSCoverFace}[1]{\DSFrontStart\DSFPictureStart
+ \ifnum#1=1\def\dsborder{DSLeather}\def\dsleft{38.1}\def\dsright{148.4}\def\dscx{93.2}
+ \else\def\dsborder{DSBlue}\def\dsleft{42.4}\def\dsright{152.5}\def\dscx{97.5}\fi
+ \fill[white](0,0)rectangle(185,260);
+ \ifnum#1=1\DSFvector{cover-landscape}{0}{0}{185}{205}\else\DSFvector{title-landscape}{0}{0}{185}{205}\fi
+ \fill[white](\dsleft,41.1)rectangle(\dsright,176);
+ \draw[line width=2.6mm,\dsborder] (\dsleft+1.3,42.4)rectangle(\dsright-1.3,174.7);
+ \begin{scope}\ifnum#1=1\clip(23,19.9)ellipse[x radius=7.4mm,y radius=7.5mm];\DSFvector{cover-seal-vector}{15.4}{12.2}{15.2}{15.4}\else\clip(22.6,19.9)ellipse[x radius=7.4mm,y radius=7.5mm];\DSFvector{titlepage-seal-vector}{15.0}{12.2}{15.2}{15.4}\fi\end{scope}
+ \node[anchor=west,font=\sffamily\bfseries\DSFtxt{10}{12}] at (32.7,19.6) {“十二五”普通高等教育本科国家级规划教材};
+ \node[anchor=east,fill=black!84,text=white,font=\sffamily\DSFtxt{8.4}{10},inner sep=.55mm] at (160.6,17.4){高等学校计算机专业核心课};
+ \ifnum#1=1\def\dsflag{purple!55!red}\else\def\dsflag{DSBlue}\fi
+ \node[anchor=east,fill=\dsflag,text=white,font=\sffamily\DSFtxt{9}{10},inner sep=.65mm] at (170.8,22.0){\textbf{名师精品}·系列教材};
+ \node[font=\sffamily\bfseries\DSFtxt{50}{52}] at (\dscx,68.6) {数据结构};
+ \node[font=\bfseries\DSFtxt{26.5}{28}] at (\dscx,88) {（C~语言版 第\,3\,版）};
+ \node[fill=\dsborder,rounded corners=2mm,text=white,font=\sffamily\bfseries\DSFtxt{16}{19},inner sep=1.6mm] at (\dscx,102.6){双色版\,|\,附微课视频};
+ \node[font=\sffamily\DSFtxt{10.8}{13}] at (\dscx,117.7){李冬梅 严蔚敏 吴伟民　\textbf{编著}};
+ \node[text=\dsborder,font=\bfseries\DSFtxt{20.7}{22}] at (\dscx,155.4){DATA STRUCTURES IN C};
+ \node[text=\dsborder,font=\bfseries\DSFtxt{15.2}{18}] at (\dscx,163.0){(3RD EDITION)};
+ \ifnum#1=1
+ \node[align=center,font=\sffamily\DSFtxt{9}{17.9},text=black!72] at (93,221.3){符合最新统考考研大纲要求，紧跟最新技术发展\\配套立体化教学资源，支持线上线下混合式教学\\案例驱动，算法清晰，例题、习题类型丰富};
+ \DSFvector{publisher-emblems-vector}{47.5}{242}{92}{11.1}
+ \else
+ \node[font=\bfseries\DSFtxt{12.5}{15}] at (93.5,241.5){人 民 邮 电 出 版 社};
+ \node[font=\bfseries\DSFtxt{9.2}{11}] at (93.5,248.2){北　京};
+ \fi
+\DSFPictureEnd}

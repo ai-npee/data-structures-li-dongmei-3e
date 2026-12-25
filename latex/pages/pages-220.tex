@@ -1,0 +1,51 @@
+\DSPage{220}
+这样六度空间理论问题便可描述为：在图 $G$ 中，任意两个顶点之间都存在一条路径长度不超过7的路径。
+
+在实际验证过程中，可以通过测试满足要求的数据达到一定的百分比（比如99.5\%）来进行验证。这样我们便把待验证六度空间理论问题描述为：在图 $G$ 中，任意一个顶点到其余99.5\%以上的顶点都存在一条路径长度不超过7的路径。
+
+比较简单的一种验证方案是：利用广度优先搜索方法，对任意一个顶点，通过对图 $G$ 的“7层”遍历，就可以统计出所有路径长度不超过7的顶点数，从而得到这些顶点在所有顶点中所占的比例。
+
+【案例实现】
+
+\DSAlgorithm{6.14}{六度空间理论的验证}
+【算法步骤】
+
+① 完成系列初始化工作：设变量 Visit\_Num 用来记录路径长度不超过7的顶点个数，初值为0；数组 level 用来记录遍历时不同层次下入队的顶点个数；Start 为指定的一个起始顶点，置 visited[Start] 的值为 true，即将 Start 标记为六度顶点的始点；辅助队列 Q 初始化为空，然后使 Start 入队。
+
+② 当队列 Q 非空，且循环次数小于7时，循环执行以下操作（统计路径长度不超过7的顶点个数）。
+
+当遍历到点的个数小于上一层入队的点的个数时：
+
+$\bullet$\quad 队头顶点 $u$ 出队；
+
+$\bullet$\quad 依次检查 $u$ 的所有邻接点 $w$，如果 $\mathrm{visited}[w]$ 的值为 false，则将 $w$ 标记为六度顶点；
+
+$\bullet$\quad 路径长度不超过7的顶点个数 Visit\_Num 加1，该层次的顶点个数加1；
+
+$\bullet$\quad 使 $w$ 入队。
+
+③ 退出循环时输出从顶点 Start 出发，到其他顶点长度不超过7的路径的百分比。
+
+【算法描述】
+\begin{DSCode}
+void SixDegree_BFS(Graph G,int Start)
+{//通过广度优先搜索方法遍历G来验证六度空间理论，Start为指定的始点
+  Visit_Num=0;                     //记录路径长度不超过7的顶点个数
+  visited[Start]=true;             //置顶点Start访问标志数组相应分量值为true
+  InitQueue(Q); EnQueue(Q,Start);  //辅助队列Q初始化，置空，Start进队
+  level[0]=1;                      //第一层入队的顶点个数初始化为1
+  for(len=1;len<=6 && !QueueEmpty(Q);len++)//统计路径长度不超过7的顶点个数
+  { for(i=0;i<level[len-1];i++)
+    { DeQueue(Q,u);                //队头顶点u出队
+      for(w=FirstAdjVex(G,u);w>=0;w=NextAdjVex(G,u,w))
+      //依次检查u的所有邻接点w，FirstAdjVex(G,u)表示u的第一个邻接点
+      //NextAdjVex(G,u,w)表示u相对于w的下一个邻接点，w≥0表示存在邻接点
+      if(!visited[w])              //w为u的尚未访问的邻接顶点
+      { visited[w]=true;           //将w标记为六度顶点
+        Visit_Num++; level[len]++; //路径长度不超过7的顶点个数加1，该层次的顶点个数加1
+        EnQueue(Q,w);              //w入队
+      }
+    }
+  }
+    cout<<100*Visit_Num/G.vexnum;
+\end{DSCode}

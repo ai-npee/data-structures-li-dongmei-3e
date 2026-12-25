@@ -1,0 +1,49 @@
+\DSPage{300}
+\begin{DSCode}
+{//对顺序表L中的子表r[low..high]进行一趟排序，返回枢轴位置
+  L.r[0]=L.r[low];              //用子表的第一个记录作为枢轴记录
+  pivotkey=L.r[low].key;        //枢轴记录关键字保存在pivotkey中
+  while(low<high)               //从表的两端交替地向中间查找
+  {
+    while(low<high&&L.r[high].key>=pivotkey) --high;
+    L.r[low]=L.r[high];         //将比枢轴记录小的记录移到低端
+    while(low<high&&L.r[low].key<=pivotkey) ++low;
+    L.r[high]=L.r[low];         //将比枢轴记录大的记录移到高端
+  }                             //while
+  L.r[low]=L.r[0];              //枢轴记录到位
+  return low;                   //返回枢轴位置
+}
+
+void QSort(SqList &L,int low,int high)
+{//调用前置初值：low=1; high=L.length;
+ //对顺序表L中的子表L.r[low..high]进行快速排序
+  if(low<high){                 //长度大于1
+    pivotloc=Partition(L, low, high); //将L.r[low..high]一分为二，pivotloc是枢轴位置
+    QSort(L, low, pivotloc-1);  //对左子表递归排序
+    QSort(L, pivotloc+1, high); //对右子表递归排序
+  }
+}
+
+void QuickSort(SqList &L)
+{//对顺序表L进行快速排序
+  QSort(L,1,L.length);
+}
+\end{DSCode}
+【算法分析】\hfill{\small 快速排序}\par
+\DSParaTitle{（1）时间复杂度}
+从快速排序算法的递归树可知，快速排序的趟数取决于递归树的深度。
+
+最好情况：每一趟排序后都能将记录序列均匀地分割成两个长度大致相等的子表，类似折半查找。在$n$个元素的序列中，对枢轴定位所需时间为$O(n)$。若设$T(n)$是对$n$个元素的序列进行排序所需的时间，而且每次对枢轴正确定位后，正好把序列划分为长度相等的两个子表，此时，设$Cn$是一个常数，表示$n$个元素进行一趟快速排序的时间，则总的排序时间为：
+\[
+\begin{aligned}
+T(n)&=Cn+2T(n/2)\\
+&\leqslant n+2T(n/2)\\
+&\leqslant n+2(n/2+2T(n/4))=2n+4T(n/4)\\
+&\leqslant 2n+4(n/4+2T(n/8))=3n+8T(n/8)\\
+&\cdots\\
+&\leqslant kn+2^kT(n/2^k)\\
+\because\ k&=\log_2 n\\
+\therefore\ T(n)&\leqslant n\log_2n+n\,T(1)\approx O(n\log_2n)
+\end{aligned}
+\]
+最坏情况：在待排序序列已经排好序的情况下，其递归树成为单支树，每次划分只得到一个比上一次少一个记录的子序列。这样，必须经过$n-1$趟才能将所有记录定位，而且第$i$趟需要经过$n-i$次比较。这样，总的关键字比较次数$KCN$为：

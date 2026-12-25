@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1cm,y=-1cm,font=\small,>=stealth]
+\foreach\x in{0,2.5}{
+\draw(\x,0)rectangle(\x+.9,5.22);\foreach\j in {1,...,8}{\draw(\x,.58*\j)--(\x+.9,.58*\j);}
+\node at(\x-.45,-.70){序号};\node[align=center]at(\x+.42,-.52){数据\\元素};}
+\foreach \v[count=\i] in{12,13,21,24,28,30,42,77}{\node at(.45,.58*\i-.29){\v};\node at(-.45,.58*\i-.29){\i};}
+\foreach \v[count=\i] in{12,13,21,24,25,28,30,42,77}{\node at(2.95,.58*\i-.29){\v};\node at(2.05,.58*\i-.29){\i};}
+\draw[->](-.82,2.32)--(-.2,2.32);\node[left]at(-.82,2.32){插入25};
+\draw[->](1.52,2.61)--(1.9,2.61);
+\node at(.23,5.72){（a）插入前\(n=8\)};\node at(2.85,5.72){（b）插入后\(n=9\)};
+\end{tikzpicture}

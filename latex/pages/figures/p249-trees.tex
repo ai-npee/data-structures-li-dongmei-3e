@@ -1,0 +1,43 @@
+\usetikzlibrary{shapes.geometric}
+\begin{center}\begin{tabular}{cc}
+\begin{tikzpicture}[x=0.74cm,y=0.74cm,font=\scriptsize,>=stealth,v/.style={draw,circle,inner sep=1pt,minimum size=4.6mm}]
+\node[v](n45) at (1.8,0) {$45$};
+\node[v](n12) at (0.9,-0.85) {$12$};
+\node[v](n53) at (2.7,-0.85) {$53$};
+\node[v](n3) at (0,-1.68) {$3$};
+\node[v](n37) at (1.8,-1.68) {$37$};
+\node[v](n100) at (3.6,-1.68) {$100$};
+\node[v](n24) at (0.9,-2.52) {$24$};
+\node[v](n61) at (2.7,-2.52) {$61$};
+\node[v](n90) at (3.6,-3.38) {$90$};
+\node[v](n78) at (2.7,-4.23) {$78$};
+\draw(n45) -- (n12);
+\draw(n45) -- (n53);
+\draw(n12) -- (n3);
+\draw(n12) -- (n37);
+\draw(n37) -- (n24);
+\draw(n53) -- (n100);
+\draw(n100) -- (n61);
+\draw(n61) -- (n90);
+\draw(n90) -- (n78);
+\end{tikzpicture}
+&\begin{tikzpicture}[x=0.75cm,y=0.75cm,font=\scriptsize,>=stealth,v/.style={draw,ellipse,inner xsep=2pt,inner ysep=1pt}]
+\node[v](nCAO) at (0,0) {$\mathrm{CAO}$};
+\node[v](nZHAO) at (1.45,-0.85) {$\mathrm{ZHAO}$};
+\node[v](nDING) at (0,-1.7) {$\mathrm{DING}$};
+\node[v](nCHEN) at (-1.4,-2.45) {$\mathrm{CHEN}$};
+\node[v](nWANG) at (1.45,-2.45) {$\mathrm{WANG}$};
+\node[v](nLI) at (0,-3.2) {$\mathrm{LI}$};
+\node[v](nXIA) at (2.87,-3.2) {$\mathrm{XIA}$};
+\node[v](nDU) at (-1.45,-3.95) {$\mathrm{DU}$};
+\node[v](nMA) at (1.45,-3.95) {$\mathrm{MA}$};
+\draw(nCAO) -- (nZHAO);
+\draw(nZHAO) -- (nDING);
+\draw(nDING) -- (nCHEN);
+\draw(nDING) -- (nWANG);
+\draw(nWANG) -- (nLI);
+\draw(nWANG) -- (nXIA);
+\draw(nLI) -- (nDU);
+\draw(nLI) -- (nMA);
+\end{tikzpicture}
+\\（a）&（b）\end{tabular}\end{center}

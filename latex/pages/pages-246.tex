@@ -1,0 +1,13 @@
+\DSPage{246}
+图7.14所示为两个LL型调整的示例。
+\input{pages/figures/p258-ll-ex.tex}
+\DSFigCaption{7.14}{LL型调整示例}
+（2）RR型：由于在A的右子树根结点的右子树上插入结点，A的平衡因子由$-1$变为$-2$，致使以A为根结点的子树失去平衡，因此需进行一次向左的逆时针旋转操作，如图7.15所示。
+\input{pages/figures/p258-rr.tex}
+\DSFigCaption{7.15}{RR型调整操作示意}
+图7.16所示为两个RR型调整的示例。
+\input{pages/figures/p258-rr-ex.tex}
+\DSFigCaption{7.16}{RR型调整示例}
+（3）LR型：由于在A的左子树根结点的右子树上插入结点，A的平衡因子由1增至2，致使以A为根结点的子树失去平衡，因此需进行两次旋转操作。第一次对B及其右子树进行逆时针旋转，C转上去成为B的根，这时变成了LL型，所以第二次进行LL型的顺时针旋转即可恢复平衡。如果C原来有左子树，则调整C的左子树为B的右子树，如图7.17所示。
+\input{pages/figures/p258-lr.tex}
+\DSFigCaption{7.17}{LR型调整操作示意}

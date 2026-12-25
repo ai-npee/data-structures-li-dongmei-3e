@@ -1,0 +1,20 @@
+\DSPage{124}
+\begin{DSCode}
+   };
+}*GList;                         //广义表类型
+\end{DSCode}
+4.5.1节中曾列举了广义表的例子，它们的存储结构如图4.20所示，在这种存储结构中有以下几种情况。
+\begin{center}\input{pages/figures/p136-ht}\DSFigCaption{4.20}{头尾链表表示的存储结构示例}\end{center}
+（1）除空表的表头指针为空外，对任何非空广义表，其表头指针均指向一个表结点，且该结点中的 hp 域指向广义表表头（或为原子结点，或为表结点），tp 域指向广义表表尾（除非表尾为空，则指针为空，否则必为表结点）。
+
+（2）容易分清列表中原子和子表所在层次。如在广义表 $D$ 中，原子 $a$ 和 $e$ 在同一层次上，而 $b$、$c$ 和 $d$ 在同一层次且比 $a$ 和 $e$ 低一层，$B$ 和 $C$ 是同一层的子表。
+
+（3）最高层的表结点个数即广义表的长度。
+
+以上3个特点在某种程度上可给广义表的操作带来方便。
+\DSParaTitle{2．扩展线性链表的存储结构}
+在这种结构中，无论是表结点还是原子结点均由3个域组成，其结点结构如图4.21所示。
+\begin{center}\small\begin{tabular}{c@{\hspace{8mm}}c}
+\begin{tabular}{|c|c|c|}\hline tag=1&hp&tp\\\hline\end{tabular}&\begin{tabular}{|c|c|c|}\hline tag=0&atom&tp\\\hline\end{tabular}\\表结点&原子结点\end{tabular}\DSFigCaption{4.21}{扩展线性链表表示的结点结构}\end{center}
+4.5.1小节中广义表例子所对应的这种表示法的存储结构，如图4.22所示。
+\begin{center}\input{pages/figures/p136-ext}\DSFigCaption{4.22}{扩展线性链表表示的存储结构示例}\end{center}

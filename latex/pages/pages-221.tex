@@ -1,0 +1,54 @@
+\DSPage{221}
+\begingroup\fontsize{9.68bp}{14.5bp}\selectfont
+\begin{DSCode}
+    //输出从顶点Start出发，到其他顶点长度不超过7的路径的百分比
+}
+\end{DSCode}
+【算法分析】
+
+假定人际关系网络图 $G$ 中有10亿人，即图中的顶点个数 $n=10$ 亿。根据“150定律”，如果平均每个人认识其他150个人，则该图中边的个数 $e\approx150\times n/2=75\times10^9$，该算法的时间复杂度为 $O(n+e)$，约为100G，对于现代达到每秒万亿次的运算速度的计算机来说，每秒钟可以验证数个顶点，每天可以验证数万人。算法在空间上需要借助数组 visited 和队列 Q，因而空间复杂度为 $O(n)$。
+
+算法6.14给出了利用广度优先搜索方法进行验证的方案，实际上也可以利用求解最短路径的方法（迪杰斯特拉算法或弗洛伊德算法）对六度空间理论进行理论上的验证。读者可以根据算法6.14和最短路径算法自行写出相应的验证方法。
+
+\DSSection{6.8}{LeetCode算法练习题}
+\noindent\textbf{【算法练习题6.1】}LeetCode743 网络延迟时间 \ding{72}\ding{72}
+
+【问题描述】
+
+给定包含 $n$ 个结点的网络，结点标记为1到 $n$，信号经过有向边的传递时间用列表 times 表示。其中，$\mathrm{times}[i]=(u_i,v_i,w_i)$，$u_i$ 是源结点，$v_i$ 是目标结点，$w_i$ 是一个信号从源结点传递到目标结点的时间。从网络中的某个结点 $k$ 发出信号，需要多久才能使所有结点都收到信号？若不能使所有结点都收到信号，返回 -1。
+
+【输入输出示例】
+
+输入：$\mathrm{times}=[[2,1,1],[2,3,1],[3,4,1]],\ n=4,\ k=2$
+
+输出：2
+
+\noindent\begin{minipage}[c]{.68\linewidth}\setlength{\parindent}{2em}
+网络结点如图6.30所示。
+
+【问题分析】
+
+本题需要用到单源最短路径迪杰斯特拉算法。根据题意，从结点 $k$ 发出的信号，到达结点 $x$ 的时间就是到结点 $x$ 的最短路径的长度。因此需要计算结点 $k$ 到其余所有点的最短路径长度，其中的最大值就是答案。若网络中存在从 $k$ 出发无法到达的结点，则返回 -1。图6.30所示的网络中，从结点2到其余各结点的最短路径如表6.8所示。
+\end{minipage}\hfill\begin{minipage}[c]{.30\linewidth}\centering
+\input{pages/figures/p233-network.tex}
+\DSFigCaption{6.30}{网络结点}
+\end{minipage}\par
+\DSTabCaption{6.8}{从结点2到其余各结点的最短路径}
+\begin{center}\arrayrulecolor{DSBlue}\setlength{\arrayrulewidth}{.25pt}\setlength{\tabcolsep}{0pt}\color{DSBlue}\begin{tabular}{w{c}{.198\linewidth}|w{c}{.198\linewidth}|w{c}{.198\linewidth}|w{c}{.198\linewidth}|w{c}{.198\linewidth}}\hline
+\rowcolor{DSBlue}\DSTHead{起点}&\DSTHead{终点}&\DSTHead{最短路径}&\DSTHead{路径长度}&\DSTHead{ans}\\\hline
+ &1&（2, 1）&1&1\\\cline{2-5}
+2&3&（2, 3）&1&1\\\cline{2-5}
+ &4&（2, 3, 4）&2&2\\\hline
+\end{tabular}\end{center}
+
+【算法步骤】
+
+① 遍历传递时间列表 times，循环执行以下操作：
+
+$\bullet$\quad 定义变量 v1 和 v2，分别记录源结点和目标结点；
+
+$\bullet$\quad 将信号从 v1 传递到 v2 所需的时间记录在 g 中。
+
+② 遍历所有结点，循环执行以下操作：
+
+$\bullet$\quad 遍历用于记录从源结点到当前结点的最短路径长度是否被确定的数组 used，查找未确\par\endgroup

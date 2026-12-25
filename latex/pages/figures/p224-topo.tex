@@ -1,0 +1,54 @@
+\begin{center}\resizebox*{.96\linewidth}{29.5mm}{\begin{tikzpicture}[x=8mm,y=8mm,font=\scriptsize,>=stealth,v/.style={circle,draw,inner sep=1pt,minimum size=5mm}]
+\begin{scope}[xshift=0cm]
+\node[v] (v1) at (0,0) {$v_1$};
+\node[v] (v2) at (1,0) {$v_2$};
+\node[v] (v3) at (1,-1) {$v_3$};
+\node[v] (v4) at (0,-1) {$v_4$};
+\node[v] (v5) at (1,-2) {$v_5$};
+\node[v] (v6) at (0,-2) {$v_6$};
+\draw[->] (v1)--(v2);
+\draw[->] (v1)--(v3);
+\draw[->] (v1)--(v4);
+\draw[->] (v3)--(v2);
+\draw[->] (v3)--(v5);
+\draw[->] (v4)--(v5);
+\draw[->] (v6)--(v4);
+\draw[->] (v6)--(v5);
+\node at (.5,-2.67) {(a) AOV-网};\end{scope}
+\begin{scope}[xshift=1.97cm]
+\node[v] (v1) at (0,0) {$v_1$};
+\node[v] (v2) at (1,0) {$v_2$};
+\node[v] (v3) at (1,-1) {$v_3$};
+\node[v] (v4) at (0,-1) {$v_4$};
+\node[v] (v5) at (1,-2) {$v_5$};
+\draw[->] (v1)--(v2);
+\draw[->] (v1)--(v3);
+\draw[->] (v1)--(v4);
+\draw[->] (v3)--(v2);
+\draw[->] (v3)--(v5);
+\draw[->] (v4)--(v5);
+\node at (.5,-2.67) {(b) 输出 $v_6$ 之后};\end{scope}
+\begin{scope}[xshift=3.94cm]
+\node[v] (v2) at (1,0) {$v_2$};
+\node[v] (v3) at (1,-1) {$v_3$};
+\node[v] (v4) at (0,-1) {$v_4$};
+\node[v] (v5) at (1,-2) {$v_5$};
+\draw[->] (v3)--(v2);
+\draw[->] (v3)--(v5);
+\draw[->] (v4)--(v5);
+\node at (.5,-2.67) {(c) 输出 $v_1$ 之后};\end{scope}
+\begin{scope}[xshift=5.91cm]
+\node[v] (v2) at (1,0) {$v_2$};
+\node[v] (v3) at (1,-1) {$v_3$};
+\node[v] (v5) at (1,-2) {$v_5$};
+\draw[->] (v3)--(v2);
+\draw[->] (v3)--(v5);
+\node at (.5,-2.67) {(d) 输出 $v_4$ 之后};\end{scope}
+\begin{scope}[xshift=7.88cm]
+\node[v] (v2) at (1,0) {$v_2$};
+\node[v] (v5) at (1,-2) {$v_5$};
+\node at (.5,-2.67) {(e) 输出 $v_3$ 之后};\end{scope}
+\begin{scope}[xshift=9.85cm]
+\node[v] (v5) at (1,-2) {$v_5$};
+\node at (.5,-2.67) {(f) 输出 $v_2$ 之后};\end{scope}
+\end{tikzpicture}}\end{center}

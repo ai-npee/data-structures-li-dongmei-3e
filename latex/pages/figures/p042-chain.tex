@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=1cm,y=-1cm,>=stealth,font=\scriptsize]
+\foreach \x/\y/\v in{0/0/ZHAO,2.45/0/QIAN,4.9/0/SUN,7.35/0/LI,0/1.22/ZHOU,2.45/1.22/WU,4.9/1.22/ZHENG,7.35/1.22/WANG}{
+\draw(\x,\y)rectangle(\x+1.86,\y+.57);\draw(\x+1.40,\y)--(\x+1.40,\y+.57);\node at(\x+.70,\y+.285){\v};}
+\foreach \y in{0,1.22}{\foreach\x in{0,2.45,4.9}{\fill(\x+1.625,\y+.285)circle(.045);\draw[->](\x+1.625,\y+.285)--(\x+2.45,\y+.285);}}
+\fill(8.975,.285)circle(.045);\draw[->](8.975,.285)--(8.975,.91)--(-.39,.91)--(-.39,1.505)--(0,1.505);
+\node at(8.975,1.505){\textasciicircum};
+\draw(-.70,-.83)rectangle(-.15,-.27);\node[left]at(-.70,-.55){L};\fill(-.42,-.55)circle(.045);\draw[->](-.42,-.55)|-(0,.285);
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% 六度关系图、箭头和编号，原画人物造型作示意简化。
+\begin{tikzpicture}[x=7mm,y=7mm,font=\scriptsize,>=stealth]\tikzset{pics/person/.style={code={\fill (0,.27) circle (.14);\fill[rounded corners=.8pt] (-.23,-.2) -- (-.16,.07) -- (.16,.07) -- (.23,-.2) -- cycle;}}}
+\fill[black!12] (0,0) circle (.92);
+\foreach \ang/\k in {150/1,204/2,248/3,292/4,336/5,30/6}{
+  \draw[->,line width=.8mm,black!35] (\ang:1.3) arc[start angle=\ang,end angle=\ang+37,radius=1.3];
+  \begin{scope}[shift={(\ang:1.4)}]\draw[fill=white] (0,0) circle (.43);
+    \pic at (0,-.06){person}; \node[fill=black!22,circle,inner sep=.2pt] at (\ang:.59){\k};\end{scope}}
+\pic at (-.47,1.53){person};\pic[black!55] at (.47,1.53){person};
+\foreach \ang in {40,135,230,320}{\draw[->,line width=.68mm,black!38] (\ang:.72) arc[start angle=\ang,end angle=\ang+57,radius=.72];}
+\end{tikzpicture}

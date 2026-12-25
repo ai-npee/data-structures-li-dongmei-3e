@@ -1,0 +1,23 @@
+\DSPage{171}
+\DSAlgorithm{5.13}{并查集的查找}
+\par【算法步骤】
+\par 从待查元素$x$出发，沿着双亲指针向上查找，直到找到双亲指针为负值的结点，即元素$x$的根。
+\par【算法描述】
+\begin{DSCode}
+int Find_UFSet(int UFSet[],int x)
+{//查找元素x所属的集合
+     while(UFSet[x] >= 0)             //循环寻找元素x的根
+     x = UFSet[x];
+     return x;
+}
+\end{DSCode}
+\DSTerm{（3）并查集的合并}
+\par 并查集的合并是将一个集合并入另外一个集合。
+\par 设集合$S=\{0,1,2,3,4,5,6,7,8,9\}$，在初始化之后，通过一系列操作，可以将这些初始的单元素子集合并为3个更大的子集，它们是全集合$S$的子集：$S_1=\{0,6,7,8\}$，$S_2=\{1,4,9\}$，$S_3=\{2,3,5\}$。在每个集合中选择最小元素作为代表元素，则各集合的并查集的树形表示如图5.31（a）所示，对应的双亲指针数组表示如图5.31（b）所示。
+\begin{center}\input{pages/figures/p183-sets1.tex}\DSFigCaption{5.31}{并查集的表示}\end{center}
+为了得到两个子集的并集，只需要将其中一个子集根结点的双亲指针指向另一个集合的根结点。因此，$S_1\cup S_2$的树形表示如图5.32（a）所示，对应的双亲指针数组表示如图5.32（b）所示。
+\begin{center}\input{pages/figures/p183-sets2.tex}\DSFigCaption{5.32}{$S_1\cup S_2$的表示}\end{center}
+\DSAlgorithm{5.14}{并查集的合并}
+\par【算法步骤】
+\par ① 利用查找操作分别找到两个结点的根结点Root1和Root2。
+\par ② 判断两个结点是否属于同一集合，如果是，则不执行合并操作，否则将根结点Root2链

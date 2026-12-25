@@ -1,0 +1,52 @@
+\DSPage{100}
+\noindent【算法步骤】
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},nosep]
+\item 初始化一个字符栈 stack 用于存储表达式中的字符，栈顶指针 top 为 0。
+\item 遍历表达式中的每个字符，循环执行以下操作：
+\begin{itemize}[nosep]\item 如果字符是逗号“,”，跳过，继续处理下一个字符；\item 如果字符不是右括号“)”，将其入栈并继续处理下一个字符；\item 如果字符是右括号“)”，则统计在括号内的“t”和“f”的数量。\end{itemize}
+\item 计算表达式结果，根据操作符 op 进行相应的布尔计算。
+\item 遍历完成后，返回栈顶的元素即为最终的布尔表达式结果。
+\end{enumerate}
+\noindent【算法描述】
+\begin{DSCode}
+bool parseBoolExpr(char* expression)
+{//计算布尔表达式
+    int n = strlen(expression);
+    char stack[n];                 //用于存储字符的栈
+    int top = 0;                   //栈顶指针
+    for (int i = 0; i < n; i++)
+    {
+        char c = expression[i];
+        if (c == ',')              //跳过逗号
+            continue;
+        if (c != ')')              //如果当前字符不是右括号，则将其入栈
+        {
+            stack[top++] = c;
+            continue;
+        }
+        int num_t = 0, num_f = 0;
+        while (stack[top - 1] != '(') //统计括号内的“t”和“f”的数量
+        {
+            char val = stack[--top];
+            if (val == 't')
+                num_t++;
+            else if (val == 'f')
+                num_f++;
+        }
+        top--;                     //弹出左括号
+        char op = stack[--top];    //获取括号前的操作符
+        switch (op)                //根据操作符计算结果并入栈
+        {
+            case '!': //非操作：“!”后面只有一个布尔值，若是“f”，则结果为“t”，否则为“f”
+                stack[top++] = (num_f == 1) ? 't' : 'f';
+                break;
+            case '&': //与操作：“f”的数量为0结果才为“t”，否则为“f”
+                stack[top++] = (num_f == 0) ? 't' : 'f';
+                break;
+            case '|': //或操作：只要有一个“t”结果就为“t”，否则为“f”
+                stack[top++] = (num_t > 0) ? 't' : 'f';
+                break;
+            default:
+                break;
+        }
+\end{DSCode}

@@ -1,0 +1,48 @@
+\DSPage{153}
+\begin{DSCode}
+      NewT=NULL;
+      return;
+   }
+   else
+   {
+      NewT=new BiTNode;
+      NewT->data=T->data;               //复制根结点
+      Copy(T->lchild,NewT->lchild);     //递归复制左子树
+      Copy(T->rchild,NewT->rchild);     //递归复制右子树
+   }                                    //else
+}
+\end{DSCode}
+\DSParaTitle{（3）计算二叉树的深度}
+二叉树的深度为树中结点的最大层次，二叉树的深度为左右子树深度的较大者加 1。
+\par\noindent\begin{minipage}{.75\linewidth}\DSAlgorithm{5.5}{计算二叉树的深度}
+\par【算法步骤】
+\par 如果是空树，递归结束，深度为 0，否则执行以下操作：
+\begin{itemize}[nosep,leftmargin=2.25em,label={\textcolor{DSBlue}{\textbullet}}]\item 递归计算左子树的深度记为 $m$；\item 递归计算右子树的深度记为 $n$；\item 如果 $m$ 大于 $n$，二叉树的深度为 $m+1$，否则为 $n+1$。\end{itemize}\end{minipage}\hfill\begin{minipage}{.22\linewidth}\centering\scriptsize 计算二叉树的深度\end{minipage}
+\par【算法描述】
+\begin{DSCode}
+int Depth(BiTree T)
+{//计算二叉树T的深度
+   if(T==NULL) return 0;                  //如果是空树，深度为0，递归结束
+   else
+   {
+      m=Depth(T->lchild);                 //递归计算左子树的深度记为m
+      n=Depth(T->rchild);                 //递归计算右子树的深度记为n
+      if(m>n) return(m+1);                //二叉树的深度为m与n的较大者加1
+      else return(n+1);
+   }
+}
+\end{DSCode}
+显然，计算二叉树的深度是在后序遍历二叉树的基础上进行的运算。
+\par\noindent\begin{minipage}{.75\linewidth}\DSParaTitle{（4）统计二叉树中结点的个数}
+如果是空树，则结点个数为 0，递归结束；否则，结点个数为左子树的结点个数加上右子树的结点个数再加上 1。
+\DSAlgorithm{5.6}{统计二叉树中结点的个数}
+\par【算法描述】\end{minipage}\hfill\begin{minipage}{.22\linewidth}\centering\scriptsize 统计二叉树的结点个数\end{minipage}
+\begin{DSCode}
+int NodeCount(BiTree T)
+{//统计二叉树T中结点的个数
+   if(T==NULL) return 0;              //如果是空树，则结点个数为0，递归结束
+   else return NodeCount(T->lchild)+NodeCount(T->rchild)+1;
+   //否则结点个数为左子树的结点个数+右子树的结点个数+1
+}
+\end{DSCode}
+读者可以模仿此算法，写出以下算法：统计二叉树中叶子结点（度为 0）的个数、度为 1 的结点个数和度为 2 的结点个数。算法实现的关键是如何表示度为 0、度为 1 或度为 2 的结点。

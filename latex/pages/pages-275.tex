@@ -1,0 +1,50 @@
+\DSPage{275}
+\begin{DSCode}
+   {
+      for(i=1;i<m;++i)
+      {
+         Hi=(H0+i)%m;                  //按照线性探测法计算下一个散列地址Hi
+         if(HT[Hi].key==NULLKEY) return -1; //若单元Hi为空，则所查元素不存在
+         else if(HT[Hi].key==key) return Hi; //若单元Hi中元素的关键字为key，则查找成功
+      }                                //for
+      return -1;
+   }                                   //else
+}
+\end{DSCode}
+【算法分析】\par
+从散列表的查找过程可见：\par
+（1）虽然散列表在关键字与记录的存储位置之间建立了直接映像，但由于“冲突”的产生，使得散列表的查找过程仍然是一个给定值和关键字进行比较的过程，因此，仍需以平均查找长度作为散列表查找效率的量度；\par
+（2）查找过程中需和给定值进行比较的关键字的个数取决于3个因素，即散列函数、处理冲突的方法和散列表的装填因子。\par
+散列表的\DSTerm{装填因子} $\alpha$ 定义为：\[
+\alpha=\dfrac{\text{表中填入的记录数}}{\text{散列表的长度}}
+\]
+$\alpha$ 表示散列表的装填程度。直观地看，$\alpha$ 越小，发生冲突的可能性就越小；反之，$\alpha$ 越大，表中已填入的记录越多，再填记录时，发生冲突的可能性就越大，则查找时，给定值需与之进行比较的关键字的个数也就越多。\par
+（3）散列函数的“好坏”首先影响出现冲突的频繁程度。但一般情况下认为：凡是“均匀”的散列函数，对同一组随机的关键字，产生冲突的可能性相同。假如所设定的散列函数是“均匀”的，则影响平均查找长度的因素只有两个——处理冲突的方法和装填因子 $\alpha$。\par
+表7.3给出了在等概率情况下，采用几种不同方法处理冲突时，得到的散列表查找成功和查找失败时的平均查找长度，证明过程从略。\par
+\DSTabCaption{7.3}{用几种不同方法处理冲突时散列表的平均查找长度}
+\begingroup\par\noindent\begin{tikzpicture}[x={\dimexpr\linewidth-.6pt\relax},y=-1mm,inner sep=0pt,outer sep=0pt,font=\small]
+\fill[DSBlue] (0,0) rectangle (1,10);
+\node[font=\small\bfseries,text=white] at (0.175,5){处理冲突的方法};
+\node[font=\small\bfseries,text=white] at (0.675,2.5){平均查找长度};
+\node[font=\small\bfseries,text=white] at (0.5225,7.5){查找成功};
+\node[font=\small\bfseries,text=white] at (0.8475,7.5){查找失败};
+\draw[white,line width=.24pt] (0.35,0)--(0.35,10);
+\draw[white,line width=.24pt] (0.695,5)--(0.695,10);
+\draw[white,line width=.24pt] (0.35,5)--(1,5);
+\draw[DSBlue,line width=.24pt] (0.35,10)--(0.35,46);
+\draw[DSBlue,line width=.24pt] (0.695,10)--(0.695,46);
+\draw[DSBlue,line width=.24pt] (0,22)--(1,22);
+\draw[DSBlue,line width=.24pt] (0,34)--(1,34);
+\draw[DSBlue,line width=.45pt] (0,46)--(1,46);
+\node[align=center] at (0.175,16){线性探测法};
+\node[align=center] at (0.5225,16){$\dfrac12\!\left(1+\dfrac1{1-\alpha}\right)$};
+\node[align=center] at (0.8475,16){$\dfrac12\!\left(1+\dfrac1{(1-\alpha)^2}\right)$};
+\node[align=center] at (0.175,28){\shortstack{二次探测法和\\伪随机探测法}};
+\node[align=center] at (0.5225,28){$-\dfrac{1}{\alpha}\ln(1-\alpha)$};
+\node[align=center] at (0.8475,28){$\dfrac1{1-\alpha}$};
+\node[align=center] at (0.175,40){链地址法};
+\node[align=center] at (0.5225,40){$1+\dfrac{\alpha}{2}$};
+\node[align=center] at (0.8475,40){$\alpha+\mathrm{e}^{-\alpha}$};
+\end{tikzpicture}\par\endgroup
+（4）从表7.3可以看出，散列表的平均查找长度是 $\alpha$ 的函数，而不是记录个数 $n$ 的函数。由此，在设计散列表时，不管 $n$ 多大，总可以选择合适的 $\alpha$ 以便将平均查找长度限定在一个范围内。\par
+对于一个具体的散列表，通常采用直接计算的方法求其平均查找长度，下面通过具体

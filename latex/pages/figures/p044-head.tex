@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\foreach\x/\lab in{0/{},1.38/{a_1},2.76/{a_2},4.95/{a_n},7.85/{}}{\draw(\x,0)rectangle(\x+.96,.6);\draw(\x+.49,0)--(\x+.49,.6);\node at(\x+.24,.3){\(\lab\)};}
+\foreach\x in{0,7.85}{\begin{scope}\clip(\x,0)rectangle(\x+.49,.60);\foreach\q in{-.6,-.48,...,.5}{\draw(\x+\q,0)--(\x+\q+.6,.6);}\end{scope}\draw[->](\x-.6,.3)--(\x,.3);\node[left]at(\x-.57,.3){L};}
+\foreach\x/\e in{.71/1.38,2.09/2.76,3.48/4.15,4.65/4.95}{\draw[->](\x,.30)--(\e,.30);}
+\node at(4.40,.30){\(\cdots\)};\node at(5.67,.30){\(\wedge\)};\node at(8.57,.30){\(\wedge\)};
+\node at(2.03,-.5){（a）非空表};\node at(8.03,-.5){（b）空表};
+\end{tikzpicture}

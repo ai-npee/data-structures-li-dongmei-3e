@@ -1,0 +1,35 @@
+\DSPage{243}
+\begin{DSCode}
+    s=p->lchild;
+    while (s->rchild)              //在*p的左子树中继续查找其前驱结点，即最右下结点
+    {
+      q=s; s=s->rchild;            //向右到尽头
+    }
+    p->data=s->data;               //s指向被删结点的“前驱”
+    if(q!=p) q->rchild=s->lchild;  //重接*q的右子树
+    else q->lchild=s->lchild;      //重接*q的左子树
+    delete s;
+    return;
+  }                                //if
+  else if(!p->rchild)              //被删结点*p无右子树，只需重接其左子树
+  {
+    p=p->lchild;
+  }                                //else if
+  else if(!p->lchild)              //被删结点*p无左子树，只需重接其右子树
+  {
+    p=p->rchild;
+  }                                //else if
+  /*----------------将p所指的子树挂接到其双亲结点*f相应的位置----------------*/
+  if(!f) T=p;                      //被删结点为根结点
+  else if(q==f->lchild) f->lchild=p; //挂接到*f的左子树位置
+  else f->rchild=p;                //挂接到*f的右子树位置
+  delete q;
+}
+\end{DSCode}
+【算法分析】
+
+同二叉排序树插入一样，二叉排序树删除的基本过程也是查找，所以时间复杂度仍是 $O(\log_2 n)$。
+
+根据算法7.7，图7.10给出了二叉排序树删除的3种情况。
+\input{pages/figures/p255-delete.tex}
+\DSFigCaption{7.10}{二叉排序树的删除}

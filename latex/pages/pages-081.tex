@@ -1,0 +1,51 @@
+\DSPage{81}
+\DSParaTitle{4．出队}
+出队操作是指将队头元素删除。
+\DSAlgorithm{3.14}{循环队列的出队}
+\par【算法步骤】\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont 循环队列的出队}
+\begin{enumerate}[label=\protect\ding{\numexpr171+\value{enumi}\relax},nosep]
+\item 判断队列是否为空，若空则返回 ERROR。
+\item 保存队头元素。
+\item 队头指针加 1。
+\end{enumerate}
+\noindent【算法描述】
+\begin{DSCode}
+Status DeQueue(SqQueue & Q,QElemType & e)
+{//删除Q的队头元素，用e返回其值
+   if(Q.front==Q.rear) return ERROR;   //队空
+   e=Q.base[Q.front];                  //保存队头元素
+   Q.front=(Q.front+1)%MAXQSIZE;       //队头指针加1
+   return OK;
+}
+\end{DSCode}
+\DSParaTitle{5．取队头元素}
+当队列非空时，此操作返回当前队头元素的值，队头指针保持不变。
+\DSAlgorithm{3.15}{取循环队列的队头元素}
+\par【算法描述】\hfill{\normalfont\fontsize{7.5bp}{8.6bp}\selectfont 取循环队列的队头元素}
+\begin{DSCode}
+QElemType GetHead(SqQueue Q)
+{//返回Q的队头元素，不修改队头指针
+   if(Q.front!=Q.rear)      //队列非空
+      return Q.base[Q.front]; //返回队头元素的值，队头指针不变
+}
+\end{DSCode}
+由上述分析可见，如果用户的应用程序中设有循环队列，则必须为它设定一个最大队列长度；若用户无法预估所用队列的最大长度，则宜采用链队列。
+\par\noindent\begin{minipage}[t]{.71\linewidth}\vspace{0pt}
+\DSSubsection{3.5.3}{链队的表示和实现}
+采用链式存储结构实现的队列称为链队。通常链队列用单链表来表示，如图 3.15 所示。一个链队列显然需要两个分别指示队头和队尾的指针（分别称为头指针和尾指针）才能唯一确定。这里和线性表的单链表一样，为了操作方便起见，给链队列添加一个头结点，并令头指针始终指向头结点。队列的链式存储结构表示如下：
+\end{minipage}\hfill\begin{minipage}[t]{.25\linewidth}\vspace{0pt}
+\begin{center}\resizebox{\linewidth}{!}{\input{pages/figures/p093-linkq}}\DSFigCaption{3.15}{链队列示意}\end{center}
+\end{minipage}\par
+\begin{DSCode}
+//- - - - - 队列的链式存储结构 - - - - -
+typedef struct QNode
+{
+   QElemType data;
+   struct QNode *next;
+}QNode, *QueuePtr;
+typedef struct
+{
+   QueuePtr  front;                 //队头指针
+   QueuePtr  rear;                  //队尾指针
+}LinkQueue;
+\end{DSCode}
